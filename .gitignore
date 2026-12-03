@@ -37,3 +37,6 @@ assets/fonts/segoe*.ttf
 assets/fonts/segui*.ttf
 assets/fonts/arial*.ttf
 
+
+# --- File chuyển máy (bundle) ---
+_chuyen-may/

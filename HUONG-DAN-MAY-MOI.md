@@ -14,6 +14,21 @@ Những thứ nặng / tự tạo lại được thì KHÔNG có trong git: `.ve
 
 Nên đặt đúng `D:\EDITVIDEOAI` (một số kịch bản ghi đường ra `D:/EDITVIDEOAI/dau-ra/...`).
 
+**Cách A — từ file `EDITVIDEOAI.bundle`** (không cần GitHub ở máy cũ; chép file qua USB / Google Drive / Zalo):
+chép file vào `D:\`, rồi:
+
+```powershell
+git clone D:\EDITVIDEOAI.bundle D:\EDITVIDEOAI
+```
+
+Muốn đưa lên GitHub từ máy mới (đăng nhập GitHub ở máy mới):
+
+```powershell
+cd D:\EDITVIDEOAI; gh auth login --web; git remote remove origin; gh repo create EDITVIDEOAI --private --source . --push
+```
+
+**Cách B — từ GitHub** (khi repo đã có trên GitHub):
+
 ```powershell
 git clone <URL repo> D:\EDITVIDEOAI
 ```
