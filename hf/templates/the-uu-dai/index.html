@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html
+  data-composition-variables='[
+    {"id":"big","type":"string","label":"Chữ/số lớn","default":"4 MÀU"},
+    {"id":"label","type":"string","label":"Dòng nhỏ","default":"be · xám · đen · navy"},
+    {"id":"accent","type":"color","label":"Màu nhấn","default":"#FFD21F"},
+    {"id":"y","type":"number","label":"Vị trí dọc (px)","default":560}
+  ]'
+>
+<head>
+<meta charset="utf-8">
+<style>
+  @font-face { font-family: "SegoeBlack"; src: url("assets/fonts/seguibl.ttf"); font-weight: 900; }
+  @font-face { font-family: "SegoeBold"; src: url("assets/fonts/segoeuib.ttf"); font-weight: 700; }
+  html, body { margin: 0; background: transparent; }
+  #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: transparent; }
+  #card { position: absolute; left: 140px; width: 800px; text-align: center; }
+  #glow { position: absolute; left: 50%; top: 50%; width: 760px; height: 300px; margin: -150px 0 0 -380px;
+          border-radius: 50%; background: radial-gradient(closest-side, rgba(0,0,0,.55), rgba(0,0,0,0)); }
+  #big { position: relative; display: inline-block; font: 900 150px/1 "SegoeBlack"; color: var(--accent, #FFD21F);
+         -webkit-text-stroke: 6px #111; paint-order: stroke fill; text-shadow: 0 10px 30px rgba(0,0,0,.5); }
+  #label { position: relative; display: inline-block; margin-top: 18px; padding: 12px 30px; border-radius: 40px;
+           font: 700 50px/1.1 "SegoeBold"; color: #111; background: #fff; box-shadow: 0 8px 24px rgba(0,0,0,.35); }
+  #line { position: relative; height: 10px; width: 0; margin: 14px auto 0; border-radius: 6px; background: var(--accent, #FFD21F); }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="2.8" data-width="1080" data-height="1920">
+  <div id="card"><div id="glow"></div><div><span id="big"></span></div><div id="line"></div><div><span id="label"></span></div></div>
+</div>
+<script src="lib/gsap.min.js"></script>
+<script>
+  const v = (window.__hyperframes && window.__hyperframes.getVariables) ? window.__hyperframes.getVariables() : {};
+  document.getElementById("big").textContent = v.big || "";
+  document.getElementById("label").textContent = v.label || "";
+  if (!v.label) document.getElementById("label").style.display = "none";
+  document.documentElement.style.setProperty("--accent", v.accent || "#FFD21F");
+  document.getElementById("card").style.top = (v.y || 560) + "px";
+  const tl = gsap.timeline({ paused: true });
+  tl.fromTo("#glow", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.3, ease: "power2.out" }, 0);
+  tl.fromTo("#big", { opacity: 0, scale: 2.6, rotation: -6 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.32, ease: "expo.out" }, 0.05);
+  tl.fromTo("#big", { scale: 1 }, { scale: 1.06, duration: 0.12, yoyo: true, repeat: 1, ease: "sine.inOut" }, 0.4);
+  tl.fromTo("#line", { width: 0 }, { width: 520, duration: 0.3, ease: "power3.out" }, 0.35);
+  tl.fromTo("#label", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.3, ease: "back.out(2)" }, 0.5);
+  tl.to("#card", { opacity: 0, y: -40, duration: 0.28, ease: "power2.in" }, 2.45);
+  tl.set({}, {}, 2.8);
+  window.__timelines = window.__timelines || {};
+  window.__timelines["main"] = tl;
+</script>
+</body>
+</html>

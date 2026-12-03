@@ -1,0 +1,39 @@
+# --- Tự tạo lại được, không đưa lên git ---
+.venv/
+__pycache__/
+*.pyc
+hf/node_modules/
+hf/.cache/
+# model giọng + engine (~1,6 GB): chạy setup để tải lại
+runtime/
+_test/
+
+# --- Dữ liệu sinh ra khi làm video ---
+dau-ra/
+work/**/*.mp4
+work/**/*.mov
+work/**/*.wav
+work/**/*.jpg
+work/**/*.png
+work/**/cache/
+work/**/clonevoice-engine/
+
+# --- Video mẫu tải về của kênh khác (bản quyền của họ): chỉ giữ bản phân tích ---
+mau/**/video/
+mau/video/*
+!mau/video/.gitkeep
+
+# --- Dự án tham khảo (repo riêng, clone lại theo HUONG-DAN-MAY-MOI.md) ---
+_thamkhao/
+
+# --- Cấu hình máy / bí mật ---
+.claude/settings.local.json
+.env
+*.env
+*.local.json
+
+# --- Phông Microsoft (Segoe UI, Arial) chép từ C:\Windows\Fonts: không phát tán, make.py setup tự chép lại ---
+assets/fonts/segoe*.ttf
+assets/fonts/segui*.ttf
+assets/fonts/arial*.ttf
+

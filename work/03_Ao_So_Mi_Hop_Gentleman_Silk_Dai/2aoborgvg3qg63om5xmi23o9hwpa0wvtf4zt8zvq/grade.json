@@ -1,0 +1,15 @@
+{
+  "wb_gains_bgr": [
+    1.0014,
+    0.9969,
+    1.0018
+  ],
+  "black": 0.07,
+  "white": 0.8799,
+  "gamma": 0.8714,
+  "median_luma_before": 0.5738,
+  "frames": 1817,
+  "face_frames": 1658,
+  "duration": 60.702708,
+  "face_detector": "yunet"
+}

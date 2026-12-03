@@ -1,0 +1,68 @@
+{
+  "name": "Review nói chuyện (kiểu kênh review cá nhân)",
+  "description": "Người thật nói trước máy, giữ lời gốc. Cắt nhảy bỏ khoảng lặng, đổi cỡ khung xen kẽ (toàn thân ↔ cận) để giấu điểm cắt; cắt im, không chớp, không whoosh. Chữ ít: tiêu đề hook 1–2 dòng ở 3 giây đầu, nhãn từ khoá màu kem khi nói tới chi tiết đắt giá, CTA giỏ hàng ở câu cuối. Nhạc nền rất nhỏ. Học từ @ducthuanreview.",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "beat_snap": false,
+  "cut_sfx": false,
+  "flash_on_line_change": false,
+  "gap_between_lines": 0.06,
+  "tail": 0.6,
+  "loudness": -14,
+  "grade": "eq=contrast=1.03:saturation=1.04",
+  "badge_size": 58,
+  "marker_size": 90,
+  "fonts": {
+    "badge": "Segoe UI Bold",
+    "caption": "Segoe UI Black",
+    "hook": "Segoe UI Black",
+    "label": "Be Vietnam Pro ExtraBold",
+    "title": "Be Vietnam Pro Black",
+    "big": "Be Vietnam Pro Black"
+  },
+  "caption": {
+    "mode": "off",
+    "color": "&H00FFFFFF",
+    "highlight": "&H0000E5FF",
+    "max_words": 4,
+    "outline": 7,
+    "pop": false,
+    "size": 84,
+    "y": 1230
+  },
+  "hook": {
+    "accent_color": "&H002B2BD9",
+    "accent_lines": [
+      1
+    ],
+    "flash": false,
+    "lead_zoom": false,
+    "size": 84,
+    "stagger_ms": 140,
+    "y": 380
+  },
+  "title": {
+    "size": 68,
+    "fg": "&H00FFFFFF",
+    "accent": "&H002B2BD9"
+  },
+  "label": {
+    "size": 54,
+    "fg": "&H00FFFFFF",
+    "y": 1080,
+    "sfx": "pop",
+    "sfx_gain": 0.35
+  },
+  "music": {
+    "bpm": 100,
+    "file": "review.wav",
+    "volume": 0.06
+  },
+  "sfx": {
+    "before_cta": "",
+    "start": "",
+    "volume": 0.5
+  },
+  "_ghi_chu": "Video có thoại: nhạc chỉ làm nền rất nhỏ và tự hạ khi có tiếng nói. Không dùng crash/paparazzi/price-slam/rgb-shift với phong cách này."
+}

@@ -1,0 +1,41 @@
+{
+  "project": "D:\\EDITVIDEOAI\\work\\02_Quan_Au_Nam_Cheo_Day_81_T\\2aoborgvglfz4ra0wycltaov3vp3ofkwtb3ffdmw",
+  "product": "02_Quan_Au_Nam_Cheo_Day_81_T",
+  "facts": [
+    "colors",
+    "detail",
+    "material",
+    "speech"
+  ],
+  "approach": "103",
+  "approach_name": "Tình huống mở đầu",
+  "approach_file": "edit-library/kenh-mau/approaches/103-tinh-huong-mo-dau-thoai.md",
+  "approach_idea": "Đưa câu nêu tình huống/độ tuổi/dịp mặc lên đầu, tiêu đề hook 2 dòng, rồi mới giới thiệu sản phẩm.",
+  "style": "review-noi",
+  "hook": "cau-hoi-to-mo",
+  "hook_name": "Câu hỏi tò mò",
+  "hook_example": "Biết vì sao chiếc quần này mặc cả ngày không mỏi không?",
+  "frame": "ba-ly-do-danh-so",
+  "frame_name": "Có 3 lý do: thứ nhất / thứ hai / thứ ba",
+  "frame_lines": [
+    "hook",
+    "ly-do-1",
+    "ly-do-2",
+    "ly-do-3",
+    "cta"
+  ],
+  "retention": "dem-so",
+  "retention_name": "Đánh số (1, 2, 3) để người xem đợi đủ",
+  "transitions": "cut",
+  "hf": "so-lieu-giua",
+  "hf_name": "Thẻ số liệu/ưu đãi giữa video (the-uu-dai)",
+  "cta": "Muốn có một chiếc như vậy thì bấm giỏ hàng góc trái nha.",
+  "voice_speed": 1.15,
+  "target_seconds": [
+    30,
+    42
+  ],
+  "script_style": "quy-ong-thuong-hieu",
+  "script_style_file": "playbook/kich-ban/phong-cach/quy-ong-thuong-hieu.md",
+  "seed": null
+}

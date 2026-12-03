@@ -1,0 +1,549 @@
+{
+  "che_do": "long-voice",
+  "_che_do_ghi_chu": "long-voice = mặc định: tắt tiếng gốc, kịch bản mới, giọng clone (cả video có người nói). giu-loi = giữ lời gốc như cũ.",
+  "_ghi_chu": "Thư viện nguyên liệu để mỗi video một khác. tools/variety.py bốc ngẫu nhiên có trọng số, bỏ những thứ vừa dùng gần đây, và bỏ những thứ cần dữ kiện mà sản phẩm không có (needs). Thêm nguyên liệu mới: thêm phần tử vào đúng mảng, không cần sửa code. 'needs' nhận: price, promo, rating, sold, colors, material, detail, speech, no_speech, person.",
+  "hook_types": [
+    {
+      "id": "noi-dau",
+      "ten": "Chạm nỗi đau",
+      "mau": "Quần mặc cả ngày là thắt bụng, ngồi lâu khó chịu?",
+      "energy": "cao"
+    },
+    {
+      "id": "cau-hoi-to-mo",
+      "ten": "Câu hỏi tò mò",
+      "mau": "Biết vì sao chiếc quần này mặc cả ngày không mỏi không?",
+      "energy": "trung"
+    },
+    {
+      "id": "ket-qua-truoc",
+      "ten": "Khoe kết quả trước",
+      "mau": "Mặc lên là thấy chân dài, dáng gọn hẳn.",
+      "energy": "cao"
+    },
+    {
+      "id": "chi-tiet-dat-gia",
+      "ten": "Soi chi tiết đắt giá",
+      "mau": "Nhìn kỹ cái khoá này, YKK hẳn hoi.",
+      "energy": "trung",
+      "needs": [
+        "detail"
+      ]
+    },
+    {
+      "id": "loi-khen",
+      "ten": "Lời khen thẳng",
+      "mau": "Mẫu này lên dáng đẹp thật sự.",
+      "energy": "trung"
+    },
+    {
+      "id": "so-lieu",
+      "ten": "Một con số ấn tượng",
+      "mau": "Bốn màu, màu nào cũng dễ phối.",
+      "energy": "trung",
+      "needs": [
+        "colors"
+      ]
+    },
+    {
+      "id": "gia-soc",
+      "ten": "Giá đập ngay câu đầu",
+      "mau": "Quần kaki xịn mà giá chỉ ... nghìn.",
+      "energy": "cao",
+      "needs": [
+        "price"
+      ]
+    },
+    {
+      "id": "uu-dai",
+      "ten": "Ưu đãi mở đầu",
+      "mau": "Đang có deal mở bán cho mẫu này.",
+      "energy": "cao",
+      "needs": [
+        "promo"
+      ]
+    },
+    {
+      "id": "danh-gia",
+      "ten": "Sao/đánh giá mở đầu",
+      "mau": "Bốn phẩy chín sao, khách mua về khen nức nở.",
+      "energy": "trung",
+      "needs": [
+        "rating"
+      ]
+    },
+    {
+      "id": "luot-ban",
+      "ten": "Lượt bán mở đầu",
+      "mau": "Hơn ... chiếc đã về tay anh em.",
+      "energy": "trung",
+      "needs": [
+        "sold"
+      ]
+    },
+    {
+      "id": "tinh-huong",
+      "ten": "Tình huống đời thường",
+      "mau": "Sáng đi làm, tối đi cà phê, một chiếc quần là đủ.",
+      "energy": "thap"
+    },
+    {
+      "id": "phu-dinh",
+      "ten": "Phủ định gây chú ý",
+      "mau": "Đừng mua quần kaki nếu chưa xem cái này.",
+      "energy": "cao"
+    },
+    {
+      "id": "hinh-truoc-tieng-sau",
+      "ten": "Hình nói trước, lời vào sau",
+      "mau": "(2 giây đầu chỉ hình + nhạc + 1 cú zoom, rồi mới vào lời)",
+      "energy": "thap"
+    },
+    {
+      "id": "goi-ten-nguoi-xem",
+      "ten": "Gọi đúng người xem",
+      "mau": "Anh em công sở mà ghét quần bó thì xem cái này.",
+      "energy": "trung"
+    },
+    {
+      "id": "trich-loi-noi-hay",
+      "ten": "Lấy câu nói hay nhất của người trong video làm hook",
+      "mau": "(cắt câu đắt nhất trong lời thoại gốc đặt lên đầu)",
+      "energy": "cao",
+      "needs": [
+        "speech"
+      ]
+    },
+    {
+      "id": "tinh-huong-dip",
+      "ten": "Tình huống / dịp mặc (kênh review)",
+      "mau": "Đi đám cưới mà lúc nào cũng sơ mi trắng như cả rạp?",
+      "energy": "trung",
+      "nguon": "ducthuanreview"
+    },
+    {
+      "id": "do-tuoi-doi-tuong",
+      "ten": "Gọi đúng đối tượng",
+      "mau": "Anh em ngoài 30 thì đừng ăn mặc xuề xoà nữa.",
+      "energy": "trung",
+      "nguon": "ducthuanreview"
+    },
+    {
+      "id": "cuoi-cung-tim-duoc",
+      "ten": "Cuối cùng cũng tìm được",
+      "mau": "Tìm mãi mới thấy một chiếc quần vừa đi làm vừa đi chơi được.",
+      "energy": "trung",
+      "nguon": "ducthuanreview"
+    },
+    {
+      "id": "dung-thac-mac",
+      "ten": "Tò mò về người nói",
+      "mau": "Thấy mình mặc em này hoài thì anh em đừng thắc mắc nha.",
+      "energy": "trung",
+      "nguon": "ducthuanreview",
+      "needs": [
+        "speech"
+      ]
+    },
+    {
+      "id": "vi-sao-nguoi-ta",
+      "ten": "Vì sao người ta… còn mình…",
+      "mau": "Vì sao người khác mặc sơ mi gọn gàng, còn mình mặc lại lùng nhùng?",
+      "energy": "trung",
+      "nguon": "ducthuanreview"
+    },
+    {
+      "id": "triet-ly-quy-ong",
+      "ten": "Câu quan điểm quý ông (kênh thương hiệu)",
+      "mau": "Đàn ông không cần mặc đồ quá đắt, nhưng phải biết mặc đẹp.",
+      "energy": "thap",
+      "nguon": "macarthur.men"
+    },
+    {
+      "id": "dac-diem-lam-hook",
+      "ten": "Đặc điểm đắt giá làm hook",
+      "mau": "Một chiếc quần âu có đai cao su trong cạp, sơ vin cả ngày không bung.",
+      "energy": "trung",
+      "nguon": "macarthur.men",
+      "needs": [
+        "detail"
+      ]
+    },
+    {
+      "id": "cau-hoi-nhu-cau",
+      "ten": "Câu hỏi nhu cầu",
+      "mau": "Anh có muốn một chiếc quần thoải mái hơn quần âu mà vẫn gọn để đi làm?",
+      "energy": "trung",
+      "nguon": "macarthur.men"
+    },
+    {
+      "id": "chi-tiet-truoc",
+      "ten": "Nhìn chi tiết trước",
+      "mau": "Anh nhìn mấy chi tiết này nhé.",
+      "energy": "trung",
+      "nguon": "macarthur.men",
+      "needs": [
+        "detail"
+      ]
+    }
+  ],
+  "khung_kich_ban": [
+    {
+      "id": "aida",
+      "ten": "AIDA: chú ý → thích → muốn → mua",
+      "cau": [
+        "hook",
+        "gioi-thieu",
+        "loi-ich-1",
+        "loi-ich-2",
+        "bang-chung",
+        "cta"
+      ]
+    },
+    {
+      "id": "pas",
+      "ten": "Vấn đề → khuấy → giải pháp",
+      "cau": [
+        "hook-noi-dau",
+        "khuay",
+        "giai-phap",
+        "chung-minh",
+        "cta"
+      ]
+    },
+    {
+      "id": "ba-ly-do",
+      "ten": "3 lý do nên mua",
+      "cau": [
+        "hook",
+        "ly-do-1",
+        "ly-do-2",
+        "ly-do-3",
+        "cta"
+      ]
+    },
+    {
+      "id": "soi-chi-tiet",
+      "ten": "Soi từng chi tiết từ trên xuống",
+      "cau": [
+        "hook",
+        "chi-tiet-1",
+        "chi-tiet-2",
+        "chi-tiet-3",
+        "tong-the",
+        "cta"
+      ],
+      "needs": [
+        "detail"
+      ]
+    },
+    {
+      "id": "ke-chuyen",
+      "ten": "Kể một ngày của người mặc",
+      "cau": [
+        "hook-tinh-huong",
+        "buoi-sang",
+        "buoi-chieu",
+        "buoi-toi",
+        "cta"
+      ]
+    },
+    {
+      "id": "dao-thu-tu",
+      "ten": "Đảo thứ tự: kết quả/ưu đãi trước, giải thích sau",
+      "cau": [
+        "ket-qua",
+        "vi-sao-1",
+        "vi-sao-2",
+        "gioi-thieu",
+        "cta"
+      ]
+    },
+    {
+      "id": "review-that",
+      "ten": "Review thật: nói thẳng ưu và điểm cần lưu ý",
+      "cau": [
+        "hook",
+        "trai-nghiem",
+        "uu-diem",
+        "luu-y-thanh-that",
+        "ai-nen-mua",
+        "cta"
+      ]
+    },
+    {
+      "id": "phoi-do",
+      "ten": "Gợi ý phối đồ",
+      "cau": [
+        "hook",
+        "phoi-1",
+        "phoi-2",
+        "chat-lieu",
+        "cta"
+      ],
+      "needs": [
+        "colors"
+      ]
+    },
+    {
+      "id": "nhanh-gon",
+      "ten": "Siêu ngắn 15–22s: 3–4 câu",
+      "cau": [
+        "hook",
+        "diem-ban-chinh",
+        "cta"
+      ],
+      "do_dai": [
+        15,
+        22
+      ],
+      "needs": [
+        "no_speech"
+      ]
+    },
+    {
+      "id": "giu-loi-goc",
+      "ten": "Giữ lời gốc: câu hay nhất lên đầu, cắt gọn phần còn lại, chèn CTA",
+      "cau": [
+        "hook-loi-goc",
+        "than-loi-goc",
+        "cta"
+      ],
+      "needs": [
+        "speech"
+      ]
+    },
+    {
+      "id": "review-anh-em",
+      "ten": "Review anh em: hook tình huống → giới thiệu → 2–3 điểm → phối đồ → màu → CTA",
+      "cau": [
+        "hook",
+        "gioi-thieu",
+        "diem-1",
+        "diem-2",
+        "phoi-do",
+        "mau-sac",
+        "cta"
+      ],
+      "do_dai": [
+        36,
+        47
+      ],
+      "nguon": "ducthuanreview"
+    },
+    {
+      "id": "ba-ly-do-danh-so",
+      "ten": "Có 3 lý do: thứ nhất / thứ hai / thứ ba",
+      "cau": [
+        "hook",
+        "ly-do-1",
+        "ly-do-2",
+        "ly-do-3",
+        "cta"
+      ],
+      "do_dai": [
+        30,
+        42
+      ],
+      "nguon": "ducthuanreview"
+    },
+    {
+      "id": "quy-ong-tu-van",
+      "ten": "Tư vấn quý ông: quan điểm → thương hiệu → chất liệu → tình huống → tay nghề → đa dụng → CTA",
+      "cau": [
+        "hook-quan-diem",
+        "thuong-hieu",
+        "chat-lieu",
+        "tinh-huong",
+        "tay-nghe",
+        "da-dung",
+        "cta"
+      ],
+      "do_dai": [
+        38,
+        48
+      ],
+      "nguon": "macarthur.men"
+    },
+    {
+      "id": "nhieu-cach-mac",
+      "ten": "Một món N cách mặc",
+      "cau": [
+        "hook",
+        "kieu-1",
+        "kieu-2",
+        "kieu-3",
+        "cta"
+      ],
+      "do_dai": [
+        30,
+        45
+      ],
+      "nguon": "ducthuanreview"
+    }
+  ],
+  "cta": [
+    "Bấm giỏ hàng góc trái chốt đơn ngay nhé.",
+    "Ưng thì bấm vào giỏ hàng góc trái, chọn màu chọn size luôn.",
+    "Giỏ hàng góc trái đó, bấm vào xem size cho chuẩn.",
+    "Đừng để hết size đẹp, bấm giỏ hàng góc trái liền tay.",
+    "Muốn có một chiếc như vậy thì bấm giỏ hàng góc trái nha.",
+    "Chốt đơn ở giỏ hàng góc trái, shop gửi ngay.",
+    "Ưng thì bấm giỏ hàng góc trái chốt đơn nha anh em.",
+    "Các anh bấm giỏ hàng góc trái để chọn size phù hợp nhé."
+  ],
+  "giu_chan": [
+    {
+      "id": "vong-mo",
+      "ten": "Vòng mở: hứa một điều ở đầu, trả lời ở cuối",
+      "mau": "Điểm mình thích nhất mình để cuối video."
+    },
+    {
+      "id": "ngat-nhip-giua",
+      "ten": "Ngắt nhịp giữa video (jump-cut/zoom mạnh ở ~50%)"
+    },
+    {
+      "id": "cau-hoi-giua",
+      "ten": "Câu hỏi giữa video",
+      "mau": "Nhưng chưa hết đâu..."
+    },
+    {
+      "id": "tang-toc",
+      "ten": "Tăng tốc dần về cuối, cao trào ở CTA"
+    },
+    {
+      "id": "dem-so",
+      "ten": "Đánh số (1, 2, 3) để người xem đợi đủ"
+    },
+    {
+      "id": "the-uu-dai-giua",
+      "ten": "Thẻ số liệu/ưu đãi bật lên giữa video (HyperFrames the-uu-dai)"
+    },
+    {
+      "id": "cau-hoi-dac-biet",
+      "ten": "Câu hỏi giữa video kiểu kênh review",
+      "mau": "Chiếc quần này đặc biệt ở chỗ nào?"
+    },
+    {
+      "id": "doi-khung-moi-cau",
+      "ten": "Đổi cỡ khung ở mỗi câu (toàn ↔ cận) để mắt luôn có cái mới"
+    }
+  ],
+  "bo_chuyen_canh": [
+    [
+      "whip",
+      "cut"
+    ],
+    [
+      "zoom",
+      "slice",
+      "cut"
+    ],
+    [
+      "dissolve",
+      "leak"
+    ],
+    [
+      "flash",
+      "whip",
+      "cut"
+    ],
+    [
+      "blur",
+      "dissolve"
+    ],
+    [
+      "slice",
+      "whip"
+    ],
+    [
+      "cut"
+    ],
+    [
+      "zoom",
+      "blur",
+      "cut"
+    ],
+    [
+      "leak",
+      "cut",
+      "whip"
+    ]
+  ],
+  "the_hyperframes": [
+    {
+      "id": "khong",
+      "ten": "Không dùng thẻ HyperFrames",
+      "w": 3
+    },
+    {
+      "id": "3d-mo-dau",
+      "ten": "Thẻ sản phẩm 3D bay vào ở hook (the-san-pham-3d, 0–3s)",
+      "w": 2
+    },
+    {
+      "id": "3d-truoc-cta",
+      "ten": "Thẻ sản phẩm 3D ngay trước CTA",
+      "w": 2
+    },
+    {
+      "id": "so-lieu-giua",
+      "ten": "Thẻ số liệu/ưu đãi giữa video (the-uu-dai)",
+      "w": 3,
+      "needs_any": [
+        "colors",
+        "material",
+        "detail",
+        "promo",
+        "price",
+        "rating",
+        "sold"
+      ]
+    },
+    {
+      "id": "ca-hai",
+      "ten": "3D mở đầu + thẻ số liệu giữa video",
+      "w": 1
+    }
+  ],
+  "cach_dung_tat": {
+    "_ghi_chu": "Số thứ tự cách dựng trong edit-library không được bốc. Xoá số khỏi danh sách để bật lại.",
+    "ds": [
+      "10",
+      "23",
+      "31",
+      "32",
+      "33",
+      "36"
+    ],
+    "ly_do": {
+      "10": "so sánh với hàng hiệu dễ vi phạm",
+      "23": "so sánh với hàng hiệu dễ vi phạm",
+      "31": "dựa vào chữ to/hook_text (shop không dùng phụ đề)",
+      "32": "dựa vào chữ hiện từng dòng",
+      "33": "dựa vào phụ đề karaoke",
+      "36": "dựa vào phụ đề trơn"
+    }
+  },
+  "toc_do_giong": [
+    1.1,
+    1.15,
+    1.2,
+    1.25
+  ],
+  "do_dai_muc_tieu": [
+    [
+      22,
+      30
+    ],
+    [
+      30,
+      38
+    ],
+    [
+      38,
+      46
+    ]
+  ],
+  "uu_tien_kenh_mau": 0.9
+}

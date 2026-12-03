@@ -1,0 +1,68 @@
+{
+  "name": "Quý ông thương hiệu (kiểu kênh thương hiệu thời trang nam)",
+  "description": "Chỉn chu, chậm, sang: cảnh dài hơn, zoom chậm vào chất liệu/đường may, chuyển cảnh mềm (dissolve/leak). Logo hãng góc trên trái cả video, dải chữ chạy slogan ở đáy vùng an toàn, nhãn chữ trắng trên nền tối. Dùng cho cả video có thoại (giọng tư vấn 'các anh') lẫn video không lời (nhạc + chữ). Học từ @macarthur.men.",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "beat_snap": true,
+  "cut_sfx": false,
+  "flash_on_line_change": false,
+  "gap_between_lines": 0.25,
+  "tail": 0.8,
+  "loudness": -14,
+  "grade": "eq=contrast=1.05:saturation=0.97,curves=preset=medium_contrast",
+  "badge_size": 58,
+  "marker_size": 90,
+  "fonts": {
+    "badge": "Segoe UI Bold",
+    "caption": "Segoe UI Black",
+    "hook": "Segoe UI Black",
+    "label": "Be Vietnam Pro ExtraBold",
+    "title": "Be Vietnam Pro Black",
+    "big": "Be Vietnam Pro Black"
+  },
+  "caption": {
+    "mode": "off",
+    "color": "&H00FFFFFF",
+    "highlight": "&H0000E5FF",
+    "max_words": 4,
+    "outline": 7,
+    "pop": false,
+    "size": 84,
+    "y": 1230
+  },
+  "hook": {
+    "accent_color": "&H0070C8E0",
+    "accent_lines": [
+      1
+    ],
+    "flash": false,
+    "lead_zoom": false,
+    "size": 80,
+    "stagger_ms": 180,
+    "y": 380
+  },
+  "title": {
+    "size": 64,
+    "fg": "&H00FFFFFF",
+    "accent": "&H0070C8E0"
+  },
+  "label": {
+    "size": 50,
+    "fg": "&H00FFFFFF",
+    "y": 1060,
+    "sfx": "",
+    "sfx_gain": 0.0
+  },
+  "music": {
+    "bpm": 96,
+    "file": "sang-trong.wav",
+    "volume": 0.14
+  },
+  "sfx": {
+    "before_cta": "",
+    "start": "",
+    "volume": 0.4
+  },
+  "_ghi_chu": "Không lời: nhạc to hơn (0.2–0.3 đặt trong script nếu cần) và dùng nhiều nhãn hơn. Có thoại: nhạc 0.1–0.14 tự hạ khi nói."
+}

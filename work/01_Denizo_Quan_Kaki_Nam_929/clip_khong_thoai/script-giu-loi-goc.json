@@ -1,0 +1,61 @@
+{
+  "product": "01_Denizo_Quan_Kaki_Nam_929",
+  "product_dir": "SanPham/01_Denizo_Quan_Kaki_Nam_929",
+  "out_dir": "D:/EDITVIDEOAI/_test/dau-ra",
+  "style": "chot-don",
+  "voice": { "engine": "clonevoice", "voice": "Quốc Bảo", "speed": 1.1, "steps": 16 },
+  "logo": { "file": "_test/logo_test.png", "width": 200, "x": 60, "y": 300 },
+  "lines": [
+    {
+      "id": "hook",
+      "trans": "zoom",
+      "speak": "Anh em đi làm cả ngày mà ngại quần bó bụng thì xem ngay mẫu này.",
+      "shots": [
+        { "src": 8.0, "effect": "crash", "at": 0.35, "zoom": 1.1, "zoom_to": 1.55, "focus": [0.5, 0.45] }
+      ]
+    },
+    {
+      "id": "ket-qua",
+      "trans": "whip",
+      "speak": "Mặc lên vẫn lịch sự như quần âu, mà ngồi cả ngày vẫn thoải mái.",
+      "shots": [ { "src": 2.0, "effect": "zoom_in" }, { "src": 14.0, "effect": "zoom_out", "trans": "whip" } ]
+    },
+    {
+      "id": "vi-sao-1",
+      "trans": "blur",
+      "speak": "Thứ nhất, lưng sau là thun co giãn, phía trước vẫn có khoá kéo và cúc.",
+      "shots": [ { "src": 5.0, "effect": "zoom_in", "zoom": 1.2, "focus": [0.55, 0.4] } ]
+    },
+    {
+      "id": "vi-sao-2",
+      "trans": "whip",
+      "speak": "Thứ hai, khoá Y Ca Ca kéo êm, vải kaki thoáng khí, giữ phom rất tốt.",
+      "shots": [ { "src": 11.0, "effect": "zoom_in", "zoom": 1.25, "focus": [0.8, 0.45] } ]
+    },
+    {
+      "id": "vi-sao-3",
+      "trans": "zoom",
+      "speak": "Thứ ba, form ống đứng, có bốn màu be, xám, đen và xanh na vi, rất dễ phối.",
+      "shots": [ { "src": 17.0, "effect": "zoom_out" } ]
+    },
+    {
+      "id": "gioi-thieu",
+      "trans": "whip",
+      "speak": "Đây là quần kaki nam Đê ni dô, mẫu chín hai chín.",
+      "shots": [ { "src": 20.0, "effect": "zoom_in" } ],
+      "overlay": { "type": "marker", "text": "DENIZO 929", "y": 560 }
+    },
+    {
+      "id": "cta",
+      "trans": "cut",
+      "speak": "Giỏ hàng góc trái đó, bấm vào chọn màu chọn size cho chuẩn nha.",
+      "shots": [ { "src": 23.0, "effect": "zoom_in" } ],
+      "overlay": { "type": "cta", "text": "BẤM GIỎ HÀNG\\NCHỌN SIZE NGAY", "x": 430, "y": 1420, "arrow": [100, 1470] }
+    }
+  ],
+  "hf": [
+    { "template": "the-uu-dai", "start": 14.0, "vars": { "big": "4 MÀU", "label": "be · xám · đen · navy", "y": 560 } }
+  ],
+  "tiktok_caption": "Quần kaki nam lưng thun sau, cạp khoá trước: đi làm lịch sự, ngồi cả ngày vẫn thoải mái 👖",
+  "hashtags": ["#quankakinam", "#denizo", "#thoitrangnam", "#outfitcongso", "#quannam"]
+}

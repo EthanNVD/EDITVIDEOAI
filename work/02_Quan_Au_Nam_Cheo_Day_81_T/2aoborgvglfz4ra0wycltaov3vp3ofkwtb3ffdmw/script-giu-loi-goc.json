@@ -1,0 +1,33 @@
+{
+  "product": "02_Quan_Au_Nam_Cheo_Day_81_T",
+  "product_dir": "SanPham/02_Quan_Au_Nam_Cheo_Day_81_T",
+  "style": "review-noi",
+  "voice": {"engine": "clonevoice", "voice": "Quốc Bảo", "speed": 1.15, "steps": 16},
+  "logo": {"width": 190, "x": 60, "y": 300},
+  "lines": [
+    {"id": "hook-tinh-huong", "orig": {"start": 2.55, "end": 9.0},
+     "shots": [{"zoom": 1.0}, {"zoom": 1.12, "focus": [0.5, 0.45]}],
+     "overlays": [{"type": "title", "text": ["ĐÀN ÔNG MẶC ĐẸP", "không cần quá đắt tiền"], "accent_lines": [1], "y": 430, "delay": 0.2, "dur": 4.6}]},
+    {"id": "gioi-thieu", "orig": {"start": 8.95, "end": 12.84},
+     "shots": [{"zoom": 1.0}]},
+    {"id": "ly-do-1-vai", "orig": {"start": 12.79, "end": 17.98},
+     "shots": [{"zoom": 1.15, "focus": [0.5, 0.45]}, {"zoom": 1.0}]},
+    {"id": "ly-do-2-mau-ong", "orig": {"start": 17.9, "end": 26.8},
+     "shots": [{"zoom": 1.0}, {"zoom": 1.12, "focus": [0.5, 0.45]}],
+     "overlays": [{"type": "label", "text": "7 màu · Size 28–36", "delay": 1.0, "dur": 2.6},
+                  {"type": "label", "text": "2 · Ống suông · Ống côn", "delay": 6.4, "dur": 2.3}]},
+    {"id": "van-phong", "orig": {"start": 34.42, "end": 40.86},
+     "shots": [{"zoom": 1.14, "focus": [0.5, 0.45]}, {"zoom": 1.0}]},
+    {"id": "ly-do-3-phoi-do", "orig": {"start": 40.76, "end": 47.94},
+     "shots": [{"zoom": 1.0}, {"zoom": 1.12, "focus": [0.5, 0.45]}],
+     "overlays": [{"type": "label", "text": "3 · Phối sơ mi, giày tây", "delay": 0.5, "dur": 2.6}]},
+    {"id": "cta", "orig": {"start": 56.34, "end": 59.1},
+     "shots": [{"zoom": 1.0}],
+     "overlay": {"type": "cta", "text": "BẤM GIỎ HÀNG GÓC TRÁI\\NCHỐT ĐƠN", "x": 470, "y": 1180, "arrow": [100, 1300], "delay": 0.1}}
+  ],
+  "hf": [
+    {"template": "the-uu-dai", "start": 10.75, "vars": {"big": "81", "label": "1 · CHẤT VẢI CHÉO", "accent": "#E8C46A", "y": 760}}
+  ],
+  "tiktok_caption": "Đàn ông không cần mặc đồ quá đắt tiền, nhưng phải biết mặc đẹp. Quần âu vải chéo 81: có ống suông và ống côn, 7 màu, size 28–36, phối sơ mi với giày tây là đi làm đi gặp khách đều chỉn chu.",
+  "hashtags": ["#quanau", "#quanaunam", "#quanaucongso", "#thoitrangnam", "#macdep", "#tmaxluxury"]
+}

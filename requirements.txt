@@ -1,0 +1,13 @@
+edge-tts==7.4.2
+faster-whisper==1.2.1
+opencv-python==5.1.0.95
+scipy==1.18.1
+soundfile==0.14.0
+requests==2.34.2
+mutagen==1.48.1
+websockets==17.4
+yt-dlp==2026.11.23
+yt-dlp-ejs==0.8.0
+curl_cffi==0.17.0
+brotli==1.2.1
+pycryptodomex==3.24.2

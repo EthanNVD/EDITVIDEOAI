@@ -1,0 +1,37 @@
+{
+  "project": "D:\\EDITVIDEOAI\\work\\03_Ao_So_Mi_Hop_Gentleman_Silk_Dai\\2aoborgvg3qg63om5xmi23o9hwpa0wvtf4zt8zvq",
+  "product": "03_Ao_So_Mi_Hop_Gentleman_Silk_Dai",
+  "facts": [
+    "detail",
+    "speech"
+  ],
+  "approach": "101",
+  "approach_name": "Nói thẳng, cắt nhảy đổi khung",
+  "approach_file": "edit-library/kenh-mau/approaches/101-noi-thang-cat-nhay-thoai.md",
+  "approach_idea": "Giữ lời người nói, bỏ lặng/lặp, cắt ở ranh giới câu và đổi cỡ khung xen kẽ để giấu điểm cắt.",
+  "style": "quy-ong",
+  "hook": "chi-tiet-truoc",
+  "hook_name": "Nhìn chi tiết trước",
+  "hook_example": "Anh nhìn mấy chi tiết này nhé.",
+  "frame": "giu-loi-goc",
+  "frame_name": "Giữ lời gốc: câu hay nhất lên đầu, cắt gọn phần còn lại, chèn CTA",
+  "frame_lines": [
+    "hook-loi-goc",
+    "than-loi-goc",
+    "cta"
+  ],
+  "retention": "the-uu-dai-giua",
+  "retention_name": "Thẻ số liệu/ưu đãi bật lên giữa video (HyperFrames the-uu-dai)",
+  "transitions": "cut",
+  "hf": "so-lieu-giua",
+  "hf_name": "Thẻ số liệu/ưu đãi giữa video (the-uu-dai)",
+  "cta": "Chốt đơn ở giỏ hàng góc trái, shop gửi ngay.",
+  "voice_speed": 1.25,
+  "target_seconds": [
+    22,
+    30
+  ],
+  "script_style": "review-anh-em",
+  "script_style_file": "playbook/kich-ban/phong-cach/review-anh-em.md",
+  "seed": null
+}

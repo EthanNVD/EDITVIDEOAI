@@ -1,0 +1,317 @@
+{
+  "_ghi_chu": "Từ CẤM: skill phải viết lại, không được xuất. Từ CẢNH BÁO: chỉ dùng khi file thông tin sản phẩm có bằng chứng. Thêm từ mới vào đây, không cần sửa code.",
+  "cam": [
+    {
+      "tu": "rẻ nhất",
+      "ly_do": "so sánh tuyệt đối, không chứng minh được",
+      "thay": "giá rất mềm / giá deal"
+    },
+    {
+      "tu": "số 1",
+      "ly_do": "khẳng định tuyệt đối",
+      "thay": "được nhiều anh em chọn"
+    },
+    {
+      "tu": "số một",
+      "ly_do": "khẳng định tuyệt đối",
+      "thay": "được nhiều anh em chọn"
+    },
+    {
+      "tu": "top 1",
+      "ly_do": "khẳng định tuyệt đối",
+      "thay": "mẫu bán chạy của shop (nếu có số liệu)"
+    },
+    {
+      "tu": "cam kết",
+      "ly_do": "hứa hẹn kết quả, dễ bị coi là gây hiểu lầm",
+      "thay": "shop hỗ trợ đổi trả (nếu chính sách có)"
+    },
+    {
+      "tu": "tốt nhất",
+      "ly_do": "so sánh tuyệt đối",
+      "thay": "rất đáng tiền"
+    },
+    {
+      "tu": "đẹp nhất",
+      "ly_do": "so sánh tuyệt đối",
+      "thay": "lên dáng rất đẹp"
+    },
+    {
+      "tu": "duy nhất",
+      "ly_do": "khẳng định tuyệt đối",
+      "thay": "điểm đặc biệt là"
+    },
+    {
+      "tu": "nhất thị trường",
+      "ly_do": "so sánh tuyệt đối",
+      "thay": "-"
+    },
+    {
+      "tu": "nhất việt nam",
+      "ly_do": "so sánh tuyệt đối",
+      "thay": "-"
+    },
+    {
+      "tu": "bảo đảm",
+      "ly_do": "hứa hẹn kết quả",
+      "thay": "-"
+    },
+    {
+      "tu": "đảm bảo",
+      "ly_do": "hứa hẹn kết quả",
+      "thay": "-"
+    },
+    {
+      "tu": "vĩnh viễn",
+      "ly_do": "khẳng định tuyệt đối",
+      "thay": "bền lâu"
+    },
+    {
+      "tu": "không bao giờ",
+      "ly_do": "khẳng định tuyệt đối (không bao giờ phai/xù/nhăn)",
+      "thay": "hạn chế phai/xù/nhăn"
+    },
+    {
+      "tu": "hàng chính hãng 100%",
+      "ly_do": "chỉ được nói khi có giấy tờ, dễ bị gắn cờ",
+      "thay": "hàng của thương hiệu <tên>"
+    },
+    {
+      "tu": "auth",
+      "ly_do": "nhạy cảm về hàng giả/nhái",
+      "thay": "-"
+    },
+    {
+      "tu": "replica",
+      "ly_do": "hàng nhái, vi phạm sở hữu trí tuệ",
+      "thay": "-"
+    },
+    {
+      "tu": "fake",
+      "ly_do": "hàng nhái",
+      "thay": "-"
+    },
+    {
+      "tu": "super fake",
+      "ly_do": "hàng nhái",
+      "thay": "-"
+    },
+    {
+      "tu": "like auth",
+      "ly_do": "hàng nhái",
+      "thay": "-"
+    },
+    {
+      "tu": "hàng nhái",
+      "ly_do": "hàng nhái",
+      "thay": "-"
+    },
+    {
+      "tu": "xả kho lỗ vốn",
+      "ly_do": "thông tin giá gây hiểu lầm",
+      "thay": "đang có deal"
+    },
+    {
+      "tu": "miễn phí 100%",
+      "ly_do": "khẳng định tuyệt đối",
+      "thay": "-"
+    },
+    {
+      "tu": "chữa bệnh",
+      "ly_do": "công dụng y tế, cấm với thời trang",
+      "thay": "-"
+    },
+    {
+      "tu": "điều trị",
+      "ly_do": "công dụng y tế, cấm với thời trang",
+      "thay": "-"
+    },
+    {
+      "regex": "(?<!\\w)trị (mụn|nám|đau|bệnh|hôi|thâm|rạn)",
+      "tu": "trị ...",
+      "ly_do": "công dụng y tế, cấm với thời trang",
+      "thay": "-"
+    },
+    {
+      "tu": "giảm cân",
+      "ly_do": "tuyên bố sức khoẻ/cơ thể",
+      "thay": "trông gọn dáng hơn"
+    },
+    {
+      "tu": "giảm mỡ",
+      "ly_do": "tuyên bố sức khoẻ/cơ thể",
+      "thay": "trông gọn dáng hơn"
+    },
+    {
+      "tu": "che khuyết điểm cơ thể",
+      "ly_do": "body shaming theo chính sách TikTok",
+      "thay": "tôn dáng"
+    },
+    {
+      "tu": "béo",
+      "ly_do": "body shaming",
+      "thay": "người có da có thịt / dáng đầy đặn"
+    },
+    {
+      "tu": "mập",
+      "ly_do": "body shaming",
+      "thay": "dáng đầy đặn"
+    },
+    {
+      "tu": "lùn",
+      "ly_do": "body shaming",
+      "thay": "dáng nhỏ nhắn"
+    },
+    {
+      "tu": "shopee",
+      "ly_do": "nhắc tên nền tảng khác: TikTok bóp tương tác; video phải đăng được đa nền tảng",
+      "thay": "bấm giỏ hàng"
+    },
+    {
+      "tu": "lazada",
+      "ly_do": "nhắc tên nền tảng",
+      "thay": "bấm giỏ hàng"
+    },
+    {
+      "tu": "tiktok",
+      "ly_do": "không nhắc tên nền tảng trong video để đăng đa nền tảng",
+      "thay": "-"
+    },
+    {
+      "tu": "facebook",
+      "ly_do": "không nhắc tên nền tảng",
+      "thay": "-"
+    },
+    {
+      "tu": "zalo",
+      "ly_do": "kéo khách ra ngoài nền tảng (off-platform)",
+      "thay": "bấm giỏ hàng"
+    },
+    {
+      "tu": "inbox",
+      "ly_do": "kéo khách ra ngoài, không khớp CTA giỏ hàng",
+      "thay": "bấm giỏ hàng"
+    },
+    {
+      "tu": "số điện thoại",
+      "ly_do": "kéo khách ra ngoài nền tảng",
+      "thay": "-"
+    },
+    {
+      "tu": "link bio",
+      "ly_do": "kéo khách ra ngoài, không khớp CTA giỏ hàng",
+      "thay": "bấm giỏ hàng"
+    },
+    {
+      "regex": "\\b0\\d{9}\\b",
+      "tu": "số điện thoại",
+      "ly_do": "số điện thoại: kéo khách ra ngoài nền tảng",
+      "thay": "-"
+    },
+    {
+      "regex": "https?://|www\\.",
+      "tu": "đường link",
+      "ly_do": "link ngoài trong video",
+      "thay": "-"
+    },
+    {
+      "tu": "chuẩn nhất",
+      "ly_do": "khẳng định tuyệt đối",
+      "thay": "rất chuẩn"
+    },
+    {
+      "tu": "không có điểm chê",
+      "ly_do": "khẳng định tuyệt đối",
+      "thay": "mình rất ưng"
+    },
+    {
+      "tu": "đẳng cấp nhất",
+      "ly_do": "khẳng định tuyệt đối",
+      "thay": "rất sang"
+    },
+    {
+      "tu": "quay đầu hàng",
+      "ly_do": "hứa đổi trả khi thông tin sản phẩm không ghi",
+      "thay": "(bỏ câu)"
+    }
+  ],
+  "canh_bao": [
+    {
+      "tu": "giảm giá",
+      "ly_do": "chỉ nói khi file thông tin có giá gốc/giá giảm thật"
+    },
+    {
+      "tu": "sale",
+      "ly_do": "chỉ nói khi file thông tin có ưu đãi thật"
+    },
+    {
+      "tu": "freeship",
+      "ly_do": "chỉ nói khi có chính sách thật"
+    },
+    {
+      "tu": "miễn phí vận chuyển",
+      "ly_do": "chỉ nói khi có chính sách thật"
+    },
+    {
+      "tu": "chỉ hôm nay",
+      "ly_do": "tạo khan hiếm giả nếu không có thời hạn thật"
+    },
+    {
+      "tu": "sắp hết",
+      "ly_do": "tạo khan hiếm giả nếu không có số liệu tồn kho"
+    },
+    {
+      "tu": "cuối cùng",
+      "ly_do": "tạo khan hiếm giả"
+    },
+    {
+      "tu": "đã bán",
+      "ly_do": "số đã bán phải lấy từ file thông tin"
+    },
+    {
+      "tu": "nghìn đơn",
+      "ly_do": "số liệu phải lấy từ file thông tin"
+    },
+    {
+      "tu": "chính hãng",
+      "ly_do": "chỉ dùng khi thông tin sản phẩm xác nhận thương hiệu"
+    },
+    {
+      "regex": "(vải|kaki|cotton|chất|hàng|công nghệ) nhật|nhật bản",
+      "tu": "Nhật",
+      "ly_do": "xuất xứ/chất liệu 'Nhật' phải đúng như tên sản phẩm ghi"
+    },
+    {
+      "tu": "100%",
+      "ly_do": "chỉ dùng cho thành phần vải khi nhãn ghi đúng (vd 100% cotton)"
+    },
+    {
+      "tu": "xấu",
+      "ly_do": "dễ thành chê bai/body shaming, xem lại ngữ cảnh"
+    },
+    {
+      "tu": "hàn quốc",
+      "ly_do": "xuất xứ phải có trong thông tin"
+    },
+    {
+      "tu": "cao cấp",
+      "ly_do": "chấp nhận được nếu tên sản phẩm có ghi, tránh lặp nhiều"
+    },
+    {
+      "tu": "không nhăn",
+      "ly_do": "khẳng định công năng, nên nói 'hạn chế nhăn' trừ khi thông tin ghi rõ"
+    },
+    {
+      "tu": "không phai",
+      "ly_do": "khẳng định công năng, nên nói 'hạn chế phai'"
+    },
+    {
+      "tu": "không xù",
+      "ly_do": "khẳng định công năng, nên nói 'hạn chế xù'"
+    },
+    {
+      "tu": "trước và sau",
+      "ly_do": "before/after về cơ thể dễ bị gắn cờ"
+    }
+  ]
+}

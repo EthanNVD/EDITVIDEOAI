@@ -1,0 +1,42 @@
+{
+  "project": "D:\\EDITVIDEOAI\\work\\02_Quan_Au_Nam_Cheo_Day_81_T\\2aoborgvgebg4wy084uxgwtl8wbg5mukn1hudgfg",
+  "product": "02_Quan_Au_Nam_Cheo_Day_81_T",
+  "facts": [
+    "colors",
+    "detail",
+    "material",
+    "speech"
+  ],
+  "approach": "104",
+  "approach_name": "Soi chi tiết khi nói",
+  "approach_file": "edit-library/kenh-mau/approaches/104-soi-chi-tiet-khi-noi-thoai.md",
+  "approach_idea": "Khi lời nhắc tới chi tiết, phóng cận đúng chỗ đó 1,5–2,5 s kèm nhãn, tiếng vẫn chạy.",
+  "style": "review-noi",
+  "hook": "dung-thac-mac",
+  "hook_name": "Tò mò về người nói",
+  "hook_example": "Thấy mình mặc em này hoài thì anh em đừng thắc mắc nha.",
+  "frame": "aida",
+  "frame_name": "AIDA: chú ý → thích → muốn → mua",
+  "frame_lines": [
+    "hook",
+    "gioi-thieu",
+    "loi-ich-1",
+    "loi-ich-2",
+    "bang-chung",
+    "cta"
+  ],
+  "retention": "tang-toc",
+  "retention_name": "Tăng tốc dần về cuối, cao trào ở CTA",
+  "transitions": "cut+zoom",
+  "hf": "khong",
+  "hf_name": "Không dùng thẻ HyperFrames",
+  "cta": "Chốt đơn ở giỏ hàng góc trái, shop gửi ngay.",
+  "voice_speed": 1.25,
+  "target_seconds": [
+    30,
+    38
+  ],
+  "script_style": "review-anh-em",
+  "script_style_file": "playbook/kich-ban/phong-cach/review-anh-em.md",
+  "seed": null
+}

@@ -1,0 +1,9 @@
+{
+ "video": "D:\\EDITVIDEOAI\\work\\01_Denizo_Quan_Kaki_Nam_929\\clip_khong_thoai\\master.mp4",
+ "duration": 26.0,
+ "model": "small",
+ "segments": [],
+ "speech_ratio": 0.0,
+ "has_speech": false,
+ "note": "video không có luồng âm thanh"
+}
