@@ -67,7 +67,8 @@ gặp lại lần 2 ──► NÂNG CẤP: biến bài học thành thứ máy t
 - **Bước:** đề bài · **Gặp:** 1 lần (04/12/2026) · **Trạng thái:** ĐÃ TỰ ĐỘNG
 - **Dấu hiệu:** đề bài đòi "giá dễ chịu", "mặc lâu vẫn bền", "mình đang dùng" → muốn đúng đề thì phải bịa.
 - **Cách phòng:** `thu-vien.json` khung/hook có `needs` (`price`, `do_ben`, `trai_nghiem`); `facts()` chỉ bật khi
-  thông tin có chữ tương ứng.
+  thông tin có chữ tương ứng. 05/12/2026 thêm: cách dựng 113 "bằng chứng dùng lâu" và 118 "câu chuyện thật của người
+  nói" cần `trai_nghiem` (`variety.py → APPROACH_NEEDS`).
 
 ### BH-05 · Dữ kiện "khuyến mãi" giả
 - **Bước:** đề bài · **Gặp:** 3 lần (04/12/2026) · **Trạng thái:** ĐÃ TỰ ĐỘNG
@@ -77,14 +78,18 @@ gặp lại lần 2 ──► NÂNG CẤP: biến bài học thành thứ máy t
   Gặp nguồn mới → thêm vào đây và sửa `facts()`.
 
 ### BH-06 · Đề bài kiểu QUẦN ÁO cho sản phẩm không phải quần áo
-- **Bước:** đề bài · **Gặp:** 1 lần (04/12/2026, kính râm) · **Trạng thái:** CẦN NHỚ (chưa tự động)
+- **Bước:** đề bài · **Gặp:** 1 lần (04/12/2026, kính râm) · **Trạng thái:** ĐÃ TỰ ĐỘNG (nâng cấp 05/12/2026)
 - **Dấu hiệu:** kính/phụ kiện mà đề bài ra "#116 Mặc thử theo chiều cao/size", khung có `xu-ly-vai`, `form`,
   `giai-phap-size`, `dan-chon-size`, CTA "chọn size".
 - **Nguyên nhân:** thư viện cách dựng học từ kênh quần áo; `facts()` chưa có dữ kiện "loại sản phẩm".
-- **Cách xử lý:** `make.py plan <DA>` bốc lại (tối đa 3 lần) đến khi khung không đòi size/vải/form; khung chung như
-  `ba-ly-do` hợp với phụ kiện. CTA viết lại, bỏ "size".
-- **Cách phòng (việc nâng cấp):** thêm dữ kiện `quan_ao` trong `facts()` (tên có quần/áo/váy/đầm…) và `needs: ["quan_ao"]`
-  cho cách dựng/khung nói size, vải, form.
+- **Cách xử lý:** (nếu vẫn gặp) `make.py plan <DA>` bốc lại; CTA viết lại, bỏ "size".
+- **Cách phòng (đã làm):** `tools/variety.py → la_quan_ao()` bật dữ kiện `quan_ao` khi TÊN hoặc dòng "Loại sản phẩm"
+  có quần/áo/váy/đầm/sơ mi/vest/jean/kaki/polo… (không xét cả bài: phụ kiện hay ghi "phối với áo sơ mi").
+  Cần `quan_ao`: cách dựng 106, 110, 115, 116, 119 (`APPROACH_NEEDS`); khung `nhieu-cach-mac`, `dung-nhom-size`,
+  `nhu-cau-chuan-thuong-hieu`, `dang-tim-thi-xem`, `nghich-ly-loi-khuyen`, `qua-tang-go-lo` và hook `goi-vong-dang`
+  (`thu-vien.json → needs`); CTA có chữ "size" bị loại. Thử 80 lần bốc cho video kính: 0 đề bài kiểu quần áo, 0 CTA
+  "size"; quần jean vẫn bốc đủ kiểu như cũ. Sản phẩm loại mới (giày, túi, thắt lưng…) mà gặp khung không hợp →
+  thêm bài học mới, cân nhắc dữ kiện loại riêng.
 
 ### BH-07 · Độ dài bám theo video gốc
 - **Bước:** đề bài · **Gặp:** 1 lần (04/12/2026, video gốc 8 s) · **Trạng thái:** ĐÃ TỰ ĐỘNG

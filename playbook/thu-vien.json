@@ -238,7 +238,10 @@
       "ten": "Gọi đúng chiều cao / vóc dáng",
       "mau": "Anh em chỉ mét sáu mấy thì xem ngay em này.",
       "energy": "trung",
-      "nguon": "mau-04-12-dot1"
+      "nguon": "mau-04-12-dot1",
+      "needs": [
+        "quan_ao"
+      ]
     },
     {
       "id": "dip-so-lo",
@@ -497,7 +500,10 @@
         30,
         45
       ],
-      "nguon": "ducthuanreview"
+      "nguon": "ducthuanreview",
+      "needs": [
+        "quan_ao"
+      ]
     },
     {
       "id": "khen-bang-chung-dung-that",
@@ -560,7 +566,10 @@
         36,
         42
       ],
-      "nguon": "mau-04-12-dot1"
+      "nguon": "mau-04-12-dot1",
+      "needs": [
+        "quan_ao"
+      ]
     },
     {
       "id": "chuyen-rieng-ly-do",
@@ -604,6 +613,9 @@
       "needs_any": [
         "trai_nghiem",
         "person"
+      ],
+      "needs": [
+        "quan_ao"
       ]
     },
     {
@@ -672,7 +684,8 @@
       ],
       "nguon": "mau-04-12-dot2",
       "needs": [
-        "do_ben"
+        "do_ben",
+        "quan_ao"
       ]
     },
     {
@@ -694,7 +707,8 @@
       ],
       "nguon": "mau-04-12-dot2",
       "needs": [
-        "do_ben"
+        "do_ben",
+        "quan_ao"
       ]
     },
     {
@@ -735,7 +749,10 @@
         42,
         48
       ],
-      "nguon": "mau-04-12-dot2"
+      "nguon": "mau-04-12-dot2",
+      "needs": [
+        "quan_ao"
+      ]
     },
     {
       "id": "khong-loi-chu-thich",

@@ -32,14 +32,32 @@ STYLE_OF_ENERGY = {"Cao": ["chot-don", "nang-dong"], "Trung bình cao": ["chot-d
 
 
 # ---------------------------------------------------------------- dữ kiện sản phẩm
+QUAN_AO_RE = re.compile(r"\b(quần|áo|váy|đầm|sơ mi|vest|blazer|hoodie|cardigan|jeans?|kaki|khaki|polo|t-shirt)\b")
+
+
+def la_quan_ao(info: str) -> bool:
+    """Sản phẩm là quần áo? Chỉ xét TÊN (dòng tiêu đề + tên đầy đủ) và dòng "Loại sản phẩm" — không xét cả bài, vì
+    phụ kiện hay ghi "phối với áo sơ mi" (bài học BH-06: kính râm bị bốc đề bài "mặc thử theo size")."""
+    low = info.lower()
+    phan = [low.split("\n", 1)[0]]
+    m = re.search(r"\*\*tên đầy đủ[^\n]*\n([^\n]+)", low)
+    if m:
+        phan.append(m.group(1))
+    m = re.search(r"\|\s*loại sản phẩm\s*\|([^|\n]+)", low)
+    if m:
+        phan.append(m.group(1))
+    return bool(QUAN_AO_RE.search(" ".join(phan)))
+
+
 def facts(clip: dict) -> set[str]:
     info = clip.get("info") or ""
+    f0 = {"quan_ao"} if la_quan_ao(info) else set()  # khung/cách dựng nói size, vải, form, "mặc" cần dữ kiện này
     known = info.split("## Chưa lấy được")[0].lower()
     # bỏ khối "Tên đầy đủ" (tên rao bán hay gắn "[mở bán Tết]", "[DEAL]"…) — không phải ưu đãi/dữ kiện thật
     known = re.sub(r"\*\*tên đầy đủ[^\n]*\n(?:[^\n]+\n)*", "", known)
     # bỏ dòng ghi rõ là KHÔNG dùng (vd "banner khuyến mãi … KHÔNG nói trong video")
     known = "\n".join(l for l in known.splitlines() if not re.search(r"không (nói|dùng)", l))
-    f = set()
+    f = set(f0)
     if re.search(r"(giá|price)[^\n|]*\|?\s*[^\n]*\d[\d.,]*\s*(k|đ|vnđ|nghìn|000)", known):
         f.add("price")
     if re.search(r"(giảm giá|giảm \d|deal|khuyến mãi|voucher|ưu đãi|sale|mở bán)", known):
@@ -133,6 +151,12 @@ APPROACH_NEEDS = {  # cách dựng cần dữ kiện gì (theo tên file)
     "con-so-khung": ["sold"], "trich-dan-khach": ["rating"], "dem-nguoc-ba-hai-mot": ["price"], "bao-hanh": ["__never"], "hoan-tien": ["__never"],
     "tat-ca-bang-chung": ["rating", "sold"], "so-sanh-cu-moi": ["__never"], "mac-thu-truoc-sau": ["person"],
     "ke-chuyen-nguoi-mac": ["person"], "can-canh-duong-may": ["detail"], "cham-chat-lieu": ["material"],
+    # chỉ hợp quần áo (BH-06): nhiều cách mặc, công sở, lookbook nhiều bộ, mặc thử theo chiều cao, xoè màu sờ vải
+    "mot-mon-nhieu-cach": ["quan_ao"], "voice-cau-chuyen-quy-ong": ["quan_ao"], "lookbook-nhieu-bo": ["quan_ao"],
+    "mac-thu-theo-chieu-cao": ["quan_ao"], "xoe-mau-so-chat": ["quan_ao", "material"],
+    # "mình dùng từ năm ngoái tới giờ" là xương sống -> phải có trải nghiệm dùng thật (BH-04)
+    "bang-chung-dung-lau": ["trai_nghiem"],
+    "nguoi-noi-cam-sp-anh-that": ["trai_nghiem"],  # câu chuyện thật của người nói là lý do mua
 }
 
 
@@ -227,7 +251,9 @@ def plan(project: Path, seed: int | None = None) -> dict:
     if ap["nguon"] == "kenh-mau" and ("speech" in f or kenh == kenh_mod.CO_NGUOI):  # có người: không thẻ 3D che người
         cards = [c for c in cards if c["id"] in ("khong", "so-lieu-giua")] or cards
     card = pick(rng, cards, "hf", hist, product, key=lambda c: c["id"], weight=lambda c: c.get("w", 1))
-    cta = pick(rng, LIB["cta"], "cta", hist, product)
+    # CTA nói "size" chỉ cho quần áo (BH-06)
+    ctas = [c for c in LIB["cta"] if "quan_ao" in f or "size" not in c.lower()]
+    cta = pick(rng, ctas, "cta", hist, product)
     # độ dài: giọng đọc quyết định (shop 04/12/2026) — ngẫu nhiên trong 30–49 s, KHÔNG theo độ dài video gốc
     # (gốc ngắn thì dùng lại cảnh, đổi zoom/điểm giữ) và không theo cách dựng; cửa sổ 6 s quanh một mốc ngẫu nhiên
     rong = LIB.get("do_dai_cua_so", 6)
