@@ -89,7 +89,27 @@ def build_timeline(script, style, project, source=None):
     gap = style["gap_between_lines"]
     cache = project / "cache" / "voice"
     t = 0.0
-    for line in script["lines"]:
+    # đọc liền (mặc định với giọng clone): mỗi chuỗi câu "speak" liên tiếp đọc MỘT lần rồi chia theo chỗ ngắt hơi;
+    # khoảng lặng giữa các câu là chỗ ngắt thật của giọng, không chèn gap_between_lines
+    take = {}
+    if script["voice"].get("engine") in ("clonevoice", "vieneu") and script["voice"].get("lien", True):
+        runs, cur = [], []
+        for i, line in enumerate(script["lines"]):
+            if line.get("orig") or line.get("mute"):
+                runs, cur = runs + [cur], []
+            else:
+                cur.append(i)
+        for run in runs + [cur]:
+            if len(run) < 2:
+                continue
+            try:
+                parts = tts.say_take([script["lines"][i]["speak"] for i in run], script["voice"], cache)
+            except Exception as e:  # đọc liền lỗi: về kiểu từng câu (vẫn cùng giọng)
+                print(f"  ! đọc liền lỗi ({e}) — đọc từng câu")
+                break
+            for i, (w, g) in zip(run, parts):
+                take[i] = (w, g if i != run[-1] else None)
+    for li, line in enumerate(script["lines"]):
         if line.get("orig"):
             a, b = float(line["orig"]["start"]), float(line["orig"]["end"])
             wav = orig_wav(source, a, b, cache)
@@ -100,10 +120,12 @@ def build_timeline(script, style, project, source=None):
             if not wav.exists():
                 subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "anullsrc=r=44100:cl=mono",
                                 "-t", f"{float(line['mute']):.2f}", str(wav)], check=True)
+        elif li in take:
+            wav = take[li][0]
         else:
             try:
                 wav = tts.say(line["speak"], script["voice"], cache)
-            except Exception as e:  # giọng hỏng: CHỈ đổi giọng khi script ghi rõ "fallback" (shop luôn dùng Giọng Shop)
+            except Exception as e:  # giọng hỏng: CHỈ đổi giọng khi script ghi rõ "fallback" (shop luôn dùng giọng chuẩn Minh Quân)
                 fb = script["voice"].get("fallback")
                 if not fb or script["voice"].get("engine") == fb.get("engine"):
                     raise SystemExit(f"DỪNG: giọng {script['voice'].get('voice', script['voice'].get('engine'))} lỗi: "
@@ -114,6 +136,8 @@ def build_timeline(script, style, project, source=None):
         d = tts.duration(wav)
         line["_wav"], line["_start"], line["_dur"] = wav, t, d
         # lời gốc nối sát nhau cho tự nhiên; câu AI giữ khoảng thở của style
+        if li in take and take[li][1] is not None:
+            line["gap"] = take[li][1]  # khoảng ngắt thật của bản đọc liền
         t += d + line.get("gap", 0.06 if line.get("orig") else gap)
     last_gap = script["lines"][-1].get("gap", 0.06 if script["lines"][-1].get("orig") else gap)
     total = t - last_gap + style["tail"]

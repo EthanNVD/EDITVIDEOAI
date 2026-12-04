@@ -10,7 +10,7 @@
   "zoom_amount": 0.05,
   "text_mode": "plain",
   "hf": false,
-  "plain": {"font": "Be Vietnam Pro Black", "upper": true, "title_size": 92, "title2_ratio": 0.92, "label_size": 68, "big_size": 120, "title_y": 470, "label_y": 1080, "big_y": 900, "bord": 6, "shad": 3, "outline_color": "&H00202020", "accent_title": true, "fade_in_ms": 160, "fade_out_ms": 220, "title_hold": 3.2, "hold": 2.4, "gap": 2.0, "max_texts": 3, "drop": ["ticker"], "look": "macarthur", "font2": "Montserrat Black", "label_font": "Montserrat ExtraBold", "big_font": "Montserrat Black", "max_width": 900, "line2_gap": 1.5, "bord2": 5, "glow_color": "&H0033CCFF", "glow_bord": 14, "glow_blur": 9},
+  "plain": {"font": "Be Vietnam Pro Black", "upper": true, "title_size": 92, "title2_ratio": 0.92, "label_size": 68, "big_size": 120, "title_y": 470, "label_y": 1080, "big_y": 900, "bord": 6, "shad": 3, "outline_color": "&H00202020", "accent_title": true, "fade_in_ms": 160, "fade_out_ms": 220, "title_hold": 4.3, "hold": 2.4, "gap": 2.0, "max_texts": 3, "drop": ["ticker"], "look": "macarthur", "font2": "Montserrat Black", "label_font": "Montserrat ExtraBold", "big_font": "Montserrat Black", "max_width": 900, "line2_gap": 1.5, "bord2": 5, "glow_color": "&H0033CCFF", "glow_bord": 14, "glow_blur": 9},
   "cut_sfx": false,
   "flash_on_line_change": false,
   "gap_between_lines": 0.22,

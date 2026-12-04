@@ -35,8 +35,16 @@ Tự động 100%: **không hỏi lại người dùng** trừ khi thiếu thứ
 5. **Từ cấm**: `playbook/tu-cam.json` (rẻ nhất, số 1, cam kết, tên nền tảng, body shaming, kéo khách ra ngoài…).
    Render tự chạy `tools/policy_check.py` và dừng nếu còn từ CẤM. Từ CẢNH BÁO chỉ dùng khi có bằng chứng trong thông tin.
 6. **Mỗi video một khác**: luôn bốc đề bài bằng `make.py plan` và làm theo đề bài, không tự chọn theo thói quen.
-7. Giọng mặc định: `{"engine":"clonevoice","voice":"Giọng Shop","speed":1.34,"steps":16}` — giọng chính
-   của shop, clone từ mẫu (`assets/voices/giong-shop`, đổi mẫu 04/12/2026), 1.34 = ~6 âm tiết/giây (mẫu giọng đọc chậm nên phải tăng tốc). Chỉ đổi giọng khi shop yêu cầu.
+7. Giọng mặc định: `{"engine":"clonevoice","voice":"Minh Quân","speed":1.0,"steps":32}` — giọng chính
+   của shop từ 04/12/2026 (`assets/voices/minh-quan`), ~4,85 đơn vị/giây, đọc liền theo cụm ~14 s. Chỉ đổi giọng khi shop yêu cầu.
+8. **Hai kiểu dựng theo 2 kênh** (shop 04/12/2026; `tools/kenh.py`, cấu hình `playbook/thu-vien.json → kenh`):
+   - video thô **KHÔNG có người mặc** (bày phẳng, tay cầm/sờ vải, mở hộp, xoè màu) → **kiểu MAC ARTHUR**
+     (@macarthur.men): style `voice-quy-ong` (tiêu đề TÊN HÃNG viền đen + dòng vàng phát sáng, cảnh chậm), giọng văn
+     tư vấn thương hiệu (`quy-ong-thuong-hieu`, `tu-van-thuong-hieu`); không nói như đang có người mặc.
+   - video thô **CÓ người mặc / người đứng** → **kiểu review** (@ducthuanreview): style `voice-nang-dong` (chữ trắng
+     không viền hiện từng từ, nhịp review), giọng văn `review-anh-em` / `chu-shop-ke-that`; không thẻ che người.
+   `make.py new` tự dò bằng mặt người (ghi `clip.json → kenh`); quay từ cổ xuống thì máy không thấy → xem sheet và
+   sửa `PY tools/make.py kenh "work/<...>" nguoi|khong-nguoi` (tự bốc lại đề bài). `soat` báo LỖI nếu style sai kênh.
 
 ## Cả lô: thư mục nhiều video + file link sản phẩm (CÁCH CHẠY CHÍNH)
 

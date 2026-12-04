@@ -7,6 +7,7 @@
 Đề bài gồm: cách dựng (edit-library), phong cách (styles), kiểu hook, khung kịch bản, mẹo giữ chân,
 bộ chuyển cảnh, thẻ HyperFrames, câu CTA, tốc độ giọng, độ dài mục tiêu, kiểu kịch bản mẫu (nếu có).
 - Lọc theo dữ kiện sản phẩm thật (có giá? có sao? có màu?...) và theo video có thoại hay không.
+- Theo KÊNH của video thô (tools/kenh.py): không có người mặc -> kiểu MAC ARTHUR, có người mặc -> kiểu review.
 - Bốc ngẫu nhiên có trọng số; món nào dùng càng gần đây trọng số càng thấp (cùng sản phẩm phạt nặng hơn).
 - Thêm nguyên liệu: sửa playbook/thu-vien.json, thêm file vào edit-library/approaches/, styles/,
   hf/templates/, playbook/kich-ban/phong-cach/ — không cần sửa file này.
@@ -20,6 +21,8 @@ import sys
 import time
 from collections import Counter
 from pathlib import Path
+
+import kenh as kenh_mod
 
 ROOT = Path(__file__).resolve().parents[1]
 LIB = json.loads((ROOT / "playbook" / "thu-vien.json").read_text(encoding="utf-8"))
@@ -121,7 +124,7 @@ APPROACH_NEEDS = {  # cách dựng cần dữ kiện gì (theo tên file)
     "dem-nguoc-het-sale": ["promo"], "khach-moi": ["promo"], "sao-mo-dau": ["rating"], "luot-ban": ["sold"],
     "con-so-khung": ["sold"], "trich-dan-khach": ["rating"], "dem-nguoc-ba-hai-mot": ["price"], "bao-hanh": ["__never"], "hoan-tien": ["__never"],
     "tat-ca-bang-chung": ["rating", "sold"], "so-sanh-cu-moi": ["__never"], "mac-thu-truoc-sau": ["person"],
-    "ke-chuyen-nguoi-mac": [], "can-canh-duong-may": ["detail"], "cham-chat-lieu": ["material"],
+    "ke-chuyen-nguoi-mac": ["person"], "can-canh-duong-may": ["detail"], "cham-chat-lieu": ["material"],
 }
 
 
@@ -163,11 +166,17 @@ def approach_ok(a: dict, f: set[str]) -> bool:
 def plan(project: Path, seed: int | None = None) -> dict:
     clip = json.loads((project / "clip.json").read_text(encoding="utf-8"))
     f = facts(clip)
+    # 2 kênh, 2 kiểu dựng: không có người mặc -> MAC ARTHUR (voice-quy-ong); có người mặc -> review (voice-nang-dong)
+    kenh = kenh_mod.cua_clip(clip)
+    kcfg = kenh_mod.cau_hinh().get(kenh) or {}
+    if kenh == kenh_mod.CO_NGUOI:
+        f.add("person")
     hist = history()
     product = clip.get("product")
     rng = random.Random(seed if seed is not None else time.time_ns())
 
     aps = [a for a in approaches() if approach_ok(a, f)]
+    aps = [a for a in aps if kenh_mod.cach_dung_hop(a["style"], kenh)] or aps
     # thư viện kênh mẫu được ưu tiên; thư viện cũ (nhiều hiệu ứng kiểu affiliate) chỉ là dự phòng
     main = [a for a in aps if a["nguon"] == "kenh-mau"]
     if main and rng.random() < LIB.get("uu_tien_kenh_mau", 0.9):
@@ -184,6 +193,10 @@ def plan(project: Path, seed: int | None = None) -> dict:
         # lồng voice: chỉ dùng style chữ không nền + nhạc to hơn
         voice_st = [s for s in styles() if s.startswith("voice-")]
         style = pick(rng, voice_st, "style", hist, product) if voice_st else style
+    if LIB.get("che_do", "long-voice") == "long-voice" and kcfg.get("style") in styles():
+        style = kcfg["style"]  # lồng voice: mỗi kênh đúng một style (kiểu chữ + nhịp của kênh mẫu)
+    elif kcfg.get("cach_dung_style") and style not in kcfg["cach_dung_style"]:
+        style = next((s for s in kcfg["cach_dung_style"] if s in styles()), style)
     hooks = [h for h in LIB["hook_types"] if ok(h, f)]
     hook = pick(rng, hooks, "hook", hist, product, key=lambda h: h["id"])
     frames = [k for k in LIB["khung_kich_ban"] if ok(k, f)]
@@ -202,7 +215,7 @@ def plan(project: Path, seed: int | None = None) -> dict:
     else:
         trans = pick(rng, LIB["bo_chuyen_canh"], "transitions", hist, product, key=lambda t: "+".join(t))
     cards = [c for c in LIB["the_hyperframes"] if ok(c, f)]
-    if ap["nguon"] == "kenh-mau" and "speech" in f:  # video người nói: không thẻ 3D che người (kênh mẫu không dùng)
+    if ap["nguon"] == "kenh-mau" and ("speech" in f or kenh == kenh_mod.CO_NGUOI):  # có người: không thẻ 3D che người
         cards = [c for c in cards if c["id"] in ("khong", "so-lieu-giua")] or cards
     card = pick(rng, cards, "hf", hist, product, key=lambda c: c["id"], weight=lambda c: c.get("w", 1))
     cta = pick(rng, LIB["cta"], "cta", hist, product)
@@ -212,9 +225,12 @@ def plan(project: Path, seed: int | None = None) -> dict:
         lo, hi = LIB.get("do_dai_review_noi", [34, 48])  # kênh mẫu: video người nói 33–50 s
     lo, hi = max(LEN_MIN, min(lo, LEN_MAX - 3)), min(LEN_MAX, max(hi, LEN_MIN + 3))
     sstyles = [s for s in script_styles() if not ("speech" in f and "khong-loi" in s["id"])]
+    if kcfg.get("giong_van"):  # giọng văn của kênh (MAC ARTHUR: tư vấn thương hiệu; review: anh em)
+        sstyles = [s for s in sstyles if s["id"] in kcfg["giong_van"]] or sstyles
     sstyle = pick(rng, sstyles, "script_style", hist, product, key=lambda s: s["id"]) if sstyles else None
     p = {
         "project": str(project), "product": product, "facts": sorted(f),
+        "kenh": kenh, "kenh_ten": kcfg.get("ten", kenh),
         "approach": ap["id"], "approach_name": ap["ten"], "approach_file": ap["file"], "approach_idea": ap["y_tuong"],
         "style": style, "hook": hook["id"], "hook_name": hook["ten"], "hook_example": hook.get("mau"),
         "frame": frame["id"], "frame_name": frame["ten"], "frame_lines": frame["cau"],
@@ -231,6 +247,8 @@ def plan(project: Path, seed: int | None = None) -> dict:
 def brief(p: dict) -> str:
     out = [
         f"ĐỀ BÀI cho {p['project']}",
+        f"- KÊNH: {p.get('kenh_ten') or p.get('kenh') or '?'} — dựng đúng kiểu kênh này (sai thì: make.py kenh <dự án> "
+        f"nguoi|khong-nguoi, rồi viết lại kịch bản)",
         f"- Cách dựng chính: #{p['approach']} {p['approach_name']} — {p['approach_idea']} (đọc {p['approach_file']}; "
         f"nếu có mục (h) 'Dấu hiệu riêng' thì làm đúng để không lẫn kiểu)",
         f"- Phong cách: {p['style']} | Bộ chuyển cảnh: {p['transitions']} | Thẻ HyperFrames: {p['hf_name']}",
@@ -251,7 +269,7 @@ def log(project: Path):
     if not pf.exists():
         return
     p = json.loads(pf.read_text(encoding="utf-8"))
-    keep = {k: p.get(k) for k in ("product", "approach", "style", "hook", "frame", "retention", "transitions",
+    keep = {k: p.get(k) for k in ("product", "kenh", "approach", "style", "hook", "frame", "retention", "transitions",
                                   "hf", "cta", "script_style")}
     keep["project"], keep["time"] = str(project), time.strftime("%Y-%m-%d %H:%M")
     HISTORY.parent.mkdir(parents=True, exist_ok=True)

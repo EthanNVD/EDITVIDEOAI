@@ -28,11 +28,12 @@ BẢN (`script.json`), và soát ảnh kiểm tra. Làm đúng thứ tự các b
 
 | Mục | Giá trị |
 |---|---|
-| Giọng | `"voice": {"engine": "clonevoice", "voice": "Giọng Shop", "speed": 1.34, "steps": 16}` — giọng chính của shop (`assets/voices/giong-shop`). Shop đã chọn giữ 16 bước. |
-| Giọng tùy chọn | `Adam`, `Minh Quân` (`assets/voices/adam`, `minh-quan`), tốc độ gốc 1.0. **Chỉ dùng khi shop bảo thử**: `"voice": {"engine": "clonevoice", "voice": "Minh Quân", "steps": 16}`. Soát chỉ cảnh báo; độ dài ước theo Giọng Shop nên có thể lệch (Adam ở 1.0 dài hơn ~30–40 %). |
-| Tốc độ lời | Giọng Shop đọc ~6 âm tiết/giây. **Ngân sách: số âm tiết ≈ số giây × 5,5** (đã trừ chỗ nghỉ). |
+| Giọng | `"voice": {"engine": "clonevoice", "voice": "Minh Quân", "speed": 1.0, "steps": 32}` — giọng chính của shop từ 04/12/2026 (`assets/voices/minh-quan`, giọng Hà Nội, tốc độ gốc). 32 bước, ĐỌC LIỀN theo cụm ~14 s rồi bộ dựng tự chia câu theo chỗ ngắt hơi để cắt cảnh khớp lời (nhận dạng lời kiểm tra sót chữ, tự đọc lại). |
+| Giọng tùy chọn | `Giọng Shop` (speed 1.34, nhanh), `Adam` (1.0). **Chỉ dùng khi shop bảo thử**. |
+| Tốc độ lời | Minh Quân đọc ~4,85 đơn vị/giây (soát tự tính theo `rate` trong voice.json). **Ngân sách: số âm tiết ≈ số giây × 4,3** (đã trừ chỗ nghỉ) — kịch bản ngắn hơn giọng cũ ~25 %. |
 | Độ dài video | Theo `target_seconds` trong `plan.json` (30–49 s). Không bao giờ quá 49,5 s (máy chặn). |
 | Video thô | Tắt tiếng (không có lời gốc). Có mặt người: dùng thoải mái. Không chỉnh màu (đang tắt). |
+| **2 kiểu dựng (2 kênh)** | Video **KHÔNG có người mặc** (bày phẳng, tay cầm/sờ vải, mở hộp, xoè màu) → **kiểu MAC ARTHUR** (`kenh: macarthur`, style `voice-quy-ong`). Video **CÓ người mặc / người đứng** → **kiểu review** (`kenh: review`, style `voice-nang-dong`). Máy tự dò lúc chuẩn bị, ghi vào `clip.json` + `plan.json`; xem bảng ở 5.1b. |
 | Chữ trên hình | Rất ít: logo hãng (tự lấy), hook 1–2 dòng nếu cần, tối đa 2 nhãn số liệu thật, mũi tên CTA cuối. Không phụ đề lời đọc. Không SFX. |
 | CTA | Câu cuối nói "giỏ hàng góc trái"; trên hình chỉ có mũi tên. **Không nhắc tên nền tảng** (TikTok, Shopee, Facebook…). |
 | Tiếng Anh | Tên/từ tiếng Anh viết **đúng chính tả gốc** ("Slim Fit", "T-MAX Luxury"), không phiên âm. |
@@ -148,6 +149,26 @@ Làm cho video đầu tiên trong danh sách "Viết kịch bản…". Dự án 
 | `script_style_file` | giọng văn | đọc file đó, viết theo giọng văn đó |
 
 Đề bài vô lý với video (vd đòi cận khoá mà video không có) → `PY tools\make.py plan "<DA>"` để bốc lại (tối đa 3 lần).
+
+**5.1b Kiểm KÊNH (kiểu dựng)** — `plan.json → kenh`. Máy dò bằng mặt người: người mặc mà quay từ cổ xuống / chỉ
+quay chân thì máy KHÔNG thấy → nhìn `sheet.jpg` rồi tự quyết:
+
+| Trên sheet thấy | Kênh đúng | Sai thì chạy |
+|---|---|---|
+| Chỉ có sản phẩm: bày phẳng, treo móc, tay cầm/sờ/lật vải, mở hộp, xoè màu | `macarthur` | `PY tools\make.py kenh "<DA>" khong-nguoi` |
+| Có người mặc sản phẩm / người đứng (dù không lộ mặt) ở phần lớn video | `review` | `PY tools\make.py kenh "<DA>" nguoi` |
+
+Lệnh `kenh` tự bốc lại đề bài theo kênh mới (đọc lại 5.1). Hai kiểu viết và dựng KHÁC nhau:
+
+| | Kiểu MAC ARTHUR (không người mặc) | Kiểu review (có người mặc) |
+|---|---|---|
+| Học từ | @macarthur.men — thương hiệu quý ông | @ducthuanreview — review cá nhân |
+| Style | `voice-quy-ong`: tiêu đề TÊN HÃNG trắng viền đen + dòng tên sản phẩm vàng phát sáng, cảnh chậm ≥ 3,4 s, zoom chậm, nhạc sang 82 BPM | `voice-nang-dong`: chữ trắng in hoa không viền hiện từng từ giữa khung, cắt nhịp review, nhạc 100 BPM |
+| Giọng văn | tư vấn thương hiệu ("các anh", "em"): chất liệu, đường may, chi tiết tay đang chỉ, dịp mặc | review "anh em" / chủ shop kể: mặc lên thấy gì — form, dáng, chiều cao, cảm giác cả ngày |
+| Cảnh | chi tiết trước, toàn thân sản phẩm sau; mỗi câu khớp chỗ tay đang chạm | cảnh người mặc là chính; xen cận chi tiết khi nói vải/đường may |
+| Không được | nói "anh mặc lên thấy…/như em đang mặc" (không có cảnh mặc để khớp) | thẻ hiệu ứng che người; giọng trịnh trọng kiểu quảng cáo hãng |
+
+`make.py soat` báo LỖI nếu `style` không đúng kênh.
 
 **5.2 Đọc thông tin** — `<DA>/clip.json`: `info` (= thông tin sản phẩm thật), `doan_lien` (các đoạn quay liền mạch,
 mỗi cảnh phải nằm trọn trong một đoạn), `duration` (độ dài video gốc).
@@ -276,7 +297,7 @@ Thành phẩm nằm ở `dau-ra/<LÔ>/<sản phẩm>/`: `<clip>.mp4`, `<clip>.tx
 ```powershell
 .venv\Scripts\python.exe tools\make.py plan "work/<sp>/<clip>"
 ```
-Viết script.json theo 5.1–5.9, rồi:
+Kênh sai so với sheet (5.1b) → `make.py kenh "work/<sp>/<clip>" nguoi|khong-nguoi`. Viết script.json theo 5.1–5.9, rồi:
 ```powershell
 .venv\Scripts\python.exe tools\make.py render "work/<sp>/<clip>"
 ```

@@ -1,7 +1,8 @@
 {
-    "name":  "Giọng Shop",
-    "description":  "Giọng chính của shop từ 04/12/2026 (thay giọng nam cũ). Cùng mẫu với giọng tùy chọn Adam (saydivoice Adam-Hot-Tiktok, 7,1 s), nhưng đọc nhanh hơn để giữ chuẩn độ dài video.",
-    "speed":  1.34,
-    "speed_note":  "1,34 = ~6,3 đơn vị/giây, dài bằng giọng cũ (0,997 lần trên 16 câu); mẫu gốc đọc chậm, ở 0,92 dài gấp 1,42 lần. Đo 04/12/2026.",
-    "transcript":  "Xin chào mọi người, lại là mình đây. Hôm nay thử một giọng mới nhé. Nghe xong, đảm bảo bạn sẽ muốn nghe thêm lần nữa."
+    "name": "Giọng Shop",
+    "description": "Giọng chính của shop từ 04/12/2026 (thay giọng nam cũ). Cùng mẫu với giọng tùy chọn Adam (saydivoice Adam-Hot-Tiktok, 7,1 s), nhưng đọc nhanh hơn để giữ chuẩn độ dài video.",
+    "speed": 1.34,
+    "speed_note": "1,34 = ~6,3 đơn vị/giây, dài bằng giọng cũ (0,997 lần trên 16 câu); mẫu gốc đọc chậm, ở 0,92 dài gấp 1,42 lần. Đo 04/12/2026.",
+    "transcript": "Xin chào mọi người, lại là mình đây. Hôm nay thử một giọng mới nhé. Nghe xong, đảm bảo bạn sẽ muốn nghe thêm lần nữa.",
+    "rate": 6.28
 }

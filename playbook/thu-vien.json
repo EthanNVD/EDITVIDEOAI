@@ -888,5 +888,21 @@
     ]
   ],
   "uu_tien_kenh_mau": 0.9,
+  "kenh": {
+    "_ghi_chu": "2 kiểu dựng theo 2 kênh (shop 04/12/2026): video thô KHÔNG có người mặc (bày phẳng, tay cầm/sờ vải, mở hộp) -> kiểu MAC ARTHUR; CÓ người mặc/người đứng -> kiểu review. tools/kenh.py tự dò bằng mặt người (tỉ lệ khung có mặt >= nguong_mat -> review), ghi clip.json 'kenh'; sửa tay: make.py kenh <dự án> nguoi|khong-nguoi. variety.py chỉ bốc cách dựng có style gợi ý trong cach_dung_style, ép style của kênh và chỉ bốc giọng văn trong giong_van.",
+    "nguong_mat": 0.25,
+    "macarthur": {
+      "ten": "Kiểu MAC ARTHUR (@macarthur.men) — video không có người mặc",
+      "style": "voice-quy-ong",
+      "cach_dung_style": ["voice-quy-ong", "quy-ong", "sang-trong"],
+      "giong_van": ["quy-ong-thuong-hieu", "tu-van-thuong-hieu"]
+    },
+    "review": {
+      "ten": "Kiểu review (@ducthuanreview) — video có người mặc",
+      "style": "voice-nang-dong",
+      "cach_dung_style": ["voice-nang-dong", "review-noi", "nang-dong", "chot-don", "review-that"],
+      "giong_van": ["review-anh-em", "chu-shop-ke-that"]
+    }
+  },
   "_do_dai_ghi_chu": "Video ra 30–50 s tuỳ loại (shop 04/12/2026). Độ dài lấy theo mục 'Độ dài' của cách dựng trước, rồi tới khung kịch bản; variety.py luôn ép vào 30–49 s."
 }

@@ -1,7 +1,8 @@
 {
-    "name":  "Minh Quân",
-    "description":  "Giọng TÙY CHỌN (để thử dự án mới). Mẫu saydivoice van-dinh-pham HN - Minh Quân, giọng Hà Nội, 6,2 s, giữ nguyên tốc độ gốc.",
-    "speed":  1.0,
-    "speed_note":  "1,0 = tốc độ gốc của mẫu, chưa đo trên câu thật; soát ước độ dài theo Giọng Shop nên có thể lệch.",
-    "transcript":  "Xin chào mọi người. Lại là mình đây. Hôm nay thử một giọng mới nhé. Nghe xong, đảm bảo bạn sẽ muốn nghe thêm lần nữa."
+    "name": "Minh Quân",
+    "description": "Giọng CHÍNH của shop từ 04/12/2026 (shop chọn thay Giọng Shop). Mẫu saydivoice van-dinh-pham HN - Minh Quân, giọng Hà Nội, 6,2 s, giữ nguyên tốc độ gốc.",
+    "speed": 1.0,
+    "speed_note": "1,0 = tốc độ gốc; đo 04/12/2026 (32 bước, 7 câu thật): 4,85 đơn vị/giây — dài hơn Giọng Shop ~29 %.",
+    "transcript": "Xin chào mọi người. Lại là mình đây. Hôm nay thử một giọng mới nhé. Nghe xong, đảm bảo bạn sẽ muốn nghe thêm lần nữa.",
+    "rate": 4.85
 }

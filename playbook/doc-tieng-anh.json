@@ -1,5 +1,5 @@
 {
-  "_ghi_chu": "Bảng sửa chữ trước khi gửi giọng đọc (tools/tts.py tự áp, không phân biệt hoa thường, theo ranh giới từ). Giọng Shop (OmniVoice) đọc tiếng Anh viết NGUYÊN GỐC chuẩn hơn phiên âm (thử 04/12/2026: 'Luxury', 'Regular Fit', 'button down' nghe đúng; 'Lắc-xu-rỳ', 'Rê-giu-lờ Phít' nghe sai). Nên: tách từ ghép tiếng Anh, đổi phiên âm cũ về chính tả gốc. Thêm từ mới khi nghe thử thấy đọc sai.",
+  "_ghi_chu": "Bảng sửa chữ trước khi gửi giọng đọc (tools/tts.py tự áp, không phân biệt hoa thường, theo ranh giới từ). Giọng Shop (OmniVoice) đọc tiếng Anh viết NGUYÊN GỐC chuẩn hơn phiên âm (thử 04/12/2026: 'Luxury', 'Regular Fit', 'button down' nghe đúng; 'Lắc-xu-rỳ', 'Rê-giu-lờ Phít' nghe sai). Nên: tách từ ghép tiếng Anh, đổi phiên âm cũ về chính tả gốc. Thêm từ mới khi nghe thử thấy đọc sai. Minh Quân (thử 04/12/2026): 'BOUTON' viết hoa đọc 'bụt tôn' → viết 'Bouton'; 'BADASS' viết HOA đọc đúng, viết thường thành 'Ba Dash'; 'hai mươi WE' (20WE) nghe lạ → tránh đọc, để tên hãng trên tiêu đề.",
   "thay": {
     "Slimfit": "Slim Fit",
     "Slim-fit": "Slim Fit",
@@ -13,6 +13,7 @@
     "Rê-giu-lờ Phít": "Regular Fit",
     "Rê-giu-lờ": "Regular",
     "lô-phơ": "loafer",
-    "bút-tần đao": "button down"
+    "bút-tần đao": "button down",
+    "BOUTON": "Bouton"
   }
 }

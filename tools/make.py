@@ -12,6 +12,8 @@
   python tools/make.py new <video> [--product <SanPham/..>] [--out <thư mục ra>] [--strength 1.0] [--no-face]
         # ảnh lưới chọn cảnh + chỗ cắt gốc -> clip.json (chỉnh màu tắt; gốc không 9:16 thì chuẩn hoá master.mp4)
   python tools/make.py plan <work/...>                # bốc đề bài sáng tạo ngẫu nhiên, tránh lặp (plan.json)
+  python tools/make.py kenh <work/...> [nguoi|khong-nguoi]  # xem/sửa KÊNH: có người mặc -> kiểu review,
+                                                      # không người mặc -> kiểu MAC ARTHUR (sửa thì bốc lại đề bài)
   python tools/make.py giong <work/...>               # chỉ lồng giọng (GPU) vào cache — dây chuyền dùng
   python tools/make.py render <work/...>              # dựng video từ script.json
   python tools/make.py render-all <thư mục vào>       # dựng mọi dự án đã có script.json mà chưa có video
@@ -222,10 +224,14 @@ def new(clip: Path, product: Path | None, out_dir: Path | None, strength: float,
     if product and (product / "thong_tin_san_pham.md").exists():
         info = (product / "thong_tin_san_pham.md").read_text(encoding="utf-8")
     logo = next((str(p) for p in sorted(product.glob("logo*.*"))), None) if product else None
+    import kenh
+    k, ti_le = kenh.tu_do(master, dur)
+    print(f"   kênh: {k} (khung có mặt người {ti_le:.0%}) — sai thì: make.py kenh <dự án> nguoi|khong-nguoi")
     meta = {"clip": str(clip), "master": str(master), "duration": round(dur, 2),
             "product": product.name if product else None, "product_dir": str(product) if product else None,
             "logo": logo, "has_speech": False, "speech_ratio": 0.0, "cuts": cuts, "doan_lien": doan,
-            "sheets": sheets, "out_dir": str(out_dir.resolve()) if out_dir else None, "info": info}
+            "sheets": sheets, "out_dir": str(out_dir.resolve()) if out_dir else None, "info": info,
+            "kenh": k, "kenh_nguon": "tu-do", "ti_le_mat": ti_le}
     (proj / "clip.json").write_text(json.dumps(meta, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"\nDự án: {proj}\nThời lượng: {dur:.1f}s"
           f" | Sản phẩm: {product.name if product else 'CHƯA GHÉP — tự ghép theo ảnh hoặc ghi product_dir'}"
@@ -288,10 +294,34 @@ def check(proj: Path):
     print(f"{proj / 'check.jpg'}  (video {dur:.1f}s, khung tại {', '.join(f'{t:.1f}' for t in times)}s)")
 
 
+def set_kenh(proj: Path, gia_tri: str | None):
+    """Xem / sửa kênh của dự án: nguoi (có người mặc -> kiểu review) | khong-nguoi (kiểu MAC ARTHUR). Sửa thì bốc lại
+    đề bài (plan.json) theo kênh mới; script.json cũ (nếu có) viết theo kiểu kia -> phải viết lại."""
+    import kenh
+    import variety
+    proj = proj.resolve()
+    cj = proj / "clip.json"
+    clip = json.loads(cj.read_text(encoding="utf-8"))
+    if not gia_tri:
+        print(f"{proj.name}: kênh {clip.get('kenh') or '(chưa ghi — dò khi bốc đề bài)'}"
+              f" ({clip.get('kenh_nguon', '?')}, khung có mặt {clip.get('ti_le_mat', '?')})")
+        return
+    k = kenh.ALIAS.get(gia_tri.lower())
+    if not k:
+        raise SystemExit(f"Kênh '{gia_tri}' không hiểu — dùng: nguoi | khong-nguoi")
+    clip.update({"kenh": k, "kenh_nguon": "tay"})
+    cj.write_text(json.dumps(clip, ensure_ascii=False, indent=2), encoding="utf-8")
+    print(f"{proj.name}: kênh = {k}. Bốc lại đề bài:\n")
+    print(variety.brief(variety.plan(proj)))
+    if (proj / "script.json").exists():
+        print(f"\nCHÚ Ý: {proj / 'script.json'} viết theo đề bài cũ — viết lại theo đề bài trên rồi make.py soat.")
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(usage=__doc__)
     ap.add_argument("cmd")
     ap.add_argument("path", nargs="?")
+    ap.add_argument("gia_tri", nargs="?", help="kenh: nguoi | khong-nguoi")
     ap.add_argument("--product")
     ap.add_argument("--out")
     ap.add_argument("--strength", type=float, default=1.0)
@@ -325,6 +355,8 @@ if __name__ == "__main__":
     elif a.cmd == "plan":
         import variety
         print(variety.brief(variety.plan(Path(a.path).resolve())))
+    elif a.cmd == "kenh":
+        set_kenh(Path(a.path), a.gia_tri)
     elif a.cmd == "soat":
         import soat_kich_ban
         sys.exit(soat_kich_ban.soat(Path(a.path)))

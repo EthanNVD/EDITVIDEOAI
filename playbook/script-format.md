@@ -5,7 +5,7 @@
   "product": "01_Denizo_Quan_Kaki_Nam_929",
   "product_dir": "SanPham/01_Denizo_Quan_Kaki_Nam_929",
   "style": "review-that",
-  "voice": { "engine": "clonevoice", "voice": "Giọng Shop", "speed": 1.34, "steps": 16 },
+  "voice": { "engine": "clonevoice", "voice": "Minh Quân", "speed": 1.0, "steps": 32 },
   "logo": { "width": 190, "x": 40, "y": 40 },
   "hook_text": [],
   "lines": [

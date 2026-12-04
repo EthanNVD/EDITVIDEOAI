@@ -59,7 +59,7 @@ def main() -> int:
     (ok if (ROOT / "hf" / "node_modules").exists() else lambda m: bad(m, "npm install --prefix hf"))(
         "hf/node_modules (HyperFrames)")
 
-    print("== Giọng (Giọng Shop, clonevoice/OmniVoice)")
+    print("== Giọng (Minh Quân, clonevoice/OmniVoice)")
     man = json.loads((ROOT / "tools" / "runtime_manifest.json").read_text(encoding="utf-8"))
     mp = ROOT / "runtime" / man["model"]["dest"]
     if mp.exists() and mp.stat().st_size == man["model"]["size"]:
@@ -69,12 +69,12 @@ def main() -> int:
     eng = ROOT / "runtime" / "engines"
     have = sorted(p.name for p in eng.iterdir()) if eng.exists() else []
     (ok if have else lambda m: bad(m, rf"{PY} tools\setup_runtime.py"))(f"engine giọng: {', '.join(have) or 'không có'}")
-    gs = ROOT / "assets" / "voices" / "giong-shop"
+    gs = ROOT / "assets" / "voices" / "minh-quan"
     if (gs / "reference.wav").exists() and (gs / "voice.json").exists():
         vj = json.loads((gs / "voice.json").read_text(encoding="utf-8"))
-        ok(f"mẫu Giọng Shop (speed {vj.get('speed')})")
+        ok(f"mẫu giọng Minh Quân (speed {vj.get('speed')}, {vj.get('rate')} đơn vị/giây)")
     else:
-        bad("assets/voices/giong-shop (mẫu giọng shop)", "git pull — file này nằm trong repo")
+        bad("assets/voices/minh-quan (mẫu giọng chuẩn)", "git pull — file này nằm trong repo")
 
     print("== Phông, model phụ")
     fd = ROOT / "assets" / "fonts"

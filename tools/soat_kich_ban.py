@@ -3,7 +3,8 @@
 Dùng:  python tools/soat_kich_ban.py work/<sản phẩm>/<clip>      (hoặc make.py soat work/...)
 In LỖI (phải sửa) và CẢNH BÁO (nên xem). Thoát mã 1 nếu còn LỖI, 0 nếu sạch / chỉ cảnh báo.
 
-Độ dài ước theo tốc độ đo thật của Giọng Shop (speed 1.34, 16 bước; mẫu giọng mới đo lại 04/12/2026 trên 31 câu):
+Độ dài ước theo tốc độ đo thật của Giọng Shop (speed 1.34, đo ở 16 bước đọc từng câu; mẫu giọng mới đo lại 04/12/2026 trên 31 câu — từ 04/12/2026 chuẩn là
+32 bước đọc liền, độ dài thật đo trên bản đọc liền xem RATE bên dưới):
 6,28 "đơn vị"/giây (khớp độ dài 3 video thật ±0,3 s) — mỗi âm tiết = 1, dấu , ; : = 0,6, dấu . ! ? = 0,9. Sai số từng câu ±8 %.
 Lịch cảnh `visual` được tính bằng đúng hàm của render.py trên dòng thời gian ước lượng này.
 """
@@ -28,7 +29,7 @@ import tts  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 RATE = 6.28                      # đơn vị / giây, Giọng Shop speed 1.34 (hiệu chỉnh theo 3 video đã dựng)
-VOICE_CHUAN = {"engine": "clonevoice", "voice": "Giọng Shop", "speed": 1.34, "steps": 16}
+VOICE_CHUAN = {"engine": "clonevoice", "voice": "Minh Quân", "speed": 1.0, "steps": 32}  # shop chọn 04/12/2026
 MAX_S = 49.5
 CHAO = ("xin chào", "chào cả nhà", "chào các bạn", "chào anh em", "hôm nay mình giới thiệu",
         "hôm nay mình sẽ giới thiệu", "hôm nay em giới thiệu")
@@ -65,6 +66,15 @@ def giong_tuy_chon() -> dict[str, float]:
     return out
 
 
+def toc_do_doc(ten: str) -> float | None:
+    """Tốc độ đọc đo thật (đơn vị/giây, khoá "rate" trong voice.json) của giọng clone; None nếu chưa đo."""
+    for vj in (ROOT / "assets" / "voices").glob("*/voice.json"):
+        meta = json.loads(vj.read_text(encoding="utf-8"))
+        if meta.get("name", vj.parent.name).lower() == ten.lower():
+            return meta.get("rate")
+    return None
+
+
 def soat(project: Path) -> int:
     project = project.resolve()
     loi: list[str] = []
@@ -93,8 +103,9 @@ def soat(project: Path) -> int:
         if v.get("speed", toc_do) != toc_do:
             loi.append(f'voice.speed = {v.get("speed")!r}, giọng "{ten}" giữ tốc độ {toc_do} (voice.json) → bỏ "speed" '
                        f'hoặc ghi {toc_do}')
-        canh_bao.append(f'đang dùng giọng tùy chọn "{ten}" (speed {toc_do}), không phải Giọng Shop — độ dài ước dưới '
-                        f'đây tính theo Giọng Shop, video thật có thể dài hơn; xem lại độ dài sau khi lồng giọng')
+        if not toc_do_doc(ten):
+            canh_bao.append(f'giọng "{ten}" (speed {toc_do}) chưa đo tốc độ ("rate" trong voice.json) — độ dài ước '
+                            f'theo {RATE} đơn vị/giây, video thật có thể lệch; xem lại độ dài sau khi lồng giọng')
     else:
         for k, val in VOICE_CHUAN.items():
             if v.get(k) != val:
@@ -111,6 +122,15 @@ def soat(project: Path) -> int:
         style = json.loads(sf.read_text(encoding="utf-8"))
         if plan.get("style") and style_name != plan["style"]:
             canh_bao.append(f'style "{style_name}" khác đề bài "{plan["style"]}"')
+    # --- kênh: không người mặc -> kiểu MAC ARTHUR (voice-quy-ong), có người mặc -> kiểu review (voice-nang-dong)
+    kenh = plan.get("kenh")
+    kcfg = (json.loads((ROOT / "playbook" / "thu-vien.json").read_text(encoding="utf-8")).get("kenh") or {}).get(kenh) or {}
+    if kcfg.get("style") and style_name != kcfg["style"]:
+        loi.append(f'style "{style_name}" không phải kiểu kênh "{kenh}" ({kcfg.get("ten", "")}) → dùng "{kcfg["style"]}"; '
+                   f'nếu video thật ra {"KHÔNG" if kenh == "review" else "CÓ"} người mặc thì chạy make.py kenh '
+                   f'<dự án> {"khong-nguoi" if kenh == "review" else "nguoi"} rồi viết lại kịch bản')
+    elif not kenh:
+        canh_bao.append("plan.json chưa có kênh (đề bài cũ) — bốc lại: make.py kenh <dự án> nguoi|khong-nguoi")
 
     lines = script.get("lines") or []
     if not lines:
@@ -140,7 +160,7 @@ def soat(project: Path) -> int:
             txt = ln["speak"]
             speak_lines.append((lid, txt))
             w, syl = don_vi(tts.fix_english(txt))
-            d = w / RATE
+            d = w / (toc_do_doc(ten) or RATE)
             if re.search(r"\d", txt):
                 loi.append(f'câu "{lid}": có chữ số "{"".join(re.findall(r"[0-9.,%]+", txt))[:20]}" — viết số bằng chữ '
                            f'(vd 81 → "tám mốt", 4.8 → "bốn phẩy tám"); xem playbook/huong-dan-doc-so.md')

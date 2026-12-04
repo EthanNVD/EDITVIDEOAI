@@ -72,7 +72,7 @@
     "engine": "clonevoice",
     "voice": "Quốc Bảo",
     "speed": 1.2,
-    "steps": 16
+    "steps": 32
   },
   "hook_text": [
     "378K",

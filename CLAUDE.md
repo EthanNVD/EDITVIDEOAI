@@ -7,10 +7,17 @@
 - **Soát mọi script.json bằng `make.py soat <work/...>` trước khi lồng giọng** (độ dài, số, cảnh, CTA, từ cấm).
 - Thông tin sản phẩm: `SanPham/<NN_slug>/thong_tin_san_pham.md` + `anh_san_pham.jpg` (+ `logo.png` nếu có),
   tạo bằng skill `lay-thong-tin-san-pham`.
-- Chuẩn shop (không tự đổi): Giọng Shop `{"engine":"clonevoice","voice":"Giọng Shop","speed":1.34,"steps":16}`;
+- Chuẩn shop (không tự đổi): giọng **Minh Quân** `{"engine":"clonevoice","voice":"Minh Quân","speed":1.0,"steps":32}`
+  (shop chọn 04/12/2026; ~4,85 đơn vị/giây, chậm hơn Giọng Shop cũ ~29 % → kịch bản ngắn hơn), ĐỌC LIỀN theo cụm ~14 s
+  rồi chia câu theo chỗ ngắt hơi (`tts.say_take`; nhận dạng lời kiểm tra sót chữ, sót thì đọc lại). Không đọc từng câu
+  rồi ghép (nghe ngang, cụt); không đọc cả bài 50 s một lần (engine đọc sót cả cụm câu — đo 04/12/2026);
   video thô tắt tiếng (không nhận dạng lời, ghép sản phẩm bằng hình); chỉnh màu TẮT (`thu-vien.json → chinh_mau`);
   có mặt người OK; tiếng Anh viết chính tả gốc; chữ ít, không SFX; không tên nền tảng; video 30–49 s.
-  Giọng tùy chọn để thử dự án mới (chỉ khi shop bảo): `Adam`, `Minh Quân` (`assets/voices/`, tốc độ gốc 1.0).
+  Giọng tùy chọn (chỉ khi shop bảo): `Giọng Shop` (speed 1.34), `Adam` (`assets/voices/`).
+- **2 kiểu dựng theo 2 kênh** (shop 04/12/2026): video thô KHÔNG có người mặc (bày phẳng, tay sờ vải, mở hộp) →
+  **kiểu MAC ARTHUR** (style `voice-quy-ong`, giọng văn tư vấn thương hiệu); CÓ người mặc/người đứng → **kiểu review**
+  (style `voice-nang-dong`, giọng "anh em"). Máy tự dò bằng mặt người (`tools/kenh.py`); người mặc không lộ mặt thì
+  xem sheet và sửa `make.py kenh <work/...> nguoi|khong-nguoi`. Cấu hình: `playbook/thu-vien.json → kenh`.
 - Thư viện nguyên liệu (thêm dữ liệu, không sửa code): `playbook/thu-vien.json`, `edit-library/`, `recipes/`,
   `styles/`, `playbook/kich-ban/`, `hf/templates/`, `assets/`. Đồ mẫu để học: `mau/`.
 - Dữ liệu sinh ra, không phải mã: `work/` (trừ json), `dau-ra/`, `runtime/` (model giọng, ffmpeg), `.venv/`,

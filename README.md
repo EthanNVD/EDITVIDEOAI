@@ -1,7 +1,7 @@
 # EDITVIDEOAI — tự động làm video bán hàng 9:16
 
 Bỏ vào một thư mục **video thô (tắt tiếng) + file link sản phẩm** → ra video bán hàng dọc 30–49 s: kịch bản mới
-theo thông tin sản phẩm thật, lồng **Giọng Shop** (giọng clone chính của shop), dựng cắt theo lời, logo hãng, mũi tên
+theo thông tin sản phẩm thật, lồng giọng **Minh Quân** (giọng clone chính của shop), dựng cắt theo lời, logo hãng, mũi tên
 giỏ hàng, caption + hashtag. Claude Code viết kịch bản; máy lo phần còn lại.
 
 ```
@@ -56,8 +56,9 @@ Tốc độ đo trên máy shop (i5-10400F, RX 580 4 GB): lồng giọng ~2 phú
 
 | | |
 |---|---|
-| Giọng | Giọng Shop (`assets/voices/giong-shop`), speed 1.34, 16 bước — ~6 âm tiết/giây. Giọng tùy chọn: Adam, Minh Quân (tốc độ gốc) |
+| Giọng | Minh Quân (`assets/voices/minh-quan`), speed 1.0, 32 bước, đọc liền theo cụm ~14 s rồi nhận dạng lời kiểm tra sót chữ (đọc lại tối đa 3 lần) — ~4,85 đơn vị/giây, ngân sách ≈ số giây × 4,3 âm tiết. Giọng tùy chọn: Giọng Shop (speed 1.34), Adam |
 | Model giọng | OmniVoice Q8 + audio.cpp v0.9.1, tải đúng bản ghim (kiểm sha256) bởi `tools/setup_runtime.py` |
+| Kiểu dựng | 2 kiểu theo 2 kênh, máy tự chọn theo video thô: **không có người mặc** (bày phẳng, tay sờ vải, mở hộp) → kiểu **MAC ARTHUR** (`voice-quy-ong`, sang, chậm, tiêu đề tên hãng); **có người mặc** → kiểu **review** (`voice-nang-dong`, chữ hiện từng từ, giọng "anh em"). Sửa tay: `make.py kenh <work/...> nguoi\|khong-nguoi` |
 | Video | 9:16, 30–49 s, nén GPU (AMD AMF / NVIDIA NVENC), tự về CPU khi GPU lỗi |
 | Nội dung | không bịa (chỉ thông tin sản phẩm + điều thấy trong video), số đọc bằng chữ, tiếng Anh đúng chính tả, không tên nền tảng, chữ ít, không SFX |
 | Chỉnh màu | đang tắt (`playbook/thu-vien.json → chinh_mau: true` để bật) |
@@ -69,9 +70,9 @@ Tốc độ đo trên máy shop (i5-10400F, RX 580 4 GB): lồng giọng ~2 phú
 | `.claude/skills/lam-video/` | **quy trình chạy** + ví dụ + brief subagent |
 | `.claude/skills/edit-video-ban-hang/` | bộ luật chi tiết, nhánh kịch bản/edit/hàng loạt/học từ mẫu |
 | `.claude/skills/lay-thong-tin-san-pham/` | lấy tên + ảnh sản phẩm từ link |
-| `tools/` | `make.py` (lệnh chính), `lo.py` (lô + dây chuyền), `render.py`, `tts.py`, `soat_kich_ban.py`, `kiem_tra.py`, `gpu.py` |
+| `tools/` | `make.py` (lệnh chính), `lo.py` (lô + dây chuyền), `kenh.py` (chọn kiểu dựng theo kênh), `render.py`, `tts.py`, `soat_kich_ban.py`, `kiem_tra.py`, `gpu.py` |
 | `playbook/`, `edit-library/`, `recipes/`, `styles/`, `hf/templates/` | thư viện: hook, khung kịch bản, cách dựng, phong cách, thẻ hiệu ứng |
-| `assets/` | phông, nhạc, mẫu Giọng Shop, model dò mặt |
+| `assets/` | phông, nhạc, mẫu giọng (Minh Quân, Giọng Shop, Adam), model dò mặt |
 | `SanPham/` | thông tin + ảnh từng sản phẩm |
 | `VIDEO THO/` | lô video mẫu để chạy thử |
 | `work/` | dự án từng video (chỉ json được lưu trong git) |
@@ -80,5 +81,5 @@ Tốc độ đo trên máy shop (i5-10400F, RX 580 4 GB): lồng giọng ~2 phú
 ## Lưu ý giấy phép
 
 Model giọng OmniVoice theo giấy phép **CC-BY-NC** (phi thương mại) — xem điều khoản của model trước khi dùng cho
-mục đích thương mại. Mẫu Giọng Shop (`assets/voices/giong-shop/reference.wav`) phải là giọng shop có quyền dùng; không dùng để giả
+mục đích thương mại. Mẫu giọng (`assets/voices/*/reference.wav`) phải là giọng shop có quyền dùng; không dùng để giả
 giọng người khác.
