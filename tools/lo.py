@@ -306,6 +306,7 @@ def pipeline(folder: Path, wait: float = 1800, render_workers: int = 1):
     rq: "queue.Queue[Path]" = queue.Queue()
     queued_v, queued_r = set(), set()
     rejected: dict[Path, int] = {}  # kịch bản còn LỖI soát (theo mtime): không lồng giọng cho tới khi sửa
+    failed: dict[Path, int] = {}  # lồng giọng / dựng LỖI (theo mtime): không thử lại cho tới khi sửa script.json
     import contextlib
     import io
     import soat_kich_ban
@@ -335,6 +336,8 @@ def pipeline(folder: Path, wait: float = 1800, render_workers: int = 1):
                     queued_r.add(proj)  # thêm trước khi bỏ khỏi hàng giọng: vòng quét không xếp trùng
                 rq.put(proj)
             except (SystemExit, Exception) as e:
+                with lock:
+                    failed[proj] = mt
                 say(f"giọng LỖI {proj.name[:12]}: {e}")
                 mark(proj, giong=f"lỗi: {e}")
             finally:
@@ -346,6 +349,7 @@ def pipeline(folder: Path, wait: float = 1800, render_workers: int = 1):
             proj = rq.get()
             if proj is None:
                 return
+            mt = (proj / "script.json").stat().st_mtime_ns
             try:
                 t = time.time()
                 s = json.loads((proj / "script.json").read_text(encoding="utf-8"))
@@ -357,6 +361,8 @@ def pipeline(folder: Path, wait: float = 1800, render_workers: int = 1):
                 say(f"DỰNG XONG {proj.name[:12]} ({time.time() - t:.0f}s) -> xem {proj / 'check.jpg'}")
                 mark(proj, dung="xong", check=str(proj / "check.jpg"))
             except (SystemExit, Exception) as e:
+                with lock:
+                    failed[proj] = mt
                 say(f"dựng LỖI {proj.name[:12]}: {e}")
                 mark(proj, dung=f"lỗi: {e}")
             finally:
@@ -391,6 +397,9 @@ def pipeline(folder: Path, wait: float = 1800, render_workers: int = 1):
             mp4 = render.output_dir(s, proj) / f"{proj.name}.mp4"
             if not stale(proj, mp4):
                 continue
+            with lock:
+                if failed.get(proj) == sj.stat().st_mtime_ns:
+                    continue  # đã lỗi với đúng bản này: chờ sửa script.json (không tính là đang chờ)
             pending += 1
             if _voice_ok(proj):
                 with lock:
@@ -433,4 +442,6 @@ def pipeline(folder: Path, wait: float = 1800, render_workers: int = 1):
     for th in threads:
         th.join(timeout=5)
     run(folder, render_now=False)  # chép link/ảnh + tong-ket.md
+    if failed:
+        say(f"{len(failed)} video LỖI (xem {folder / 'day-chuyen.json'}): {', '.join(p.name[:12] for p in failed)}")
     say(f"HẾT dây chuyền · tổng {time.time() - t_start:.0f}s · thành phẩm {out_root}")

@@ -155,8 +155,11 @@ class _CloneVoice:
             "models": [{"id": self.model_id, "family": "omnivoice", "task": "tts", "mode": "offline",
                         "path": str(self.model_path.resolve())}],
         }), encoding="utf-8")
-        tmp = self.work / "tmp"
-        tmp.mkdir(exist_ok=True)
+        # thư mục tạm NGẮN: engine bung file phụ của model vào đây; đường > 260 ký tự trên Windows là engine thoát
+        # ngay (gặp khi dự án nằm sâu: ...\work\<sản phẩm>\<clip>\cache\clonevoice-engine\tmp\audiocpp-gguf\...)
+        import tempfile
+        tmp = Path(os.environ.get("LOCALAPPDATA") or tempfile.gettempdir()) / "evai-tts"
+        tmp.mkdir(parents=True, exist_ok=True)
         env = dict(os.environ, TEMP=str(tmp), TMP=str(tmp), TMPDIR=str(tmp))
         self.log = open(self.work / "engine.log", "ab")
         kwargs = {"cwd": str(self.exe.parent), "env": env, "stdout": self.log, "stderr": self.log}

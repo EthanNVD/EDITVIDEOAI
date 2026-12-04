@@ -27,6 +27,12 @@ def main() -> int:
         thieu += must
         print(f"  {'THIẾU' if must else 'NÊN  '}  {msg}\n           → {fix}")
 
+    print("== Thư mục dự án")
+    if len(str(ROOT)) > 60:
+        bad(f"đường dẫn dự án dài {len(str(ROOT))} ký tự ({ROOT})",
+            r"nên đặt ngắn, vd D:\EDITVIDEOAI (Windows giới hạn 260 ký tự cho đường dẫn file)", False)
+    else:
+        ok(f"{ROOT}")
     print("== Phần mềm")
     v = sys.version_info
     (ok if (v.major, v.minor) == (3, 12) else lambda m: bad(m, "cài Python 3.12, tạo lại .venv (cai-dat.ps1)"))(

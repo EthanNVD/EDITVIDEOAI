@@ -103,10 +103,11 @@ def build_timeline(script, style, project, source=None):
         else:
             try:
                 wav = tts.say(line["speak"], script["voice"], cache)
-            except Exception as e:  # giọng clone hỏng giữa chừng: đổi cả video sang giọng dự phòng cho đồng đều
-                fb = script["voice"].get("fallback", {"engine": "edge", "name": "vi-VN-NamMinhNeural", "rate": "+8%"})
-                if script["voice"].get("engine") == fb.get("engine"):
-                    raise
+            except Exception as e:  # giọng hỏng: CHỈ đổi giọng khi script ghi rõ "fallback" (shop luôn dùng Giọng Shop)
+                fb = script["voice"].get("fallback")
+                if not fb or script["voice"].get("engine") == fb.get("engine"):
+                    raise SystemExit(f"DỪNG: giọng {script['voice'].get('voice', script['voice'].get('engine'))} lỗi: "
+                                     f"{e} — chạy `make.py kiem-tra`; không tự đổi sang giọng khác.") from e
                 print(f"  ! giọng {script['voice'].get('engine')} lỗi ({e}); cả video đổi sang giọng dự phòng {fb}")
                 script["voice"] = fb
                 return build_timeline(script, style, project, source)
