@@ -28,7 +28,8 @@ BẢN (`script.json`), và soát ảnh kiểm tra. Làm đúng thứ tự các b
 
 | Mục | Giá trị |
 |---|---|
-| Giọng | `"voice": {"engine": "clonevoice", "voice": "Giọng Shop", "speed": 0.92, "steps": 16}` — giọng thật của chủ shop (`assets/voices/giong-shop`). Shop đã chọn giữ 16 bước. |
+| Giọng | `"voice": {"engine": "clonevoice", "voice": "Giọng Shop", "speed": 1.34, "steps": 16}` — giọng chính của shop (`assets/voices/giong-shop`). Shop đã chọn giữ 16 bước. |
+| Giọng tùy chọn | `Adam`, `Minh Quân` (`assets/voices/adam`, `minh-quan`), tốc độ gốc 1.0. **Chỉ dùng khi shop bảo thử**: `"voice": {"engine": "clonevoice", "voice": "Minh Quân", "steps": 16}`. Soát chỉ cảnh báo; độ dài ước theo Giọng Shop nên có thể lệch (Adam ở 1.0 dài hơn ~30–40 %). |
 | Tốc độ lời | Giọng Shop đọc ~6 âm tiết/giây. **Ngân sách: số âm tiết ≈ số giây × 5,5** (đã trừ chỗ nghỉ). |
 | Độ dài video | Theo `target_seconds` trong `plan.json` (30–49 s). Không bao giờ quá 49,5 s (máy chặn). |
 | Video thô | Tắt tiếng (không có lời gốc). Có mặt người: dùng thoải mái. Không chỉnh màu (đang tắt). |

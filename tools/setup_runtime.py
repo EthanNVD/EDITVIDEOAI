@@ -164,7 +164,7 @@ def main() -> None:
     print("setup_runtime xong. Tiếp theo:")
     print("  python tools/make.py setup")
     print("  python tools/make.py render \"work/<Sản phẩm>/<clip>\"")
-    print("Giọng mặc định: Giọng Shop (assets/voices/giong-shop, speed 0.92). Đổi giọng bằng \"voice\" trong script.json.")
+    print("Giọng mặc định: Giọng Shop (assets/voices/giong-shop, speed 1.34). Đổi giọng bằng \"voice\" trong script.json.")
 
 
 if __name__ == "__main__":

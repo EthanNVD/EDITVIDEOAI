@@ -17,7 +17,7 @@ Cảnh trong mỗi kiểu linh hoạt theo clip thô (không cố định số c
 - Không SFX ở cả 17 video. Nhạc: kiểu chủ shop gần như không nhạc; kiểu thương hiệu nhạc nền nhẹ rõ.
 - Chữ rất ít: hook (hoặc tiêu đề hãng / thẻ tên `brand`) + tối đa 1–2 ý; `plain.max_texts` = 3.
   Kiểu không lời dùng `caption` góc dưới-trái (đếm riêng).
-- Giọng mặc định: Giọng Shop (giọng chủ shop clone), speed 0.92.
+- Giọng mặc định: Giọng Shop (giọng chính của shop, `assets/voices/giong-shop`), speed 1.34.
 
 ## Cập nhật 03/12/2026 — đo lại theo yêu cầu shop (ưu tiên hơn các mục bên dưới)
 

@@ -16,7 +16,7 @@ Mỗi câu kịch bản phải trỏ được về một dòng trong danh sách 
 ## 2. Khung và độ dài
 
 - Theo `frame_lines` của đề bài (thứ tự câu). Được gộp/tách câu cho tự nhiên, không đổi tinh thần khung.
-- Độ dài: Giọng Shop ở speed 0.92 đọc ~6 âm tiết/giây (đúng tốc độ nói thật của chủ shop). Ngân sách âm tiết
+- Độ dài: Giọng Shop ở speed 1.34 đọc ~6 âm tiết/giây. Ngân sách âm tiết
   ≈ `target_seconds` × 5,5 trừ ~0,25s mỗi khoảng nghỉ giữa câu. Vượt 49s render sẽ dừng.
 - Mỗi câu 8–22 âm tiết; câu hook ≤ 16 âm tiết để nói xong trong 3 giây.
 - **Video ra 30–49 s tuỳ loại**: `target_seconds` của đề bài lấy từ mục "Độ dài" của cách dựng (đo từ video mẫu).

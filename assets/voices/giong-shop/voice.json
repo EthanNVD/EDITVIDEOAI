@@ -1,7 +1,7 @@
 {
     "name":  "Giọng Shop",
-    "description":  "Nam · giọng của chủ shop (tự đọc), tách từ video review thắt lưng 7714940887888891143, 0,00–9,40 s",
-    "speed":  0.92,
-    "speed_note":  "0,92 = khớp tốc độ nói thật ~6,0 âm tiết/giây (đo 185 câu trong 10 video, 04/12/2026)",
-    "transcript":  "Thắt lưng mà như cái bánh tráng, nghĩa là sao, nghĩa là cùng một cái thắt lưng, nhưng anh em dùng được hai mặt khác nhau, anh em chỉ cần đảo cái đầu ấy ra thôi, đây là mặt nâu này, đây là mặt đen này, anh em thấy nó có mấy cái khóa ở đây không?"
+    "description":  "Giọng chính của shop từ 04/12/2026 (thay giọng nam cũ). Cùng mẫu với giọng tùy chọn Adam (saydivoice Adam-Hot-Tiktok, 7,1 s), nhưng đọc nhanh hơn để giữ chuẩn độ dài video.",
+    "speed":  1.34,
+    "speed_note":  "1,34 = ~6,3 đơn vị/giây, dài bằng giọng cũ (0,997 lần trên 16 câu); mẫu gốc đọc chậm, ở 0,92 dài gấp 1,42 lần. Đo 04/12/2026.",
+    "transcript":  "Xin chào mọi người, lại là mình đây. Hôm nay thử một giọng mới nhé. Nghe xong, đảm bảo bạn sẽ muốn nghe thêm lần nữa."
 }

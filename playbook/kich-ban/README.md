@@ -5,4 +5,4 @@
   `chu-shop-ke-that` (giọng chủ shop, bằng chứng + lưu ý thật), `tu-van-thuong-hieu` (em – anh, chất liệu + tình huống).
 - `mau-hay/<slug>.md`: kịch bản mẫu đã viết lại theo từng video mẫu, dùng làm ví dụ (không chép nguyên văn).
 - Phân tích gốc: `mau/phan-tich/17-video-mau-04-12-2026.md`.
-- Giọng đọc mặc định: Giọng Shop, speed 0.92 (~6 âm tiết/giây) — ngân sách ≈ số giây × 5,5 âm tiết.
+- Giọng đọc mặc định: Giọng Shop, speed 1.34 (~6 âm tiết/giây) — ngân sách ≈ số giây × 5,5 âm tiết.

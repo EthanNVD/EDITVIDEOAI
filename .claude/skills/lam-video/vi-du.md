@@ -26,7 +26,7 @@ nhóm", khung `hook-nhom → noi-kho → giai-phap-size → vi-du-ban-than → f
 {
   "product": "02_Quan_Au_Nam_Cheo_Day_81_T",
   "style": "voice-nang-dong",
-  "voice": { "engine": "clonevoice", "voice": "Giọng Shop", "speed": 0.92, "steps": 16 },
+  "voice": { "engine": "clonevoice", "voice": "Giọng Shop", "speed": 1.34, "steps": 16 },
   "nguyen_lieu": [
     { "tu": 3.0,  "den": 9.8,  "thay": "toàn thân quần navy đứng yên, ly thẳng, áo sơ mi trắng sơ vin" },
     { "tu": 10.0, "den": 21.5, "thay": "tay chỉ cạp và hai bên hông, form quần đứng" },
@@ -109,7 +109,7 @@ nhóm", khung `hook-nhom → noi-kho → giai-phap-size → vi-du-ban-than → f
 {
   "product": "<tên thư mục SanPham>",
   "style": "<plan.json style>",
-  "voice": { "engine": "clonevoice", "voice": "Giọng Shop", "speed": 0.92, "steps": 16 },
+  "voice": { "engine": "clonevoice", "voice": "Giọng Shop", "speed": 1.34, "steps": 16 },
   "nguyen_lieu": [ { "tu": 0.0, "den": 0.0, "thay": "<thấy gì>" } ],
   "lines": [
     { "id": "<frame_lines[0]>", "speak": "<hook ≤ 16 âm tiết>" },

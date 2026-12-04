@@ -17,7 +17,7 @@ Python: .venv\Scripts\python.exe. KHÔNG render, KHÔNG sửa file nào ngoài <
 
 Luật cứng: không bịa (chỉ info + thấy rõ trên sheet), viết "nguyen_lieu" TRƯỚC lời, mỗi ý có dữ kiện + cảnh khớp,
 số trong speak viết bằng chữ, tiếng Anh giữ chính tả gốc, không chào hỏi, không tên nền tảng, câu cuối có
-"giỏ hàng góc trái" + overlay cta, voice = {"engine":"clonevoice","voice":"Giọng Shop","speed":0.92,"steps":16}.
+"giỏ hàng góc trái" + overlay cta, voice = {"engine":"clonevoice","voice":"Giọng Shop","speed":1.34,"steps":16}.
 
 Ghi <DA>/script.json rồi chạy:  .venv\Scripts\python.exe tools\make.py soat "<DA>"
 Sửa đến khi không còn dòng "LỖI" và "Ước độ dài" nằm trong target_seconds của plan.json.

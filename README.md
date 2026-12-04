@@ -1,7 +1,7 @@
 # EDITVIDEOAI — tự động làm video bán hàng 9:16
 
 Bỏ vào một thư mục **video thô (tắt tiếng) + file link sản phẩm** → ra video bán hàng dọc 30–49 s: kịch bản mới
-theo thông tin sản phẩm thật, lồng **Giọng Shop** (giọng clone của chủ shop), dựng cắt theo lời, logo hãng, mũi tên
+theo thông tin sản phẩm thật, lồng **Giọng Shop** (giọng clone chính của shop), dựng cắt theo lời, logo hãng, mũi tên
 giỏ hàng, caption + hashtag. Claude Code viết kịch bản; máy lo phần còn lại.
 
 ```
@@ -56,7 +56,7 @@ Tốc độ đo trên máy shop (i5-10400F, RX 580 4 GB): lồng giọng ~2 phú
 
 | | |
 |---|---|
-| Giọng | Giọng Shop (`assets/voices/giong-shop`), speed 0.92, 16 bước — đúng tốc độ nói thật ~6 âm tiết/giây |
+| Giọng | Giọng Shop (`assets/voices/giong-shop`), speed 1.34, 16 bước — ~6 âm tiết/giây. Giọng tùy chọn: Adam, Minh Quân (tốc độ gốc) |
 | Model giọng | OmniVoice Q8 + audio.cpp v0.9.1, tải đúng bản ghim (kiểm sha256) bởi `tools/setup_runtime.py` |
 | Video | 9:16, 30–49 s, nén GPU (AMD AMF / NVIDIA NVENC), tự về CPU khi GPU lỗi |
 | Nội dung | không bịa (chỉ thông tin sản phẩm + điều thấy trong video), số đọc bằng chữ, tiếng Anh đúng chính tả, không tên nền tảng, chữ ít, không SFX |
@@ -80,4 +80,5 @@ Tốc độ đo trên máy shop (i5-10400F, RX 580 4 GB): lồng giọng ~2 phú
 ## Lưu ý giấy phép
 
 Model giọng OmniVoice theo giấy phép **CC-BY-NC** (phi thương mại) — xem điều khoản của model trước khi dùng cho
-mục đích thương mại. Mẫu Giọng Shop là giọng của chủ shop; không dùng để giả giọng người khác.
+mục đích thương mại. Mẫu Giọng Shop (`assets/voices/giong-shop/reference.wav`) phải là giọng shop có quyền dùng; không dùng để giả
+giọng người khác.

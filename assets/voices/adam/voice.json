@@ -1,0 +1,7 @@
+{
+    "name":  "Adam",
+    "description":  "Giọng TÙY CHỌN (để thử dự án mới). Mẫu saydivoice Adam-Hot-Tiktok, 7,1 s, cùng mẫu với Giọng Shop, nhưng giữ nguyên tốc độ gốc.",
+    "speed":  1.0,
+    "speed_note":  "1,0 = tốc độ gốc của mẫu, chậm (~4,4 đơn vị/giây ở 0,92): video dài hơn ước lượng của soát khoảng 30–40 %.",
+    "transcript":  "Xin chào mọi người, lại là mình đây. Hôm nay thử một giọng mới nhé. Nghe xong, đảm bảo bạn sẽ muốn nghe thêm lần nữa."
+}

@@ -7,9 +7,10 @@
 - **Soát mọi script.json bằng `make.py soat <work/...>` trước khi lồng giọng** (độ dài, số, cảnh, CTA, từ cấm).
 - Thông tin sản phẩm: `SanPham/<NN_slug>/thong_tin_san_pham.md` + `anh_san_pham.jpg` (+ `logo.png` nếu có),
   tạo bằng skill `lay-thong-tin-san-pham`.
-- Chuẩn shop (không tự đổi): Giọng Shop `{"engine":"clonevoice","voice":"Giọng Shop","speed":0.92,"steps":16}`;
+- Chuẩn shop (không tự đổi): Giọng Shop `{"engine":"clonevoice","voice":"Giọng Shop","speed":1.34,"steps":16}`;
   video thô tắt tiếng (không nhận dạng lời, ghép sản phẩm bằng hình); chỉnh màu TẮT (`thu-vien.json → chinh_mau`);
   có mặt người OK; tiếng Anh viết chính tả gốc; chữ ít, không SFX; không tên nền tảng; video 30–49 s.
+  Giọng tùy chọn để thử dự án mới (chỉ khi shop bảo): `Adam`, `Minh Quân` (`assets/voices/`, tốc độ gốc 1.0).
 - Thư viện nguyên liệu (thêm dữ liệu, không sửa code): `playbook/thu-vien.json`, `edit-library/`, `recipes/`,
   `styles/`, `playbook/kich-ban/`, `hf/templates/`, `assets/`. Đồ mẫu để học: `mau/`.
 - Dữ liệu sinh ra, không phải mã: `work/` (trừ json), `dau-ra/`, `runtime/` (model giọng, ffmpeg), `.venv/`,

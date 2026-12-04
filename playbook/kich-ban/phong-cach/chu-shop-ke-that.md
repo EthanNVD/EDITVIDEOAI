@@ -1,6 +1,6 @@
 # Chủ shop kể thật (mình – anh em, có bằng chứng + lưu ý thật)
 
-Học từ 10 video mẫu đợt 1 (04/12/2026: thắt lưng, quần âu, jean, giày — giọng chủ shop, nay là "Giọng Shop").
+Học từ 10 video mẫu đợt 1 (04/12/2026: thắt lưng, quần âu, jean, giày — giọng chủ shop; Giọng Shop nay đã đổi mẫu giọng khác, lối viết vẫn giữ).
 Khác `review-anh-em` (nhiều cảm thán, khen): giọng này **thuyết phục bằng trải nghiệm có mốc thời gian, số đo của
 chính mình và một lưu ý thật** — nghe như người bán dám nói cả điểm chưa hoàn hảo.
 

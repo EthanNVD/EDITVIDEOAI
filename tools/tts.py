@@ -2,17 +2,18 @@
 
 - edge   : giọng Microsoft (vi-VN-NamMinhNeural / vi-VN-HoaiMyNeural), cần mạng. Dùng tạm.
 - vieneu : VieNeu-TTS chạy trên máy (CPU). Cần đăng nhập HuggingFace và đồng ý điều khoản neucodec.
-- clonevoice : "Giọng Shop" (MẶC ĐỊNH, giọng chủ shop clone, assets/voices/giong-shop, speed 0.92 = đúng tốc
-               độ nói thật) + 6 giọng preset (Quốc Bảo…) trong runtime/voices.
+- clonevoice : "Giọng Shop" (MẶC ĐỊNH, giọng chính của shop, assets/voices/giong-shop, speed 1.34 = ~6 âm
+               tiết/giây) + 6 giọng preset (Quốc Bảo…) trong runtime/voices.
                Thiếu "speed" trong script -> dùng "speed" ghi trong voice.json của giọng.
                Chạy bằng engine audio.cpp (OmniVoice) trong thư mục runtime/ của repo,
                tải 1 lần bằng `python tools/setup_runtime.py`. Không cần app CloneVoice riêng,
                không cần ổ D:. Windows dùng GPU Vulkan (~10 s/câu), Linux dùng CPU (chậm hơn nhiều).
-               {"engine":"clonevoice","voice":"Giọng Shop","speed":0.92,"steps":16}
+               {"engine":"clonevoice","voice":"Giọng Shop","speed":1.34,"steps":16}
                Model OmniVoice là CC-BY-NC: chỉ dùng phi thương mại.
 Mỗi câu được lưu cache theo nội dung, sửa câu nào chỉ đọc lại câu đó.
 """
 import asyncio
+import functools
 import hashlib
 import json
 import os
@@ -42,8 +43,21 @@ def fix_english(text):
     return text
 
 
+@functools.lru_cache(maxsize=None)
+def _voice_fingerprint(name: str) -> str:
+    """Dấu vân tay mẫu giọng clone (file reference.wav + lời): thay mẫu giọng là cache cũ tự bỏ, không lẫn giọng cũ."""
+    try:
+        wav, text, _ = find_clone_voice(name)
+        return hashlib.sha1(wav.read_bytes() + text.encode("utf-8")).hexdigest()[:10]
+    except (ValueError, OSError):
+        return ""
+
+
 def _key(text, voice):
-    raw = json.dumps([text, voice], ensure_ascii=False, sort_keys=True)
+    parts = [text, voice]
+    if voice.get("engine") == "clonevoice":
+        parts.append(_voice_fingerprint(voice.get("voice", "Giọng Shop")))
+    raw = json.dumps(parts, ensure_ascii=False, sort_keys=True)
     return hashlib.sha1(raw.encode("utf-8")).hexdigest()[:12]
 
 
@@ -92,6 +106,18 @@ def _runtime_root(voice):
     return Path(__file__).resolve().parents[1] / "runtime"
 
 
+def find_clone_voice(name, runtime=None):
+    """(reference.wav, lời mẫu, speed) của giọng clone. Giọng riêng của shop nằm trong repo (assets/voices) để
+    chuyển máy không mất, và được ưu tiên; giọng preset ở runtime/voices."""
+    voices_dir = Path(runtime or Path(__file__).resolve().parents[1] / "runtime") / "voices"
+    own = Path(__file__).resolve().parents[1] / "assets" / "voices"
+    for vj in [*own.glob("*/voice.json"), *voices_dir.glob("*/voice.json")]:
+        meta = json.loads(vj.read_text(encoding="utf-8"))
+        if meta.get("name", "").lower() == name.lower() or vj.parent.name.startswith(name):
+            return vj.parent / "reference.wav", meta["transcript"], meta.get("speed", 1.0)
+    raise ValueError(f"Không thấy giọng '{name}' trong {own} hay {voices_dir} — chạy `python tools/setup_runtime.py`")
+
+
 class _CloneVoice:
     """Gọi thẳng engine audio.cpp (OmniVoice) trong thư mục runtime/ của repo.
 
@@ -126,18 +152,8 @@ class _CloneVoice:
             raise RuntimeError(f"Chưa có model ở {self.model_path} — chạy `python tools/setup_runtime.py` trước")
         if not self.exe.exists():
             raise RuntimeError(f"Chưa có engine ở {self.exe} — chạy `python tools/setup_runtime.py` trước")
-        self.voice_wav, self.voice_text, self.voice_speed = self._find_voice(voice.get("voice", "Giọng Shop"))
+        self.voice_wav, self.voice_text, self.voice_speed = find_clone_voice(voice.get("voice", "Giọng Shop"), self.app)
         atexit.register(self.stop)
-
-    def _find_voice(self, name):
-        # giọng riêng của shop nằm trong repo (assets/voices) để chuyển máy không mất; giọng preset ở runtime/voices
-        voices_dir = self.app / "voices"
-        own = Path(__file__).resolve().parents[1] / "assets" / "voices"
-        for vj in [*own.glob("*/voice.json"), *voices_dir.glob("*/voice.json")]:
-            meta = json.loads(vj.read_text(encoding="utf-8"))
-            if meta.get("name", "").lower() == name.lower() or vj.parent.name.startswith(name):
-                return vj.parent / "reference.wav", meta["transcript"], meta.get("speed", 1.0)
-        raise ValueError(f"Không thấy giọng '{name}' trong {voices_dir} — chạy `python tools/setup_runtime.py`")
 
     def start(self):
         import socket

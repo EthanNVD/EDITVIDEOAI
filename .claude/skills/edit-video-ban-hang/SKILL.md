@@ -35,8 +35,8 @@ Tự động 100%: **không hỏi lại người dùng** trừ khi thiếu thứ
 5. **Từ cấm**: `playbook/tu-cam.json` (rẻ nhất, số 1, cam kết, tên nền tảng, body shaming, kéo khách ra ngoài…).
    Render tự chạy `tools/policy_check.py` và dừng nếu còn từ CẤM. Từ CẢNH BÁO chỉ dùng khi có bằng chứng trong thông tin.
 6. **Mỗi video một khác**: luôn bốc đề bài bằng `make.py plan` và làm theo đề bài, không tự chọn theo thói quen.
-7. Giọng mặc định: `{"engine":"clonevoice","voice":"Giọng Shop","speed":0.92,"steps":16}` — giọng chủ shop
-   clone (`assets/voices/giong-shop`), 0.92 = đúng tốc độ nói thật (~6 âm tiết/giây). Chỉ đổi giọng khi shop yêu cầu.
+7. Giọng mặc định: `{"engine":"clonevoice","voice":"Giọng Shop","speed":1.34,"steps":16}` — giọng chính
+   của shop, clone từ mẫu (`assets/voices/giong-shop`, đổi mẫu 04/12/2026), 1.34 = ~6 âm tiết/giây (mẫu giọng đọc chậm nên phải tăng tốc). Chỉ đổi giọng khi shop yêu cầu.
 
 ## Cả lô: thư mục nhiều video + file link sản phẩm (CÁCH CHẠY CHÍNH)
 
