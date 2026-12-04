@@ -1,5 +1,7 @@
 # EDITVIDEOAI — edit video bán hàng ngắn tự động
 
+> Agent mới nhận dự án (bàn giao zip): đọc `HUONG-DAN-AGENT.md` trước — cài đặt, quy trình A→Z, tạo skill trọn gói.
+
 - **Làm video: dùng skill `/lam-video`** (`.claude/skills/lam-video/SKILL.md`) — quy trình từng bước từ thư mục video
   thô + file link → video cuối. Luật chi tiết + thư viện: `.claude/skills/edit-video-ban-hang/SKILL.md` (+ `nhanh/`).
 - Lệnh: `.venv\Scripts\python.exe tools\make.py <kiem-tra|lo|soat|lay-sp|new|plan|giong|render|render-all|check|setup>`

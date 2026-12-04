@@ -1,6 +1,6 @@
 ---
 name: lam-video
-description: QUY TRÌNH CHẠY TỪ ĐẦU ĐẾN CUỐI của EDITVIDEOAI — từ thư mục video thô (tắt tiếng) + file link sản phẩm ra video bán hàng 9:16 hoàn chỉnh (lồng Giọng Shop, dựng, logo, CTA, caption). Viết từng bước cụ thể để model nào cũng làm đúng. Dùng khi người dùng gõ /lam-video, đưa thư mục video và nói "làm video", "edit", "dựng", "chạy hết", "làm lô này", hoặc hỏi cách chạy dự án. Đây là cửa vào chính; skill edit-video-ban-hang là thư viện luật chi tiết.
+description: QUY TRÌNH CHẠY TỪ ĐẦU ĐẾN CUỐI của EDITVIDEOAI — từ thư mục video thô (tắt tiếng) + file link sản phẩm ra video bán hàng 9:16 hoàn chỉnh (lồng giọng Minh Quân, dựng, logo, CTA, caption). Viết từng bước cụ thể để model nào cũng làm đúng. Dùng khi người dùng gõ /lam-video, đưa thư mục video và nói "làm video", "edit", "dựng", "chạy hết", "làm lô này", hoặc hỏi cách chạy dự án. Đây là cửa vào chính; skill edit-video-ban-hang là thư viện luật chi tiết.
 ---
 
 # /lam-video — làm video bán hàng từ A đến Z

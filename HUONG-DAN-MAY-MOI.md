@@ -1,6 +1,6 @@
 # Cài dự án sang máy khác (Windows)
 
-Git chứa: mã, skill Claude, thư viện, thông tin sản phẩm, **mẫu Giọng Shop** (`assets/voices/giong-shop`), video thô
+Git chứa: mã, skill Claude, thư viện, thông tin sản phẩm, **mẫu giọng** (`assets/voices/`: Minh Quân chính, Giọng Shop, Adam), video thô
 mẫu (`VIDEO THO/`), kịch bản (`work/**/*.json`). KHÔNG có (tự tải/tạo lại): `.venv`, `runtime/` (ffmpeg GPU + engine
 + model giọng ~2 GB, tải đúng bản ghim kiểm sha256), `hf/node_modules`, video trung gian, `dau-ra/`, video kênh khác.
 

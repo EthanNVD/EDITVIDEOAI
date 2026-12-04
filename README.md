@@ -11,6 +11,9 @@ VIDEO THO/                          dau-ra/VIDEO THO/
 └─ linksanpham.txt                  └─ tong-ket.md
 ```
 
+> **Giao cho agent AI** (Claude Code, Codex, Cursor…): bảo agent đọc [`HUONG-DAN-AGENT.md`](HUONG-DAN-AGENT.md) — cài
+> đặt, quy trình từ nghiên cứu sản phẩm đến video cuối, và tạo skill trọn gói (`ban-giao/`).
+
 ## Cài trên máy mới (Windows 10/11)
 
 Cần: GPU có Vulkan (AMD/NVIDIA/Intel, ≥ 4 GB VRAM nên có), ~6 GB ổ trống, mạng để tải ~2 GB.

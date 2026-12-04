@@ -10,7 +10,7 @@
    Không trùng thì Claude tự so hình với ảnh sản phẩm.
 3. Gõ lệnh cho Claude, ví dụ: `/lam-video D:\Video\dau-vao`
 4. Claude tự làm hết: lấy thông tin sản phẩm → ghép video ↔ sản phẩm bằng hình → bốc đề bài khác nhau cho từng
-   video → viết kịch bản (máy soát) → máy lồng Giọng Shop + dựng → Claude xem ảnh kiểm tra → xuất `.mp4` + `.txt`
+   video → viết kịch bản (máy soát) → máy lồng giọng Minh Quân + dựng → Claude xem ảnh kiểm tra → xuất `.mp4` + `.txt`
    (caption, hashtag) ở `dau-ra/<thư mục>/<sản phẩm>/`. Chạy lại lệnh là làm tiếp phần dở.
 
 ## Dạy thêm phong cách
