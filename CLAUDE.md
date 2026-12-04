@@ -6,7 +6,8 @@
   từ thư mục gốc. Cả lô: `make.py lo "<thư mục>"`, rồi `lo "<thư mục>" --day-chuyen` (chạy nền) trong lúc viết kịch bản.
 - **Soát mọi script.json bằng `make.py soat <work/...>` trước khi lồng giọng** (độ dài, số, cảnh, CTA, từ cấm).
 - Thông tin sản phẩm: `SanPham/<NN_slug>/thong_tin_san_pham.md` + `anh_san_pham.jpg` (+ `logo.png` nếu có),
-  tạo bằng skill `lay-thong-tin-san-pham`.
+  tạo bằng skill `lay-thong-tin-san-pham`. Sản phẩm đã có (bảng `SanPham/DANH-SACH.md`, so link/`link_khac`/mã sản
+  phẩm) thì KHÔNG lấy lại, không viết lại thông tin — `make.py lay-sp`/`lo` tự bỏ qua. `SanPham/` được lưu trong git.
 - Chuẩn shop (không tự đổi): giọng **Minh Quân** `{"engine":"clonevoice","voice":"Minh Quân","speed":1.0,"steps":32}`
   (shop chọn 04/12/2026; ~4,85 đơn vị/giây, chậm hơn Giọng Shop cũ ~29 % → kịch bản ngắn hơn), ĐỌC LIỀN theo cụm ~14 s
   rồi chia câu theo chỗ ngắt hơi (`tts.say_take`; nhận dạng lời kiểm tra sót chữ, sót thì đọc lại). Không đọc từng câu

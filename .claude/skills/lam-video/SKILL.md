@@ -72,7 +72,9 @@ link, vd `linksanpham.txt`). Kiểm tra bằng cách liệt kê thư mục.
 .venv\Scripts\python.exe tools\make.py lo "<LÔ>"
 ```
 
-Lệnh tự: lấy tên + ảnh sản phẩm từ link → (nếu đủ thông tin) chuẩn bị từng video (~2 s/video) → bốc đề bài. Cuối
+Lệnh tự: lấy tên + ảnh sản phẩm từ link → (nếu đủ thông tin) chuẩn bị từng video (~2 s/video) → bốc đề bài.
+**Sản phẩm đã từng làm (có trong `SanPham/DANH-SACH.md`) thì máy dùng lại thư mục cũ — không lấy lại, không viết lại
+thông tin**, kể cả khi link rút gọn khác. Cuối
 lệnh in **`VIỆC CHO CLAUDE`**. Đọc danh sách đó và làm theo bảng:
 
 | Việc in ra | Làm gì |

@@ -17,6 +17,15 @@ SanPham/
 
 Thư mục gốc mặc định là `SanPham` trong thư mục làm việc hiện tại, trừ khi người dùng chỉ định nơi khác.
 
+## Bước 0 — Sản phẩm đã có thì KHÔNG làm lại (shop 04/12/2026)
+
+Trong dự án EDITVIDEOAI, mở `SanPham/DANH-SACH.md` (bảng mọi sản phẩm đã làm: ảnh, tên, link) trước. Link thuộc
+sản phẩm đã có thư mục — trùng link gốc, link sản phẩm, một link trong `link_khac` của `meta.json`, hoặc trùng mã
+sản phẩm — thì dùng luôn thư mục đó: **không chạy lại script, không xem lại ảnh, không viết lại
+`thong_tin_san_pham.md`**. Lệnh `make.py lay-sp` / `make.py lo` tự làm việc này (hàm `lay_link`): chỉ link mới mới
+được mở mạng; link rút gọn khác của sản phẩm cũ được ghi vào `link_khac` để lần sau nhận ra ngay. Chỉ làm lại khi
+người dùng bảo rõ (vd "cập nhật giá sản phẩm 05").
+
 ## Bước 1 — Chạy script lấy tên + ảnh
 
 Script làm phần cố định: tách link từ đầu vào, bỏ link trùng, đi theo redirect của link rút gọn, đọc tên + ảnh, tải ảnh gốc, tạo thư mục, ghi `meta.json`. Truyền nguyên các link và/hoặc đường dẫn file (txt, csv, md…) mà người dùng đưa:

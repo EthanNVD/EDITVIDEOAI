@@ -246,20 +246,109 @@ FETCH = next((p for p in (ROOT / ".claude" / _FETCH_REL, Path.home() / ".claude"
              ROOT / ".claude" / _FETCH_REL)
 
 
+def _meta_sp(pdir: Path) -> dict:
+    p = pdir / "meta.json"
+    try:
+        return json.loads(p.read_text(encoding="utf-8-sig")) if p.exists() else {}
+    except ValueError:
+        return {}
+
+
+def sp_cua_link(url: str) -> Path | None:
+    """Thư mục SanPham đã có của link này — so link gốc, link sản phẩm, các link khác từng gặp (link_khac) và mã
+    sản phẩm trong link. Có rồi thì KHÔNG lấy lại, không viết lại thông tin (shop 04/12/2026)."""
+    pid = re.search(r"/product/(\d+)|[?&]product_id=(\d+)", url)
+    pid = (pid.group(1) or pid.group(2)) if pid else None
+    for d in sorted(PRODUCTS.iterdir()) if PRODUCTS.exists() else []:
+        m = _meta_sp(d)
+        if url in (m.get("input_url"), m.get("product_url")) or url in (m.get("link_khac") or []) \
+                or (pid and m.get("product_id") == pid):
+            return d
+    return None
+
+
+def ghi_link_khac(pdir: Path, url: str):
+    """Link rút gọn mới (vt.tiktok.com/...) của sản phẩm đã có: ghi vào meta.json để lần sau nhận ra ngay, khỏi mở mạng."""
+    m = _meta_sp(pdir)
+    if not m or url in (m.get("input_url"), m.get("product_url")) or url in (m.get("link_khac") or []):
+        return
+    m["link_khac"] = (m.get("link_khac") or []) + [url]
+    (pdir / "meta.json").write_text(json.dumps(m, ensure_ascii=False, indent=2), encoding="utf-8")
+
+
+def lay_link(links: list[str]) -> dict[str, dict]:
+    """Lấy sản phẩm cho danh sách link: link của sản phẩm đã có -> 'da_co' (không mở mạng, không làm lại); link mới mới
+    chạy script của skill lay-thong-tin-san-pham. Trả {link: {status, folder, note}}."""
+    out, new = {}, []
+    for u in links:
+        d = sp_cua_link(u)
+        if d:
+            out[u] = {"status": "da_co", "folder": d.name}
+        elif u not in new:
+            new.append(u)
+    if new:
+        if not FETCH.exists():
+            raise SystemExit(f"Không thấy script của skill lay-thong-tin-san-pham: {FETCH}")
+        print(f"   lấy {len(new)} link mới (bỏ qua {len(out)} link sản phẩm đã có)")
+        r = subprocess.run(["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", str(FETCH),
+                            "-OutDir", str(PRODUCTS)] + new, capture_output=True, text=True, encoding="utf-8")
+        txt = r.stdout[r.stdout.find("["):] if "[" in r.stdout else "[]"
+        try:
+            rows = json.loads(txt)
+        except ValueError:
+            rows = []
+            print(r.stdout[-800:], r.stderr[-800:])
+        for row in rows if isinstance(rows, list) else [rows]:
+            folder = Path(row["folder"]) if row.get("folder") else None
+            if row.get("status") == "da_co" and folder and row.get("input"):
+                ghi_link_khac(folder, row["input"])  # cùng sản phẩm, link chia sẻ khác
+            out[row.get("input")] = {"status": row.get("status"), "folder": folder.name if folder else None,
+                                     "note": row.get("note")}
+    elif out:
+        print(f"   {len(out)} link đều là sản phẩm đã có — không lấy lại")
+    danh_sach_sp()
+    return out
+
+
+def danh_sach_sp():
+    """SanPham/DANH-SACH.md: bảng mọi sản phẩm đã làm (ảnh, tên, link, có thông tin/logo chưa) — xem trên GitHub."""
+    if not PRODUCTS.exists():
+        return
+    rows = ["# Sản phẩm đã làm", "", "Tự tạo bởi `make.py` (lay-sp / lo) — không sửa tay. Thông tin chi tiết: "
+            "`thong_tin_san_pham.md` trong từng thư mục.", "",
+            "| # | Ảnh | Sản phẩm | Link | Thông tin | Logo |", "|---|---|---|---|---|---|"]
+    for d in sorted(p for p in PRODUCTS.iterdir() if p.is_dir() and (p / "meta.json").exists()):
+        m = _meta_sp(d)
+        anh = next((p.name for p in sorted(d.glob("anh_san_pham.*"))), None)
+        img = f'<img src="{d.name}/{anh}" width="80">' if anh else ""
+        ten = re.sub(r"\s+", " ", str(m.get("title") or d.name)).replace("|", "/").strip()
+        ten = ten.replace("[", "(").replace("]", ")")  # [DEAL] trong tên làm hỏng link markdown
+        link = m.get("product_url") or m.get("input_url") or ""
+        so = d.name.split("_", 1)[0]
+        rows.append(f"| {so} | {img} | [{ten}]({d.name}/) | {f'[mở]({link})' if link else ''} | "
+                    f"{'có' if (d / 'thong_tin_san_pham.md').exists() else 'CHƯA'} | "
+                    f"{'có' if any(d.glob('logo.*')) else ''} |")
+    (PRODUCTS / "DANH-SACH.md").write_text("\n".join(rows) + "\n", encoding="utf-8")
+
+
 def lay_sp(folder: Path):
-    """Bước 0: tìm file chứa link sản phẩm trong thư mục video thô (txt/csv/md) và chạy script của skill
-    lay-thong-tin-san-pham. Sau đó Claude xem ảnh + viết thong_tin_san_pham.md cho thư mục 'ok'
+    """Bước 0: tìm file chứa link sản phẩm trong thư mục video thô (txt/csv/md) và lấy sản phẩm cho link MỚI (link của
+    sản phẩm đã có thì bỏ qua). Sau đó Claude xem ảnh + viết thong_tin_san_pham.md cho thư mục 'ok'
     (theo skill), rồi ghi ghep-san-pham.json để ghép từng video với sản phẩm của nó."""
     files = [p for p in sorted(folder.iterdir()) if p.is_file() and p.suffix.lower() in (".txt", ".csv", ".md")
              and LINK_RE.search(p.read_text(encoding="utf-8", errors="ignore"))]
     if not files:
         print(f"Không thấy file link sản phẩm trong {folder} (cần .txt/.csv/.md có link).")
         return
-    if not FETCH.exists():
-        raise SystemExit(f"Không thấy script của skill lay-thong-tin-san-pham: {FETCH}")
     print("File link:", ", ".join(p.name for p in files))
-    subprocess.run(["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", str(FETCH),
-                    "-OutDir", str(PRODUCTS)] + [str(p) for p in files], check=True)
+    links = []
+    for p in files:
+        for u in LINK_RE.findall(p.read_text(encoding="utf-8", errors="ignore")):
+            u = u.rstrip(").,;\"'>]")
+            if u not in links:
+                links.append(u)
+    for u, r in lay_link(links).items():
+        print(f"   {r.get('status'):16} {r.get('folder') or ''}  {u}  {r.get('note') or ''}")
     todo = [p.name for p in PRODUCTS.iterdir() if p.is_dir() and (p / "meta.json").exists()
             and not (p / "thong_tin_san_pham.md").exists()]
     if todo:

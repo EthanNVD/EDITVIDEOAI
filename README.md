@@ -73,7 +73,7 @@ Tốc độ đo trên máy shop (i5-10400F, RX 580 4 GB): lồng giọng ~2 phú
 | `tools/` | `make.py` (lệnh chính), `lo.py` (lô + dây chuyền), `kenh.py` (chọn kiểu dựng theo kênh), `render.py`, `tts.py`, `soat_kich_ban.py`, `kiem_tra.py`, `gpu.py` |
 | `playbook/`, `edit-library/`, `recipes/`, `styles/`, `hf/templates/` | thư viện: hook, khung kịch bản, cách dựng, phong cách, thẻ hiệu ứng |
 | `assets/` | phông, nhạc, mẫu giọng (Minh Quân, Giọng Shop, Adam), model dò mặt |
-| `SanPham/` | thông tin + ảnh từng sản phẩm |
+| `SanPham/` | mọi sản phẩm đã làm: thông tin, ảnh, link (`meta.json`), logo — bảng tổng [`SanPham/DANH-SACH.md`](SanPham/DANH-SACH.md). Sản phẩm đã có thì lần sau không lấy lại |
 | `VIDEO THO/` | lô video mẫu để chạy thử |
 | `work/` | dự án từng video (chỉ json được lưu trong git) |
 | `dau-ra/`, `runtime/`, `.venv/` | sinh ra khi chạy — không có trong git |

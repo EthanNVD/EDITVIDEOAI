@@ -51,38 +51,15 @@ def _meta(pdir: Path) -> dict:
     return json.loads(p.read_text(encoding="utf-8-sig")) if p.exists() else {}
 
 
-def _known(url: str) -> Path | None:
-    """Thư mục SanPham đã lấy từ link này (so input_url / product_url / product_id trong meta.json)."""
-    pid = re.search(r"/product/(\d+)", url)
-    for d in sorted(M.PRODUCTS.iterdir()) if M.PRODUCTS.exists() else []:
-        m = _meta(d)
-        if url in (m.get("input_url"), m.get("product_url")) or (pid and m.get("product_id") == pid.group(1)):
-            return d
-    return None
-
-
 def step_products(folder: Path, st: dict, todo: list) -> list[Path]:
     links = _links(folder)
     if not links:
         todo.append(f"Không thấy file link (.txt/.csv/.md có link) trong {folder}")
-    new = [u for u in links if u not in st["san_pham"] and not _known(u)]
-    for u in links:
-        if u not in st["san_pham"] and _known(u):
-            st["san_pham"][u] = {"status": "da_co", "folder": _known(u).name}
-    if new:
-        print(f"1) lấy {len(new)} sản phẩm mới bằng skill lay-thong-tin-san-pham")
-        r = subprocess.run(["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", str(M.FETCH),
-                            "-OutDir", str(M.PRODUCTS)] + new, capture_output=True, text=True, encoding="utf-8")
-        txt = r.stdout[r.stdout.find("["):] if "[" in r.stdout else "[]"
-        try:
-            rows = json.loads(txt)
-        except ValueError:
-            rows = []
-            print(r.stdout[-800:], r.stderr[-800:])
-        for row in rows if isinstance(rows, list) else [rows]:
-            st["san_pham"][row.get("input")] = {"status": row.get("status"),
-                                                "folder": Path(row["folder"]).name if row.get("folder") else None,
-                                                "note": row.get("note")}
+    # link của sản phẩm đã có (ở lô nào cũng vậy) -> dùng luôn thư mục cũ, không lấy lại, không viết lại thông tin
+    moi = [u for u in links if u not in st["san_pham"]]
+    if moi:
+        print("1) sản phẩm từ file link (skill lay-thong-tin-san-pham)")
+        st["san_pham"].update(M.lay_link(moi))
     prods = []
     for u in links:
         info = st["san_pham"].get(u) or {}
