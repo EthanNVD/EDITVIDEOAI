@@ -70,10 +70,10 @@ Tốc độ đo trên máy shop (i5-10400F, RX 580 4 GB): lồng giọng ~2 phú
 
 | Thư mục | Chứa |
 |---|---|
-| `.claude/skills/lam-video/` | **quy trình chạy** + ví dụ + brief subagent |
+| `.claude/skills/lam-video/` | **quy trình chạy** + **sổ bài học tự học** (`bai-hoc.md`) + ví dụ + brief subagent |
 | `.claude/skills/edit-video-ban-hang/` | bộ luật chi tiết, nhánh kịch bản/edit/hàng loạt/học từ mẫu |
 | `.claude/skills/lay-thong-tin-san-pham/` | lấy tên + ảnh sản phẩm từ link |
-| `tools/` | `make.py` (lệnh chính), `lo.py` (lô + dây chuyền), `kenh.py` (chọn kiểu dựng theo kênh), `render.py`, `tts.py`, `soat_kich_ban.py`, `kiem_tra.py`, `gpu.py` |
+| `tools/` | `make.py` (lệnh chính), `lo.py` (lô + dây chuyền), `kenh.py` (chọn kiểu dựng theo kênh), `render.py`, `tts.py`, `soat_kich_ban.py`, `kiem_tra.py`, `gpu.py`, `nhat_ky.py` (nhật ký lỗi để tự học) |
 | `playbook/`, `edit-library/`, `recipes/`, `styles/`, `hf/templates/` | thư viện: hook, khung kịch bản, cách dựng, phong cách, thẻ hiệu ứng |
 | `assets/` | phông, nhạc, mẫu giọng (Minh Quân, Giọng Shop, Adam), model dò mặt |
 | `SanPham/` | mọi sản phẩm đã làm: thông tin, ảnh, link (`meta.json`), logo — bảng tổng [`SanPham/DANH-SACH.md`](SanPham/DANH-SACH.md). Sản phẩm đã có thì lần sau không lấy lại |

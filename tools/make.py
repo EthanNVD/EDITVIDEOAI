@@ -18,6 +18,7 @@
   python tools/make.py render <work/...>              # dựng video từ script.json
   python tools/make.py render-all <thư mục vào>       # dựng mọi dự án đã có script.json mà chưa có video
   python tools/make.py check <work/...>               # xuất ảnh kiểm tra 8 khung của video đã dựng
+  python tools/make.py bai-hoc [xong]                 # TỰ HỌC: lỗi máy tự ghi chưa rút bài học (xong = đã ghi bài học)
 """
 from __future__ import annotations
 
@@ -39,6 +40,7 @@ for _s in (sys.stdout, sys.stderr):  # in tiếng Việt cả khi chuyển qua �
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import render  # noqa: E402
+import nhat_ky  # noqa: E402
 import sfx  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -406,18 +408,7 @@ def set_kenh(proj: Path, gia_tri: str | None):
         print(f"\nCHÚ Ý: {proj / 'script.json'} viết theo đề bài cũ — viết lại theo đề bài trên rồi make.py soat.")
 
 
-if __name__ == "__main__":
-    ap = argparse.ArgumentParser(usage=__doc__)
-    ap.add_argument("cmd")
-    ap.add_argument("path", nargs="?")
-    ap.add_argument("gia_tri", nargs="?", help="kenh: nguoi | khong-nguoi")
-    ap.add_argument("--product")
-    ap.add_argument("--out")
-    ap.add_argument("--strength", type=float, default=1.0)
-    ap.add_argument("--no-face", action="store_true")
-    ap.add_argument("--day-chuyen", action="store_true", help="lo: chạy hàng giọng (GPU) + hàng dựng song song, chờ kịch bản")
-    ap.add_argument("--cho", type=float, default=1800, help="lo --day-chuyen: giây chờ kịch bản mới trước khi dừng")
-    a = ap.parse_args()
+def chay(a):
     if a.cmd == "setup":
         setup()
     elif a.cmd == "scan":
@@ -451,6 +442,36 @@ if __name__ == "__main__":
         sys.exit(soat_kich_ban.soat(Path(a.path)))
     elif a.cmd == "kiem-tra":
         import kiem_tra
-        sys.exit(kiem_tra.main())
+        code = kiem_tra.main()
+        nhat_ky.nhac()
+        sys.exit(code)
+    elif a.cmd == "bai-hoc":
+        nhat_ky.xong() if (a.path or "").lower() == "xong" else nhat_ky.xem()
     else:
         print(__doc__)
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser(usage=__doc__)
+    ap.add_argument("cmd")
+    ap.add_argument("path", nargs="?")
+    ap.add_argument("gia_tri", nargs="?", help="kenh: nguoi | khong-nguoi")
+    ap.add_argument("--product")
+    ap.add_argument("--out")
+    ap.add_argument("--strength", type=float, default=1.0)
+    ap.add_argument("--no-face", action="store_true")
+    ap.add_argument("--day-chuyen", action="store_true", help="lo: chạy hàng giọng (GPU) + hàng dựng song song, chờ kịch bản")
+    ap.add_argument("--cho", type=float, default=1800, help="lo --day-chuyen: giây chờ kịch bản mới trước khi dừng")
+    a = ap.parse_args()
+    try:
+        chay(a)
+    except KeyboardInterrupt:
+        raise
+    except SystemExit as e:  # SystemExit(số) là mã thoát bình thường (vd soát còn LỖI); SystemExit("…") là lệnh dừng vì lỗi
+        if not isinstance(e.code, (int, type(None))):
+            nhat_ky.ghi(a.cmd, e.code, a.path)
+        raise
+    except Exception as e:  # noqa: BLE001 — ghi nhật ký (để tự học) rồi vẫn báo lỗi như cũ
+        import traceback
+        nhat_ky.ghi(a.cmd, f"{type(e).__name__}: {e}", a.path, traceback.format_exc())
+        raise

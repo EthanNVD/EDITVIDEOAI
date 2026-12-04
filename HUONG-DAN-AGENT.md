@@ -81,6 +81,14 @@ Mọi lệnh chạy từ **thư mục gốc dự án** bằng `.venv\Scripts\pyt
 | Xuất | máy | tự | | `dau-ra/<LÔ>/<sp>/<clip>.mp4` + `.txt` (caption, hashtag), `link_san_pham.txt`, ảnh, thông tin, `dau-ra/<LÔ>/tong-ket.md` |
 
 **Quy trình chi tiết từng bước (bắt buộc làm theo khi chạy thật): `.claude/skills/lam-video/SKILL.md`.**
+
+### Tự học — quy trình càng chạy càng chuẩn
+- **Trước khi chạy:** đọc sổ bài học `.claude/skills/lam-video/bai-hoc.md` (lỗi đã gặp, cách xử lý, cách phòng).
+- **Trong lúc chạy:** máy tự ghi mọi lỗi / chỗ phải lùi về dự phòng vào `work/_nhat-ky-loi.jsonl` (`tools/nhat_ky.py`).
+- **Sau khi chạy, chỉ khi có lỗi:** `make.py bai-hoc` gom lỗi mới → agent thêm bài học (hoặc tăng "Gặp" bài cũ) →
+  `make.py bai-hoc xong`. Một lỗi gặp lần 2 → nâng cấp thành thứ máy tự chặn (soát, đề bài, code), hỏi người dùng
+  trước khi sửa code. Chạy chuẩn không lỗi thì không ghi gì.
+- Sổ bài học đi theo repo/zip: lỗi học được ở một máy, mọi máy dùng chung.
 File đó có dòng "✅ Xong khi" cho từng bước, bảng lỗi thường gặp và cách chạy một video lẻ.
 
 ## 4. Nghiên cứu sản phẩm (chi tiết ở `.claude/skills/lay-thong-tin-san-pham/SKILL.md`)
@@ -125,12 +133,12 @@ Tóm tắt luật cứng:
 | Đường dẫn | Nội dung |
 |---|---|
 | `CLAUDE.md`, `AGENTS.md` | luật dự án tóm tắt (agent tự đọc khi mở thư mục) |
-| `.claude/skills/lam-video/` | **quy trình chạy** (SKILL.md), ví dụ kịch bản (vi-du.md), brief subagent |
+| `.claude/skills/lam-video/` | **quy trình chạy** (SKILL.md), **sổ bài học** (bai-hoc.md), ví dụ kịch bản (vi-du.md), brief subagent |
 | `.claude/skills/lay-thong-tin-san-pham/` | lấy thông tin sản phẩm từ link (+ `scripts/fetch_products.ps1`) |
 | `.claude/skills/edit-video-ban-hang/` | bộ luật đầy đủ + nhánh: kịch bản, edit, hàng loạt, học từ video mẫu |
 | `ban-giao/` | **skill trọn gói mẫu** + lệnh cài skill (mục 7) |
 | `tools/make.py` | lệnh chính (xem docstring đầu file: mọi lệnh con) |
-| `tools/lo.py`, `variety.py`, `kenh.py`, `soat_kich_ban.py`, `tts.py`, `render.py`, `gpu.py`, `kiem_tra.py` | lô + dây chuyền, bốc đề bài, chọn kênh, soát, giọng, dựng, chọn phần cứng, kiểm tra máy |
+| `tools/lo.py`, `variety.py`, `kenh.py`, `soat_kich_ban.py`, `tts.py`, `render.py`, `gpu.py`, `kiem_tra.py`, `nhat_ky.py` | lô + dây chuyền, bốc đề bài, chọn kênh, soát, giọng, dựng, chọn phần cứng, kiểm tra máy, nhật ký lỗi (tự học) |
 | `playbook/thu-vien.json` | hook, khung kịch bản, CTA, kênh, giọng mặc định, độ dài |
 | `playbook/kich-ban/`, `edit-library/`, `recipes/`, `styles/`, `hf/templates/` | giọng văn, cách dựng mẫu, công thức, phong cách dựng, thẻ hiệu ứng |
 | `assets/` | phông, nhạc, mẫu giọng (`voices/minh-quan` chính), model dò mặt |

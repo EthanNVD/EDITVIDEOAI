@@ -18,8 +18,9 @@ Trả lời người dùng bằng tiếng Việt, ngắn.
 ## 1. Đọc luật (bắt buộc, mỗi lần chạy)
 
 1. `{{GOC}}\HUONG-DAN-AGENT.md` — tổng quan, chuẩn shop, tiêu chí hoàn thành.
-2. `{{GOC}}\.claude\skills\lam-video\SKILL.md` — **quy trình chạy từng bước (BƯỚC 1–8)**. Làm ĐÚNG theo file này;
+2. `{{GOC}}\.claude\skills\lam-video\SKILL.md` — **quy trình chạy từng bước (BƯỚC 0–9)**. Làm ĐÚNG theo file này;
    nó là nguồn chuẩn duy nhất, skill này chỉ là cửa vào.
+3. `{{GOC}}\.claude\skills\lam-video\bai-hoc.md` — **sổ bài học**: lỗi đã gặp + cách xử lý. Tránh lặp lại.
 
 ## 2. Chạy (tóm tắt — chi tiết ở lam-video/SKILL.md)
 
@@ -51,3 +52,9 @@ trừ khi người dùng bảo.
 - Mỗi video ghép được sản phẩm có `.mp4` (30–49,5 s) + `.txt` caption trong `{{GOC}}\dau-ra\<tên lô>\<sp>\`.
 - Mọi `script.json` của lô soát `SẠCH`/`KHÔNG CÒN LỖI`; đã xem `check.jpg` từng video (lô > 10: ≥ 1/5 + video có cảnh báo).
 - Báo cáo: bảng video gốc → file ra (link) → độ dài; video lỗi/chưa ghép + lý do; sản phẩm thiếu logo/thông tin.
+
+## 5. Tự học (chỉ khi có lỗi)
+
+Máy tự ghi lỗi vào nhật ký. Cuối lần chạy: `.venv\Scripts\python.exe tools\make.py bai-hoc` → có lỗi mới thì ghi
+bài học vào `{{GOC}}\.claude\skills\lam-video\bai-hoc.md` theo khung trong file đó (lam-video/SKILL.md BƯỚC 9), rồi
+`make.py bai-hoc xong`. Chạy chuẩn không lỗi → bỏ qua.

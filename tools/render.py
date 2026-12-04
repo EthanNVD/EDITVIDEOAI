@@ -16,6 +16,7 @@ import soundfile as sf
 
 import gpu  # chọn phần cứng: ffmpeg đầy đủ, bộ nén GPU theo card, zoom CPU/GPU (tools/gpu.py)
 import tts
+import nhat_ky  # TỰ HỌC: ghi lỗi / chỗ lùi về dự phòng (make.py bai-hoc)
 
 ROOT = Path(__file__).resolve().parents[1]
 SR = 44100
@@ -106,6 +107,7 @@ def build_timeline(script, style, project, source=None):
                 parts = tts.say_take([script["lines"][i]["speak"] for i in run], script["voice"], cache)
             except Exception as e:  # đọc liền lỗi: về kiểu từng câu (vẫn cùng giọng)
                 print(f"  ! đọc liền lỗi ({e}) — đọc từng câu")
+                nhat_ky.ghi("giong", f"đọc liền lỗi, phải đọc từng câu (sai chuẩn shop): {e}", project)
                 break
             for i, (w, g) in zip(run, parts):
                 take[i] = (w, g if i != run[-1] else None)
@@ -1331,6 +1333,7 @@ def render(project: Path):
             if k_try == len(tries) - 1:
                 raise
             print(f"  ! zoom {zoom} / nén {name} lỗi — thử zoom {tries[k_try + 1][0]} / nén {tries[k_try + 1][1]}")
+            nhat_ky.ghi("dung", f"zoom {zoom} / nén {name} lỗi, lùi về zoom {tries[k_try + 1][0]} / nén {tries[k_try + 1][1]}", project)
 
     cap = script.get("tiktok_caption", "")
     (out_dir / f"{project.name}.txt").write_text(f"{cap}\n\n{' '.join(script.get('hashtags', []))}\n", encoding="utf-8")

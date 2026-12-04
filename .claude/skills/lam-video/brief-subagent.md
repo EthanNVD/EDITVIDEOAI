@@ -14,6 +14,7 @@ Python: .venv\Scripts\python.exe. KHÔNG render, KHÔNG sửa file nào ngoài <
 3. <DA>/plan.json (đề bài), <DA>/clip.json (info = thông tin sản phẩm thật, doan_lien), xem mọi <DA>/sheet*.jpg.
 4. Nếu plan.json có script_style_file: đọc file đó.
 5. Nếu cùng thư mục sản phẩm (work/<sp>/*) đã có script.json khác: đọc để KHÔNG lặp câu hook/CTA.
+6. .claude/skills/lam-video/bai-hoc.md — mục "Đề bài" và "Kịch bản": lỗi đã gặp, tránh lặp lại.
 
 KÊNH (plan.json → kenh): xem sheet. Không người mặc → macarthur; có người mặc/đứng → review. Sai thì chạy
 .venv\Scripts\python.exe tools\make.py kenh "<DA>" khong-nguoi|nguoi rồi đọc lại plan.json. Edit đúng kiểu kênh
@@ -27,11 +28,12 @@ số trong speak viết bằng chữ, tiếng Anh giữ chính tả gốc, khôn
 Ghi <DA>/script.json rồi chạy:  .venv\Scripts\python.exe tools\make.py soat "<DA>"
 Sửa đến khi không còn dòng "LỖI" và "Ước độ dài" nằm trong target_seconds của plan.json.
 
-Trả về đúng 4 dòng:
+Trả về đúng 5 dòng:
 KÊNH: <macarthur|review> (<giữ nguyên | đã sửa vì …>)
 HOOK: <câu hook>
 ĐỘ DÀI: <ước độ dài từ soat> (đề bài <a>–<b>s)
 CẢNH BÁO CÒN LẠI: <tóm tắt hoặc "không">
+LỖI MỚI: <lỗi gặp mà sổ bài học chưa có (đề bài vô lý, soát báo cùng LỖI ≥ 2 lần…) hoặc "không">
 ```
 
 ## Sau khi nhóm trả về (bạn — Claude chính — làm)
@@ -39,4 +41,5 @@ CẢNH BÁO CÒN LẠI: <tóm tắt hoặc "không">
 1. Với mỗi dự án: chạy `make.py soat "<DA>"` một lần nữa (đừng tin báo cáo, tự kiểm).
 2. Mở `<DA>/script.json`, đọc lướt từng câu `speak`, đối chiếu `clip.json → info`: câu nào nói điều không có trong
    info và không thấy trên sheet → xoá/sửa câu đó, soát lại.
-3. Xong mới gọi nhóm tiếp theo. Dây chuyền tự lồng giọng các script vừa đạt trong lúc nhóm sau viết.
+3. Dòng "LỖI MỚI" khác "không" → ghi vào `bai-hoc.md` ở BƯỚC 9.
+4. Xong mới gọi nhóm tiếp theo. Dây chuyền tự lồng giọng các script vừa đạt trong lúc nhóm sau viết.

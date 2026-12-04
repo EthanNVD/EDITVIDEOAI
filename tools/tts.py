@@ -25,6 +25,7 @@ from pathlib import Path
 
 import soundfile as sf
 
+import nhat_ky  # TỰ HỌC: ghi lỗi giọng (make.py bai-hoc)
 import gpu  # noqa: F401  (đặt ffmpeg đầy đủ lên PATH; chọn engine theo card)
 
 _vieneu = None
@@ -225,6 +226,7 @@ class _CloneVoice:
                 return
             except OSError as e:
                 print(f"  CloneVoice lỗi ({e}), khởi động lại engine")
+                nhat_ky.ghi("giong", f"engine CloneVoice sập, khởi động lại: {e}", self.work)
                 self.stop()
         raise RuntimeError("CloneVoice không tạo được giọng sau 3 lần")
 
@@ -328,6 +330,7 @@ def _asr_words(y, sr):
         return words
     except Exception as e:  # noqa: BLE001
         print(f"  ! giọng: không nhận dạng được lời để kiểm tra ({e})")
+        nhat_ky.ghi("giong", f"không nhận dạng được lời để kiểm tra sót chữ: {e}")
         return None
 
 
@@ -381,6 +384,7 @@ def _split(y, sr, texts, words):
             rest = sum(ws[i:])
             exp, win = prev + (total - prev) * ws[i] / rest, 1.0
             print(f"  ! giọng: không khớp được chữ đầu câu \"{texts[i + 1][:30]}…\" — chia theo ước lượng")
+            nhat_ky.ghi("giong", f"chia câu theo ước lượng (cắt cảnh có thể lệch lời): \"{texts[i + 1][:40]}\"")
         cand = [p for p in pauses if p[0] > prev + 0.3 and p[0] - win <= exp <= p[1] + win]
         if cand:
             p = min(cand, key=lambda p: abs(p[1] - exp))
@@ -462,6 +466,7 @@ def say_take(texts, voice, cache_dir: Path):
             y, sr, ratio, miss, words = best
             if miss >= 4 or ratio < 0.85:
                 print(f"  ! CẢNH BÁO giọng: sau 3 lần vẫn khớp {ratio:.2f} (sót {miss}) — nghe lại cụm \"{text[:40]}…\"")
+                nhat_ky.ghi("giong", f"đọc sót sau 3 lần (khớp {ratio:.2f}, sót {miss}): \"{text[:60]}\"", cache_dir.parent)
             rows = []
             for j, (seg, gap) in enumerate(_split(y, sr, gt, words)):
                 name = f"cum_{k}_{j:02d}.wav"

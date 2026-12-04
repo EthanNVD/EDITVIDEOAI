@@ -7,6 +7,8 @@
 - Lệnh: `.venv\Scripts\python.exe tools\make.py <kiem-tra|lo|soat|lay-sp|new|plan|giong|render|render-all|check|setup>`
   từ thư mục gốc. Cả lô: `make.py lo "<thư mục>"`, rồi `lo "<thư mục>" --day-chuyen` (chạy nền) trong lúc viết kịch bản.
 - **Soát mọi script.json bằng `make.py soat <work/...>` trước khi lồng giọng** (độ dài, số, cảnh, CTA, từ cấm).
+- **Tự học:** đọc sổ bài học `.claude/skills/lam-video/bai-hoc.md` trước khi chạy; có lỗi thì `make.py bai-hoc` rồi
+  ghi bài học (lam-video BƯỚC 9). Máy tự ghi lỗi vào `work/_nhat-ky-loi.jsonl` (không lưu git).
 - Thông tin sản phẩm: `SanPham/<NN_slug>/thong_tin_san_pham.md` + `anh_san_pham.jpg` (+ `logo.png` nếu có),
   tạo bằng skill `lay-thong-tin-san-pham`. Sản phẩm đã có (bảng `SanPham/DANH-SACH.md`, so link/`link_khac`/mã sản
   phẩm) thì KHÔNG lấy lại, không viết lại thông tin — `make.py lay-sp`/`lo` tự bỏ qua. `SanPham/` được lưu trong git.

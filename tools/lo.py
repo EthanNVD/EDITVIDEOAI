@@ -31,6 +31,7 @@ from pathlib import Path
 
 import make as M
 import render
+import nhat_ky  # TỰ HỌC: ghi lỗi (make.py bai-hoc)
 
 STATE = "lo.json"
 
@@ -240,6 +241,7 @@ def run(folder: Path, render_now: bool = True):
                     todo.append(f"Xem {proj / 'check.jpg'}")
                 except (SystemExit, Exception) as e:  # một video lỗi không chặn cả lô
                     todo.append(f"Render lỗi {proj.relative_to(M.ROOT)}: {e}")
+                    nhat_ky.ghi("dung", f"render lỗi: {e}", proj)
             render.export_product(od, s.get("product_dir") or (prod and str(prod)))
         rows.append((v, prod, mp4 if mp4 and mp4.exists() else None))
 
@@ -257,6 +259,7 @@ def run(folder: Path, render_now: bool = True):
         print("\nVIỆC CHO CLAUDE (làm xong chạy lại `make.py lo`):")
         for t in todo:
             print("  - " + t)
+    nhat_ky.nhac()
     return todo
 
 
@@ -316,6 +319,7 @@ def pipeline(folder: Path, wait: float = 1800, render_workers: int = 1):
                 with lock:
                     failed[proj] = mt
                 say(f"giọng LỖI {proj.name[:12]}: {e}")
+                nhat_ky.ghi("giong", f"dây chuyền: giọng lỗi: {e}", proj)
                 mark(proj, giong=f"lỗi: {e}")
             finally:
                 with lock:
@@ -341,6 +345,7 @@ def pipeline(folder: Path, wait: float = 1800, render_workers: int = 1):
                 with lock:
                     failed[proj] = mt
                 say(f"dựng LỖI {proj.name[:12]}: {e}")
+                nhat_ky.ghi("dung", f"dây chuyền: dựng lỗi: {e}", proj)
                 mark(proj, dung=f"lỗi: {e}")
             finally:
                 with lock:
@@ -422,3 +427,4 @@ def pipeline(folder: Path, wait: float = 1800, render_workers: int = 1):
     if failed:
         say(f"{len(failed)} video LỖI (xem {folder / 'day-chuyen.json'}): {', '.join(p.name[:12] for p in failed)}")
     say(f"HẾT dây chuyền · tổng {time.time() - t_start:.0f}s · thành phẩm {out_root}")
+    nhat_ky.nhac()

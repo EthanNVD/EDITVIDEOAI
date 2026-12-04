@@ -14,7 +14,8 @@ BẢN (`script.json`), và soát ảnh kiểm tra. Làm đúng thứ tự các b
 1. Mọi lệnh chạy từ **thư mục gốc dự án**. `PY` = `.venv\Scripts\python.exe`. Không dùng `python` hệ thống.
 2. **Làm đúng thứ tự.** Mỗi bước có dòng "✅ Xong khi". Chưa đạt thì không sang bước sau.
 3. **Không sửa** `tools/*.py`, `styles/`, `playbook/`, `hf/` — trừ khi người dùng yêu cầu. Chỉ viết vào:
-   `SanPham/<sp>/thong_tin_san_pham.md`, `<thư mục video>/ghep-san-pham.json`, `work/<sp>/<clip>/script.json`.
+   `SanPham/<sp>/thong_tin_san_pham.md`, `<thư mục video>/ghep-san-pham.json`, `work/<sp>/<clip>/script.json`,
+   và sổ bài học `bai-hoc.md` (BƯỚC 9).
 4. **Không tự nghĩ lệnh khác** ngoài các lệnh trong file này. Không xoá thư mục `work/`, `dau-ra/`, `runtime/`.
 5. **Không bịa.** Mỗi chi tiết nói trong video phải có trong `thong_tin_san_pham.md` hoặc THẤY RÕ trên ảnh lưới.
    Không có giá → không nói giá. Không có số đã bán → không nói. Mục "Chưa lấy được" = KHÔNG có.
@@ -23,6 +24,8 @@ BẢN (`script.json`), và soát ảnh kiểm tra. Làm đúng thứ tự các b
 7. Cùng một lỗi lặp lại **2 lần** sau khi đã sửa theo hướng dẫn → dừng, báo người dùng nguyên văn lỗi.
 8. Lệnh chạy lâu (dây chuyền) → chạy NỀN (`run_in_background: true`), không chờ đứng.
 9. Trả lời người dùng bằng tiếng Việt, ngắn. Không dán nguyên kịch bản dài vào chat.
+10. **Tự học:** đọc `bai-hoc.md` trước khi chạy (BƯỚC 0); có lỗi thì ghi bài học sau khi chạy (BƯỚC 9). Chạy
+   chuẩn không lỗi thì bỏ qua BƯỚC 9.
 
 ## CHUẨN CỐ ĐỊNH CỦA SHOP (không đổi nếu shop không yêu cầu)
 
@@ -43,6 +46,14 @@ BẢN (`script.json`), và soát ảnh kiểm tra. Làm đúng thứ tự các b
 | Phần cứng | Tự chọn (`tools/gpu.py`): nén GPU (AMD `h264_amf` / NVIDIA `h264_nvenc`), lỗi thì tự về CPU. Giọng chạy GPU, MỘT hàng. |
 
 ---
+
+## BƯỚC 0 — Đọc sổ bài học (mỗi lần chạy, ~1 phút)
+
+Đọc `.claude/skills/lam-video/bai-hoc.md` (cùng thư mục skill này). Nhớ kỹ các bài trạng thái **CẦN NHỚ** và
+**CHƯA RÕ NGUYÊN NHÂN** — máy KHÔNG tự chặn các lỗi đó, bạn phải tự tránh. Bài **ĐÃ TỰ ĐỘNG** chỉ cần biết qua.
+Gặp lỗi giữa chừng → tìm trong sổ trước (theo "Dấu hiệu"), có bài thì làm đúng "Cách xử lý".
+
+✅ Xong khi: đã đọc sổ bài học.
 
 ## BƯỚC 1 — Kiểm tra máy
 
@@ -279,6 +290,27 @@ và dựng lại. Lô > 10 video: xem 1/5 số video + mọi video có cảnh b�
 Thành phẩm nằm ở `dau-ra/<LÔ>/<sản phẩm>/`: `<clip>.mp4`, `<clip>.txt` (caption + hashtag), `link_san_pham.txt`,
 `anh_san_pham.jpg`, `thong_tin_san_pham.md`.
 
+## BƯỚC 9 — Tự học (CHỈ khi lần chạy này có lỗi)
+
+Máy tự ghi mọi lỗi / chỗ phải lùi về dự phòng vào `work/_nhat-ky-loi.jsonl`. Cuối lô / dây chuyền / `kiem-tra` máy
+in dòng `TỰ HỌC: có N lỗi mới…` nếu có. Khi đó, hoặc khi chính bạn gặp lỗi máy không thấy (đề bài vô lý phải bốc
+lại, soát báo cùng một LỖI ≥ 2 lần, ảnh kiểm tra sai, người dùng phải sửa/nhắc):
+
+```powershell
+.venv\Scripts\python.exe tools\make.py bai-hoc
+```
+
+1. Mỗi loại lỗi in ra (và mỗi lỗi bạn tự thấy) → tìm trong `bai-hoc.md` theo "Dấu hiệu".
+   - **Đã có bài** → tăng "Gặp" (+ ngày). Gặp lần 2 mà còn "CẦN NHỚ" → NÂNG CẤP: báo người dùng đề xuất cách cho máy
+     tự chặn (kiểm tra trong `soat`/`kiem-tra`, `needs` trong `thu-vien.json`, sửa code); người dùng đồng ý mới sửa
+     `tools/`/`playbook/` (luật 3), xong đổi trạng thái thành "ĐÃ TỰ ĐỘNG" và ghi file đã sửa.
+   - **Chưa có** → thêm bài mới theo KHUNG ở đầu `bai-hoc.md`. Nguyên nhân phải đã kiểm; chưa kiểm được thì ghi
+     "CHƯA RÕ NGUYÊN NHÂN" + điều đã loại trừ. Không đoán rồi sửa code.
+2. Không đổi CHUẨN CỐ ĐỊNH CỦA SHOP bằng bài học. Lỗi do chính chuẩn shop → hỏi người dùng.
+3. Xong: `.venv\Scripts\python.exe tools\make.py bai-hoc xong`. Báo người dùng 1–2 dòng: bài học mới / bài được nâng cấp.
+
+✅ Xong khi: `make.py bai-hoc` in "không có lỗi mới" và mọi lỗi tự thấy đã có bài trong sổ.
+
 ---
 
 ## LỖI THƯỜNG GẶP
@@ -295,6 +327,7 @@ Thành phẩm nằm ở `dau-ra/<LÔ>/<sản phẩm>/`: `<clip>.mp4`, `<clip>.tx
 | `CloneVoice lỗi` / `giọng LỖI` | chạy lại 5.0; vẫn lỗi → `kiem-tra`; báo người dùng nếu lặp lại |
 | `dựng LỖI` có chữ `amf`/`nvenc` | máy tự về CPU; nếu vẫn lỗi: đặt biến `EDITVIDEO_ENCODER=x264` rồi chạy lại |
 | Thiếu bộ nhớ khi dựng | đóng ứng dụng nặng, chạy lại; dây chuyền giữ nguyên giọng đã đọc |
+| Lỗi không có trong bảng | tìm trong `bai-hoc.md`; không có → xử lý, rồi ghi bài mới ở BƯỚC 9 |
 
 ## MỘT VIDEO LẺ (không có thư mục lô)
 
@@ -316,6 +349,7 @@ Kênh sai so với sheet (5.1b) → `make.py kenh "work/<sp>/<clip>" nguoi|khong
 
 | File | Khi nào |
 |---|---|
+| `bai-hoc.md` (cùng thư mục) | **sổ bài học**: lỗi đã gặp + cách xử lý + cách phòng (BƯỚC 0 và 9) |
 | `vi-du.md` (cùng thư mục) | khung script.json đầy đủ + ví dụ thật đã chạy tốt |
 | `brief-subagent.md` (cùng thư mục) | giao viết kịch bản cho subagent |
 | `.claude/skills/edit-video-ban-hang/SKILL.md` | luật đầy đủ, thư viện nguyên liệu |
