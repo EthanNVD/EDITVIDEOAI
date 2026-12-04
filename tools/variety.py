@@ -35,6 +35,10 @@ STYLE_OF_ENERGY = {"Cao": ["chot-don", "nang-dong"], "Trung bình cao": ["chot-d
 def facts(clip: dict) -> set[str]:
     info = clip.get("info") or ""
     known = info.split("## Chưa lấy được")[0].lower()
+    # bỏ khối "Tên đầy đủ" (tên rao bán hay gắn "[mở bán Tết]", "[DEAL]"…) — không phải ưu đãi/dữ kiện thật
+    known = re.sub(r"\*\*tên đầy đủ[^\n]*\n(?:[^\n]+\n)*", "", known)
+    # bỏ dòng ghi rõ là KHÔNG dùng (vd "banner khuyến mãi … KHÔNG nói trong video")
+    known = "\n".join(l for l in known.splitlines() if not re.search(r"không (nói|dùng)", l))
     f = set()
     if re.search(r"(giá|price)[^\n|]*\|?\s*[^\n]*\d[\d.,]*\s*(k|đ|vnđ|nghìn|000)", known):
         f.add("price")
@@ -50,6 +54,10 @@ def facts(clip: dict) -> set[str]:
         f.add("material")
     if re.search(r"(khóa|khoá|cúc|đường may|túi|logo|mác|ykk|chi tiết)", known):
         f.add("detail")
+    if re.search(r"(bền|giặt máy|không phai|chống phai|không xù|chống xù|phai màu)", known):
+        f.add("do_ben")  # có dữ kiện độ bền thật -> được nói "độ bền"
+    if re.search(r"(trải nghiệm|đã dùng|đã mặc|dùng \S+ (năm|tháng)|mặc \S+ (năm|tháng)|khách (khen|phản hồi))", known):
+        f.add("trai_nghiem")  # có trải nghiệm dùng thật -> được kể "mình đang dùng", "dùng lâu vẫn…"
     # chế độ lồng voice (mặc định): tắt tiếng gốc kể cả khi video có người nói → coi như video không thoại
     long_voice = LIB.get("che_do", "long-voice") == "long-voice"
     f.add("speech" if clip.get("has_speech") and not long_voice else "no_speech")
@@ -147,6 +155,7 @@ def approach_length(a: dict) -> list[int] | None:
     return [int(m.group(1)), int(m.group(2))] if m else None
 
 
+GIONG = LIB.get("giong_mac_dinh") or {"engine": "clonevoice", "voice": "Minh Quân", "speed": 1.0, "steps": 32}
 LEN_MIN, LEN_MAX = 30, 49  # shop yêu cầu 04/12/2026: video ra 30–50 s tuỳ loại (render dừng nếu > 49 s)
 
 
@@ -155,8 +164,8 @@ def approach_ok(a: dict, f: set[str]) -> bool:
         return False
     if a["file"].endswith("-thoai.md") and "speech" not in f:
         return False
-    if a["file"].endswith("-khong-loi.md") and "no_speech" not in f:
-        return False
+    if "khong-loi" in a["file"]:
+        return False  # repo luôn lồng giọng (shop 04/12/2026): không dùng cách dựng không lời
     for k, needs in APPROACH_NEEDS.items():
         if k in a["file"] and any(n not in f for n in needs):
             return False
@@ -219,14 +228,13 @@ def plan(project: Path, seed: int | None = None) -> dict:
         cards = [c for c in cards if c["id"] in ("khong", "so-lieu-giua")] or cards
     card = pick(rng, cards, "hf", hist, product, key=lambda c: c["id"], weight=lambda c: c.get("w", 1))
     cta = pick(rng, LIB["cta"], "cta", hist, product)
-    # độ dài: cách dựng quyết định trước (mỗi loại một độ dài như video mẫu), rồi tới khung kịch bản
-    lo, hi = approach_length(ap) or frame.get("do_dai") or rng.choice(LIB["do_dai_muc_tieu"])
-    if ap["nguon"] == "kenh-mau" and "speech" in f and not (approach_length(ap) or frame.get("do_dai")):
-        lo, hi = LIB.get("do_dai_review_noi", [34, 48])  # kênh mẫu: video người nói 33–50 s
-    lo, hi = max(LEN_MIN, min(lo, LEN_MAX - 3)), min(LEN_MAX, max(hi, LEN_MIN + 3))
-    sstyles = [s for s in script_styles() if not ("speech" in f and "khong-loi" in s["id"])]
-    if kcfg.get("giong_van"):  # giọng văn của kênh (MAC ARTHUR: tư vấn thương hiệu; review: anh em)
-        sstyles = [s for s in sstyles if s["id"] in kcfg["giong_van"]] or sstyles
+    # độ dài: giọng đọc quyết định (shop 04/12/2026) — ngẫu nhiên trong 30–49 s, KHÔNG theo độ dài video gốc
+    # (gốc ngắn thì dùng lại cảnh, đổi zoom/điểm giữ) và không theo cách dựng; cửa sổ 6 s quanh một mốc ngẫu nhiên
+    rong = LIB.get("do_dai_cua_so", 6)
+    lo = rng.randint(LEN_MIN, LEN_MAX - rong)
+    hi = lo + rong
+    # giọng văn LINH HOẠT ở cả 2 kênh (chỉ cách edit cố định theo kênh); bỏ giọng văn không lời vì luôn lồng giọng
+    sstyles = [s for s in script_styles() if "khong-loi" not in s["id"]]
     sstyle = pick(rng, sstyles, "script_style", hist, product, key=lambda s: s["id"]) if sstyles else None
     p = {
         "project": str(project), "product": product, "facts": sorted(f),
@@ -236,7 +244,7 @@ def plan(project: Path, seed: int | None = None) -> dict:
         "frame": frame["id"], "frame_name": frame["ten"], "frame_lines": frame["cau"],
         "retention": keep["id"], "retention_name": keep["ten"],
         "transitions": "+".join(trans), "hf": card["id"], "hf_name": card["ten"],
-        "cta": cta, "voice_speed": rng.choice(LIB["toc_do_giong"]), "target_seconds": [lo, hi],
+        "cta": cta, "voice": GIONG, "voice_speed": GIONG["speed"], "target_seconds": [lo, hi],
         "script_style": sstyle["id"] if sstyle else None, "script_style_file": sstyle["file"] if sstyle else None,
         "seed": seed,
     }
@@ -247,8 +255,8 @@ def plan(project: Path, seed: int | None = None) -> dict:
 def brief(p: dict) -> str:
     out = [
         f"ĐỀ BÀI cho {p['project']}",
-        f"- KÊNH: {p.get('kenh_ten') or p.get('kenh') or '?'} — dựng đúng kiểu kênh này (sai thì: make.py kenh <dự án> "
-        f"nguoi|khong-nguoi, rồi viết lại kịch bản)",
+        f"- KÊNH: {p.get('kenh_ten') or p.get('kenh') or '?'} — EDIT đúng kiểu kênh này (style, chữ, nhịp cảnh); giọng văn "
+        f"linh hoạt, xưng 'mình', gọi 'anh em' (sai kênh thì: make.py kenh <dự án> nguoi|khong-nguoi)",
         f"- Cách dựng chính: #{p['approach']} {p['approach_name']} — {p['approach_idea']} (đọc {p['approach_file']}; "
         f"nếu có mục (h) 'Dấu hiệu riêng' thì làm đúng để không lẫn kiểu)",
         f"- Phong cách: {p['style']} | Bộ chuyển cảnh: {p['transitions']} | Thẻ HyperFrames: {p['hf_name']}",
@@ -256,7 +264,9 @@ def brief(p: dict) -> str:
         f"- Khung kịch bản: {p['frame_name']} → {' / '.join(p['frame_lines'])}",
         f"- Giữ chân: {p['retention_name']}",
         f"- CTA (được diễn đạt lại, giữ ý 'giỏ hàng góc trái'): {p['cta']}",
-        f"- Tốc độ giọng: {p['voice_speed']} | Độ dài mục tiêu: {p['target_seconds'][0]}–{p['target_seconds'][1]}s (tối đa 49s)",
+        f"- Giọng (mặc định, chép y vào script.json): {json.dumps(p.get('voice') or GIONG, ensure_ascii=False)}",
+        f"- Độ dài mục tiêu (giọng đọc): {p['target_seconds'][0]}–{p['target_seconds'][1]}s (tối đa 49s) — video gốc "
+        f"ngắn hơn thì dùng lại cảnh, đổi zoom/điểm giữ",
         f"- Dữ kiện sản phẩm có: {', '.join(p['facts'])}",
     ]
     if p.get("script_style"):

@@ -221,7 +221,10 @@
       "ten": "Người thân xác nhận",
       "mau": "Vợ mình bảo đi đâu cũng thấy mình mặc cái quần này, mà đúng thật.",
       "energy": "trung",
-      "nguon": "mau-04-12-dot1"
+      "nguon": "mau-04-12-dot1",
+      "needs": [
+        "trai_nghiem"
+      ]
     },
     {
       "id": "tin-vui-dung-nhom",
@@ -379,6 +382,10 @@
         "luu-y-thanh-that",
         "ai-nen-mua",
         "cta"
+      ],
+      "needs_any": [
+        "trai_nghiem",
+        "person"
       ]
     },
     {
@@ -508,7 +515,11 @@
         33,
         44
       ],
-      "nguon": "mau-04-12-dot1"
+      "nguon": "mau-04-12-dot1",
+      "needs": [
+        "trai_nghiem",
+        "do_ben"
+      ]
     },
     {
       "id": "giai-thich-demo",
@@ -526,7 +537,11 @@
         30,
         35
       ],
-      "nguon": "mau-04-12-dot1"
+      "nguon": "mau-04-12-dot1",
+      "needs": [
+        "price",
+        "do_ben"
+      ]
     },
     {
       "id": "qua-tang-go-lo",
@@ -563,7 +578,10 @@
         32,
         38
       ],
-      "nguon": "mau-04-12-dot1"
+      "nguon": "mau-04-12-dot1",
+      "needs": [
+        "trai_nghiem"
+      ]
     },
     {
       "id": "dung-nhom-size",
@@ -582,7 +600,11 @@
         40,
         46
       ],
-      "nguon": "mau-04-12-dot1"
+      "nguon": "mau-04-12-dot1",
+      "needs_any": [
+        "trai_nghiem",
+        "person"
+      ]
     },
     {
       "id": "chi-tiet-den-cam-nhan",
@@ -601,7 +623,14 @@
         42,
         48
       ],
-      "nguon": "mau-04-12-dot1"
+      "nguon": "mau-04-12-dot1",
+      "needs": [
+        "price"
+      ],
+      "needs_any": [
+        "trai_nghiem",
+        "person"
+      ]
     },
     {
       "id": "chuyen-dip-quan-trong",
@@ -641,7 +670,10 @@
         44,
         49
       ],
-      "nguon": "mau-04-12-dot2"
+      "nguon": "mau-04-12-dot2",
+      "needs": [
+        "do_ben"
+      ]
     },
     {
       "id": "dang-tim-thi-xem",
@@ -660,7 +692,10 @@
         38,
         44
       ],
-      "nguon": "mau-04-12-dot2"
+      "nguon": "mau-04-12-dot2",
+      "needs": [
+        "do_ben"
+      ]
     },
     {
       "id": "quan-sat-mo-dau",
@@ -720,7 +755,7 @@
       ],
       "nguon": "mau-04-12-dot2",
       "needs": [
-        "no_speech"
+        "__never"
       ]
     }
   ],
@@ -732,7 +767,7 @@
     "Muốn có một chiếc như vậy thì bấm giỏ hàng góc trái nha.",
     "Chốt đơn ở giỏ hàng góc trái, shop gửi ngay.",
     "Ưng thì bấm giỏ hàng góc trái chốt đơn nha anh em.",
-    "Các anh bấm giỏ hàng góc trái để chọn size phù hợp nhé.",
+    "Anh em bấm giỏ hàng góc trái để chọn size phù hợp nhé.",
     "Anh để lại chiều cao cân nặng bên dưới, em tư vấn size chuẩn; muốn xem màu thì bấm giỏ hàng góc trái nhé.",
     "Link mình để ngay giỏ hàng góc trái, anh em tham khảo thêm nha."
   ],
@@ -871,7 +906,7 @@
   },
   "_toc_do_giong_ghi_chu": "Giọng mặc định = Giọng Shop (mẫu giọng đổi 04/12/2026). 1.34 = ~6,0 âm tiết/giây, khớp độ dài giọng cũ; không đổi.",
   "toc_do_giong": [
-    1.34
+    1.0
   ],
   "do_dai_muc_tieu": [
     [
@@ -889,20 +924,36 @@
   ],
   "uu_tien_kenh_mau": 0.9,
   "kenh": {
-    "_ghi_chu": "2 kiểu dựng theo 2 kênh (shop 04/12/2026): video thô KHÔNG có người mặc (bày phẳng, tay cầm/sờ vải, mở hộp) -> kiểu MAC ARTHUR; CÓ người mặc/người đứng -> kiểu review. tools/kenh.py tự dò bằng mặt người (tỉ lệ khung có mặt >= nguong_mat -> review), ghi clip.json 'kenh'; sửa tay: make.py kenh <dự án> nguoi|khong-nguoi. variety.py chỉ bốc cách dựng có style gợi ý trong cach_dung_style, ép style của kênh và chỉ bốc giọng văn trong giong_van.",
+    "_ghi_chu": "2 kiểu EDIT theo 2 kênh (shop 04/12/2026): video thô KHÔNG có người mặc (bày phẳng, tay cầm/sờ vải, mở hộp) -> kiểu MAC ARTHUR; CÓ người mặc/người đứng -> kiểu review. Chỉ cách edit (style, chữ, nhịp cảnh, cách dựng) cố định theo kênh; giọng văn linh hoạt giữa mọi giọng văn có lời, luôn xưng 'mình', gọi 'anh em'. tools/kenh.py tự dò bằng mặt người, ghi clip.json 'kenh'; sửa tay: make.py kenh <dự án> nguoi|khong-nguoi.",
     "nguong_mat": 0.25,
     "macarthur": {
       "ten": "Kiểu MAC ARTHUR (@macarthur.men) — video không có người mặc",
       "style": "voice-quy-ong",
-      "cach_dung_style": ["voice-quy-ong", "quy-ong", "sang-trong"],
-      "giong_van": ["quy-ong-thuong-hieu", "tu-van-thuong-hieu"]
+      "cach_dung_style": [
+        "voice-quy-ong",
+        "quy-ong",
+        "sang-trong"
+      ]
     },
     "review": {
       "ten": "Kiểu review (@ducthuanreview) — video có người mặc",
       "style": "voice-nang-dong",
-      "cach_dung_style": ["voice-nang-dong", "review-noi", "nang-dong", "chot-don", "review-that"],
-      "giong_van": ["review-anh-em", "chu-shop-ke-that"]
+      "cach_dung_style": [
+        "voice-nang-dong",
+        "review-noi",
+        "nang-dong",
+        "chot-don",
+        "review-that"
+      ]
     }
   },
-  "_do_dai_ghi_chu": "Video ra 30–50 s tuỳ loại (shop 04/12/2026). Độ dài lấy theo mục 'Độ dài' của cách dựng trước, rồi tới khung kịch bản; variety.py luôn ép vào 30–49 s."
+  "_do_dai_ghi_chu": "Độ dài theo GIỌNG ĐỌC (shop 04/12/2026): variety.py bốc ngẫu nhiên một cửa sổ do_dai_cua_so giây trong 30–49 s, không theo độ dài video gốc hay cách dựng; video gốc ngắn thì dùng lại cảnh (đổi zoom/điểm giữ). Render chặn > 49,5 s.",
+  "giong_mac_dinh": {
+    "engine": "clonevoice",
+    "voice": "Minh Quân",
+    "speed": 1.0,
+    "steps": 32
+  },
+  "_giong_ghi_chu": "Giọng mặc định (shop 04/12/2026): Minh Quân tốc độ gốc 1.0, 32 bước — variety.py ghi vào đề bài, soat_kich_ban.py coi là chuẩn. Đổi giọng mặc định: sửa giong_mac_dinh.",
+  "do_dai_cua_so": 6
 }

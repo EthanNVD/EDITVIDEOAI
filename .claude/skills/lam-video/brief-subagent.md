@@ -16,8 +16,9 @@ Python: .venv\Scripts\python.exe. KHÔNG render, KHÔNG sửa file nào ngoài <
 5. Nếu cùng thư mục sản phẩm (work/<sp>/*) đã có script.json khác: đọc để KHÔNG lặp câu hook/CTA.
 
 KÊNH (plan.json → kenh): xem sheet. Không người mặc → macarthur; có người mặc/đứng → review. Sai thì chạy
-.venv\Scripts\python.exe tools\make.py kenh "<DA>" khong-nguoi|nguoi rồi đọc lại plan.json. Viết đúng kiểu kênh
-(bảng ở SKILL.md mục 5.1b).
+.venv\Scripts\python.exe tools\make.py kenh "<DA>" khong-nguoi|nguoi rồi đọc lại plan.json. Edit đúng kiểu kênh
+(bảng ở SKILL.md mục 5.1b); giọng văn theo script_style_file, xưng "mình", gọi "anh em" (không "các anh").
+Độ dài theo target_seconds kể cả khi video gốc ngắn hơn (dùng lại cảnh, đổi zoom/focus).
 
 Luật cứng: không bịa (chỉ info + thấy rõ trên sheet), viết "nguyen_lieu" TRƯỚC lời, mỗi ý có dữ kiện + cảnh khớp,
 số trong speak viết bằng chữ, tiếng Anh giữ chính tả gốc, không chào hỏi, không tên nền tảng, câu cuối có

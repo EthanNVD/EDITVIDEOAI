@@ -8,6 +8,7 @@
 Tự dò: đếm khung có mặt người (YuNet) trên ~12 khung rải đều. Người mặc mà không lộ mặt (quay từ cổ xuống, chỉ quay
 chân) thì máy không thấy → người viết kịch bản xem sheet.jpg và sửa bằng `make.py kenh <dự án> nguoi`.
 Cấu hình (ngưỡng, style, cách dựng của mỗi kênh): `playbook/thu-vien.json → kenh`.
+Chỉ cách EDIT cố định theo kênh; giọng văn kịch bản linh hoạt ở cả 2 kênh (xưng "mình", gọi "anh em").
 """
 from __future__ import annotations
 

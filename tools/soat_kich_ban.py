@@ -3,9 +3,9 @@
 Dùng:  python tools/soat_kich_ban.py work/<sản phẩm>/<clip>      (hoặc make.py soat work/...)
 In LỖI (phải sửa) và CẢNH BÁO (nên xem). Thoát mã 1 nếu còn LỖI, 0 nếu sạch / chỉ cảnh báo.
 
-Độ dài ước theo tốc độ đo thật của Giọng Shop (speed 1.34, đo ở 16 bước đọc từng câu; mẫu giọng mới đo lại 04/12/2026 trên 31 câu — từ 04/12/2026 chuẩn là
-32 bước đọc liền, độ dài thật đo trên bản đọc liền xem RATE bên dưới):
-6,28 "đơn vị"/giây (khớp độ dài 3 video thật ±0,3 s) — mỗi âm tiết = 1, dấu , ; : = 0,6, dấu . ! ? = 0,9. Sai số từng câu ±8 %.
+Độ dài ước theo tốc độ đo thật của giọng đang dùng ("rate" trong assets/voices/<giọng>/voice.json). Giọng mặc định
+(playbook/thu-vien.json → giong_mac_dinh) là Minh Quân tốc độ gốc 1.0: 4,85 "đơn vị"/giây (đo 04/12/2026, 32 bước) —
+mỗi âm tiết = 1, dấu , ; : = 0,6, dấu . ! ? = 0,9. Sai số từng câu ±8 %.
 Lịch cảnh `visual` được tính bằng đúng hàm của render.py trên dòng thời gian ước lượng này.
 """
 from __future__ import annotations
@@ -28,8 +28,10 @@ import render  # noqa: E402
 import tts  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
-RATE = 6.28                      # đơn vị / giây, Giọng Shop speed 1.34 (hiệu chỉnh theo 3 video đã dựng)
-VOICE_CHUAN = {"engine": "clonevoice", "voice": "Minh Quân", "speed": 1.0, "steps": 32}  # shop chọn 04/12/2026
+RATE = 4.85                      # đơn vị / giây khi giọng chưa đo "rate" — lấy theo Minh Quân 1.0 (giọng mặc định)
+# giọng chuẩn = giọng mặc định trong thư viện (shop chọn Minh Quân 04/12/2026); một chỗ sửa cho cả variety + soát
+VOICE_CHUAN = (json.loads((ROOT / "playbook" / "thu-vien.json").read_text(encoding="utf-8")).get("giong_mac_dinh")
+               or {"engine": "clonevoice", "voice": "Minh Quân", "speed": 1.0, "steps": 32})
 MAX_S = 49.5
 CHAO = ("xin chào", "chào cả nhà", "chào các bạn", "chào anh em", "hôm nay mình giới thiệu",
         "hôm nay mình sẽ giới thiệu", "hôm nay em giới thiệu")
@@ -247,6 +249,11 @@ def soat(project: Path) -> int:
     hs = script.get("hashtags") or []
     if not 4 <= len(hs) <= 7:
         canh_bao.append(f"{len(hs)} hashtag (nên 4–7)")
+
+    # --- cách xưng hô của shop: "mình" – "anh em" ở cả 2 kênh (không "các anh")
+    for l in lines:
+        if re.search(r"\bcác anh\b(?! em)", l.get("speak", ""), re.I):
+            loi.append(f'câu {l.get("id", "?")}: gọi "các anh" — shop gọi "anh em" (xưng "mình")')
 
     # --- từ cấm (dùng đúng bộ kiểm của render)
     r = subprocess.run([sys.executable, str(ROOT / "tools" / "policy_check.py"), str(sj)], capture_output=True,

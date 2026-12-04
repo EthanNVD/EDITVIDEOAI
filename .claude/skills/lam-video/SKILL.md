@@ -31,7 +31,8 @@ BẢN (`script.json`), và soát ảnh kiểm tra. Làm đúng thứ tự các b
 | Giọng | `"voice": {"engine": "clonevoice", "voice": "Minh Quân", "speed": 1.0, "steps": 32}` — giọng chính của shop từ 04/12/2026 (`assets/voices/minh-quan`, giọng Hà Nội, tốc độ gốc). 32 bước, ĐỌC LIỀN theo cụm ~14 s rồi bộ dựng tự chia câu theo chỗ ngắt hơi để cắt cảnh khớp lời (nhận dạng lời kiểm tra sót chữ, tự đọc lại). |
 | Giọng tùy chọn | `Giọng Shop` (speed 1.34, nhanh), `Adam` (1.0). **Chỉ dùng khi shop bảo thử**. |
 | Tốc độ lời | Minh Quân đọc ~4,85 đơn vị/giây (soát tự tính theo `rate` trong voice.json). **Ngân sách: số âm tiết ≈ số giây × 4,3** (đã trừ chỗ nghỉ) — kịch bản ngắn hơn giọng cũ ~25 %. |
-| Độ dài video | Theo `target_seconds` trong `plan.json` (30–49 s). Không bao giờ quá 49,5 s (máy chặn). |
+| Độ dài video | Theo `target_seconds` trong `plan.json` — máy bốc ngẫu nhiên một khoảng 6 s trong 30–49 s, tính theo GIỌNG ĐỌC, không theo độ dài video gốc (gốc ngắn thì dùng lại cảnh, đổi zoom/điểm giữ). Không bao giờ quá 49,5 s (máy chặn). |
+| Luôn lồng giọng | Không làm video không lời (cách dựng/khung/giọng văn "không lời" đã bị loại khỏi bộ bốc đề bài). |
 | Video thô | Tắt tiếng (không có lời gốc). Có mặt người: dùng thoải mái. Không chỉnh màu (đang tắt). |
 | **2 kiểu dựng (2 kênh)** | Video **KHÔNG có người mặc** (bày phẳng, tay cầm/sờ vải, mở hộp, xoè màu) → **kiểu MAC ARTHUR** (`kenh: macarthur`, style `voice-quy-ong`). Video **CÓ người mặc / người đứng** → **kiểu review** (`kenh: review`, style `voice-nang-dong`). Máy tự dò lúc chuẩn bị, ghi vào `clip.json` + `plan.json`; xem bảng ở 5.1b. |
 | Chữ trên hình | Rất ít: logo hãng (tự lấy), hook 1–2 dòng nếu cần, tối đa 2 nhãn số liệu thật, mũi tên CTA cuối. Không phụ đề lời đọc. Không SFX. |
@@ -160,13 +161,16 @@ quay chân thì máy KHÔNG thấy → nhìn `sheet.jpg` rồi tự quyết:
 | Chỉ có sản phẩm: bày phẳng, treo móc, tay cầm/sờ/lật vải, mở hộp, xoè màu | `macarthur` | `PY tools\make.py kenh "<DA>" khong-nguoi` |
 | Có người mặc sản phẩm / người đứng (dù không lộ mặt) ở phần lớn video | `review` | `PY tools\make.py kenh "<DA>" nguoi` |
 
-Lệnh `kenh` tự bốc lại đề bài theo kênh mới (đọc lại 5.1). Hai kiểu viết và dựng KHÁC nhau:
+Lệnh `kenh` tự bốc lại đề bài theo kênh mới (đọc lại 5.1). **Chỉ cách EDIT cố định theo kênh** (style, chữ, nhịp
+cảnh, cách dựng). **Giọng văn linh hoạt**: viết theo `script_style_file` của đề bài (bốc ngẫu nhiên giữa các giọng
+văn: tư vấn thương hiệu, quý ông, review anh em, chủ shop kể) ở CẢ hai kênh — luôn xưng "mình", gọi "anh em",
+không dùng "các anh".
 
 | | Kiểu MAC ARTHUR (không người mặc) | Kiểu review (có người mặc) |
 |---|---|---|
 | Học từ | @macarthur.men — thương hiệu quý ông | @ducthuanreview — review cá nhân |
 | Style | `voice-quy-ong`: tiêu đề TÊN HÃNG trắng viền đen + dòng tên sản phẩm vàng phát sáng, cảnh chậm ≥ 3,4 s, zoom chậm, nhạc sang 82 BPM | `voice-nang-dong`: chữ trắng in hoa không viền hiện từng từ giữa khung, cắt nhịp review, nhạc 100 BPM |
-| Giọng văn | tư vấn thương hiệu ("các anh", "em"): chất liệu, đường may, chi tiết tay đang chỉ, dịp mặc | review "anh em" / chủ shop kể: mặc lên thấy gì — form, dáng, chiều cao, cảm giác cả ngày |
+| Nội dung lời (giọng văn tự do) | bám thứ tay đang chạm: chất liệu, đường may, chi tiết, dịp mặc | bám cảnh người mặc: form, dáng, chiều cao, phối đồ |
 | Cảnh | chi tiết trước, toàn thân sản phẩm sau; mỗi câu khớp chỗ tay đang chạm | cảnh người mặc là chính; xen cận chi tiết khi nói vải/đường may |
 | Không được | nói "anh mặc lên thấy…/như em đang mặc" (không có cảnh mặc để khớp) | thẻ hiệu ứng che người; giọng trịnh trọng kiểu quảng cáo hãng |
 
@@ -209,7 +213,8 @@ Thiếu một trong hai → bỏ ý. Ví dụ: "đai cao su giữ áo sơ vin" (
   Hoặc `"at_line": "<id câu>"` để cắt ở đầu câu đó.
 - `src` = giây trong video gốc, lấy từ đoạn `nguyen_lieu` khớp ý câu đang nói.
 - Cắt giữa câu, vào đúng danh từ chi tiết (cạp, túi, vải, cúc, màu). Không cảnh nào trùng đúng một câu.
-- Cảnh dài 1,5–6 s, xen dài – ngắn. Mỗi đoạn gốc dùng ≤ 2 lần. Mỗi cảnh nằm trọn trong một `doan_lien`.
+- Cảnh dài 1,5–6 s, xen dài – ngắn. Mỗi đoạn gốc dùng ≤ 2 lần — trừ khi video gốc ngắn hơn lời đọc: khi đó được
+  dùng lại cảnh (soát chỉ cảnh báo), mỗi lần đổi `zoom`/`focus` để không nhìn y hệt. Mỗi cảnh nằm trọn trong một `doan_lien`.
 - `zoom` 1.0–1.3; `focus` [x, y] (0–1) = điểm giữ khi phóng (cạp quần ở trên → y 0.3–0.4).
 - `trans`: bỏ trống (= cắt thẳng), hoặc `"dissolve"` nếu `transitions` của đề bài có dissolve (≤ 1/2 số điểm cắt).
 

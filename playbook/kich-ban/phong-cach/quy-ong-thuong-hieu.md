@@ -1,9 +1,9 @@
-# Quý ông thương hiệu (giọng tư vấn "các anh")
+# Quý ông thương hiệu (giọng tư vấn "anh em", chỉn chu)
 
 Học từ @macarthur.men. Dùng cho: đồ công sở cao cấp (quần âu, sơ mi, polo), style `quy-ong`.
 
 ## Giọng
-- Xưng "em", gọi "các anh"/"anh". Câu dài hơn, nhịp chậm, từ ngữ chỉn chu: "tinh gọn", "đứng form", "chỉn chu",
+- Xưng "mình", gọi "anh em" (shop 04/12/2026: không dùng "các anh"). Câu dài hơn, nhịp chậm, từ ngữ chỉn chu: "tinh gọn", "đứng form", "chỉn chu",
   "phong độ", "lịch lãm".
 - Gắn mỗi đặc điểm với một tình huống thật: ngồi lâu, sau khi ăn no, lái xe, mặc cả ngày, gặp đối tác.
 
@@ -15,7 +15,7 @@ Học từ @macarthur.men. Dùng cho: đồ công sở cao cấp (quần âu, s�
 4. **Lợi ích trong tình huống 6–10 s.**
 5. **Tay nghề 4–6 s** — đường may, cúc/khuy, logo (chỉ khi thấy trong hình/thông tin).
 6. **Đa dụng 3–5 s** — đi làm, gặp đối tác, đi tiệc.
-7. **CTA 3 s** — "các anh bấm giỏ hàng góc trái để chọn size phù hợp nhé".
+7. **CTA 3 s** — "anh em bấm giỏ hàng góc trái để chọn size phù hợp nhé".
 
 ## Mô tả bài đăng (caption)
 `✨<LOẠI SP> <HÃNG> – <LỢI ÍCH CHÍNH> | <TÍNH TỪ>, <TÍNH TỪ>, <TÍNH TỪ>✨` rồi 2–3 dòng `✔ <đặc điểm> – <lợi ích>`,

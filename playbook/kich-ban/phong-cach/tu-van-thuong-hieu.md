@@ -1,12 +1,12 @@
-# Tư vấn thương hiệu (em – anh, trau chuốt, chất liệu + tình huống)
+# Tư vấn thương hiệu (mình – anh em, trau chuốt, chất liệu + tình huống)
 
 Học từ 7 video mẫu đợt 2 (04/12/2026, @macarthur.men: quần kaki, quần âu, áo polo — giọng tư vấn đọc trên hình tay
 sờ chất liệu). Khác `quy-ong-thuong-hieu` (câu quan điểm, triết lý mặc đẹp): giọng này là **tư vấn viên giải thích
 sản phẩm** — nói vì sao chất liệu/thiết kế đó tốt cho tình huống cụ thể của khách.
 
 ## Giọng
-- Xưng "em", gọi "anh" / "các anh". Câu dài vừa, mạch lạc, ít cảm thán; từ nối "đặc biệt", "bên cạnh đó",
-  "nên anh có thể…", "giúp…", "mang lại cảm giác…".
+- Xưng "mình", gọi "anh em" (shop 04/12/2026: không dùng "các anh"). Câu dài vừa, mạch lạc, ít cảm thán; từ nối "đặc biệt", "bên cạnh đó",
+  "nên anh em có thể…", "giúp…", "mang lại cảm giác…".
 - Gọi đúng tên: hãng + dòng + loại ("quần kaki baggy …", "áo polo … Platinum") ở câu 2–3.
 - Chất liệu nói bằng thuật ngữ THẬT trong thông tin (sợi cotton, vải dệt kim, xử lý làm mềm…), rồi dịch ra cảm giác:
   "mềm, mát, có co giãn" → rồi ra tình huống: "ngồi làm việc nhiều giờ, lái xe đường dài vẫn nhẹ nhõm".
@@ -21,8 +21,8 @@ sản phẩm** — nói vì sao chất liệu/thiết kế đó tốt cho tình 
 4. **Thường và tốt khác nhau ở đâu** / **Nghịch lý "đẹp nhưng bí"** → lời khuyên cách chọn → SP đáp ứng → … → CTA.
 
 ## CTA kiểu tư vấn
-- "Anh để lại chiều cao, cân nặng bên dưới, em tư vấn size cho mình; muốn xem màu thì bấm giỏ hàng góc trái nhé."
-- "Anh bấm giỏ hàng góc trái, em tư vấn màu và size phù hợp ngay."
+- "Anh em để lại chiều cao, cân nặng bên dưới, mình tư vấn size cho; muốn xem màu thì bấm giỏ hàng góc trái nhé."
+- "Anh em bấm giỏ hàng góc trái, mình tư vấn màu và size phù hợp ngay."
 
 ## Câu mẫu (đã viết lại, không chép nguyên văn)
 - Hook: "Quần thường mặc lên chỉ thấy vừa; quần tốt thì mặc cả ngày vẫn thấy dễ chịu."

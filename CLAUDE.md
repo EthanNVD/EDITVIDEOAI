@@ -13,12 +13,17 @@
   rồi chia câu theo chỗ ngắt hơi (`tts.say_take`; nhận dạng lời kiểm tra sót chữ, sót thì đọc lại). Không đọc từng câu
   rồi ghép (nghe ngang, cụt); không đọc cả bài 50 s một lần (engine đọc sót cả cụm câu — đo 04/12/2026);
   video thô tắt tiếng (không nhận dạng lời, ghép sản phẩm bằng hình); chỉnh màu TẮT (`thu-vien.json → chinh_mau`);
-  có mặt người OK; tiếng Anh viết chính tả gốc; chữ ít, không SFX; không tên nền tảng; video 30–49 s.
+  có mặt người OK; tiếng Anh viết chính tả gốc; chữ ít, không SFX; không tên nền tảng.
+  Giọng mặc định đặt MỘT chỗ: `playbook/thu-vien.json → giong_mac_dinh` (variety ghi vào đề bài, soát coi là chuẩn).
   Giọng tùy chọn (chỉ khi shop bảo): `Giọng Shop` (speed 1.34), `Adam` (`assets/voices/`).
-- **2 kiểu dựng theo 2 kênh** (shop 04/12/2026): video thô KHÔNG có người mặc (bày phẳng, tay sờ vải, mở hộp) →
-  **kiểu MAC ARTHUR** (style `voice-quy-ong`, giọng văn tư vấn thương hiệu); CÓ người mặc/người đứng → **kiểu review**
-  (style `voice-nang-dong`, giọng "anh em"). Máy tự dò bằng mặt người (`tools/kenh.py`); người mặc không lộ mặt thì
-  xem sheet và sửa `make.py kenh <work/...> nguoi|khong-nguoi`. Cấu hình: `playbook/thu-vien.json → kenh`.
+- **Luôn lồng giọng** (không làm video không lời). Độ dài theo GIỌNG ĐỌC: đề bài bốc ngẫu nhiên khoảng 6 s trong
+  30–49 s, không theo độ dài video gốc (gốc ngắn thì dùng lại cảnh, đổi zoom/điểm giữ). Không bịa: khung kịch bản cần
+  giá / độ bền / trải nghiệm dùng thật chỉ được bốc khi thông tin có dữ kiện đó.
+- **2 kiểu EDIT theo 2 kênh** (shop 04/12/2026): video thô KHÔNG có người mặc (bày phẳng, tay sờ vải, mở hộp) →
+  **kiểu MAC ARTHUR** (style `voice-quy-ong`); CÓ người mặc/người đứng → **kiểu review** (style `voice-nang-dong`).
+  Chỉ cách edit cố định theo kênh; **giọng văn linh hoạt** giữa các giọng văn ở cả 2 kênh, luôn xưng "mình", gọi
+  "anh em" (không "các anh"). Máy tự dò bằng mặt người (`tools/kenh.py`); người mặc không lộ mặt thì xem sheet và
+  sửa `make.py kenh <work/...> nguoi|khong-nguoi`. Cấu hình: `playbook/thu-vien.json → kenh`.
 - Thư viện nguyên liệu (thêm dữ liệu, không sửa code): `playbook/thu-vien.json`, `edit-library/`, `recipes/`,
   `styles/`, `playbook/kich-ban/`, `hf/templates/`, `assets/`. Đồ mẫu để học: `mau/`.
 - Dữ liệu sinh ra, không phải mã: `work/` (trừ json), `dau-ra/`, `runtime/` (model giọng, ffmpeg), `.venv/`,

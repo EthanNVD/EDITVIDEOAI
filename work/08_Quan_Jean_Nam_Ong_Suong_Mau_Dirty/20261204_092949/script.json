@@ -1,57 +1,305 @@
 {
   "product": "08_Quan_Jean_Nam_Ong_Suong_Mau_Dirty",
-  "style": "voice-nang-dong",
-  "voice": { "engine": "clonevoice", "voice": "Giọng Shop", "speed": 1.34, "steps": 16 },
+  "style": "voice-quy-ong",
+  "voice": {
+    "engine": "clonevoice",
+    "voice": "Minh Quân",
+    "speed": 1.0,
+    "steps": 32
+  },
   "nguyen_lieu": [
-    { "tu": 0.0,  "den": 4.8,  "thay": "quần gập trên bàn, thấy túi sau, đỉa cạp, màu xám xanh wash ố vàng" },
-    { "tu": 6.5,  "den": 9.8,  "thay": "cận túi sau: đường chỉ đôi, đỉa cạp, mảng wash bạc" },
-    { "tu": 10.0, "den": 12.8, "thay": "cận mặt vải denim ống quần, thấy thớ vải, đường may sườn" },
-    { "tu": 13.0, "den": 15.0, "thay": "quần gập cả chiếc, tay đỡ ống" },
-    { "tu": 15.5, "den": 20.0, "thay": "quần có thẻ treo VERA WEAR cạnh túi sau, nhãn da nhỏ" },
-    { "tu": 20.0, "den": 28.8, "thay": "quần trải có thẻ treo, tay vuốt ống, ống rộng" },
-    { "tu": 29.0, "den": 31.5, "thay": "mặt trước trải thẳng cả chiếc, ống suông rộng, mảng wash bạc ở đùi" },
-    { "tu": 33.5, "den": 36.5, "thay": "cận ống và gấu quần rộng" },
-    { "tu": 37.0, "den": 40.5, "thay": "mặt trước cả chiếc lần nữa, ống suông thẳng" },
-    { "tu": 40.5, "den": 45.0, "thay": "cận cạp trước: cúc kim loại, khoá, túi trước, đỉa cạp" },
-    { "tu": 45.5, "den": 49.5, "thay": "mặt sau: hai túi sau, ống gập chéo" },
-    { "tu": 51.5, "den": 56.5, "thay": "mặt sau cả cạp, hai túi sau, ống gập" },
-    { "tu": 57.0, "den": 59.0, "thay": "cận túi sau, tay chỉ đường chỉ" },
-    { "tu": 59.0, "den": 61.5, "thay": "tay lật cạp sau, thấy mặt trong cạp cao" },
-    { "tu": 65.0, "den": 68.2, "thay": "tay cầm thẻ treo VERA WEAR cạnh túi sau" }
+    {
+      "tu": 0.0,
+      "den": 4.8,
+      "thay": "quần gấp đôi bày phẳng, mặt sau, túi sau, màu xám xanh wash ố vàng"
+    },
+    {
+      "tu": 5.0,
+      "den": 6.5,
+      "thay": "ống quần, mặt vải denim"
+    },
+    {
+      "tu": 7.0,
+      "den": 9.8,
+      "thay": "cận túi sau, đỉa cạp, vải wash loang, đường chỉ quanh túi"
+    },
+    {
+      "tu": 10.0,
+      "den": 12.8,
+      "thay": "cận ống quần, đường may sườn chạy dọc"
+    },
+    {
+      "tu": 13.0,
+      "den": 15.0,
+      "thay": "tay vuốt ống, cả chiếc quần gấp"
+    },
+    {
+      "tu": 15.5,
+      "den": 20.0,
+      "thay": "thẻ treo VERA WEAR cạnh túi sau, mác nhỏ ở cạp sau, cận dần"
+    },
+    {
+      "tu": 20.0,
+      "den": 28.5,
+      "thay": "quần gấp có thẻ treo, tay vuốt ống quần"
+    },
+    {
+      "tu": 29.0,
+      "den": 32.5,
+      "thay": "cả chiếc quần trải thẳng mặt trước, hai ống suông"
+    },
+    {
+      "tu": 33.0,
+      "den": 36.0,
+      "thay": "cận gấu quần, ống thẳng"
+    },
+    {
+      "tu": 36.5,
+      "den": 40.5,
+      "thay": "lia từ gấu lên toàn thân mặt trước"
+    },
+    {
+      "tu": 41.0,
+      "den": 45.0,
+      "thay": "cận cạp trước: cúc kim loại, khoá, túi trước, thẻ treo"
+    },
+    {
+      "tu": 45.5,
+      "den": 50.0,
+      "thay": "mặt sau quần gấp, hai túi sau"
+    },
+    {
+      "tu": 51.5,
+      "den": 57.0,
+      "thay": "mặt sau toàn chiếc, ống gập, túi sau"
+    },
+    {
+      "tu": 57.5,
+      "den": 59.0,
+      "thay": "cận túi sau, tay đặt lên"
+    },
+    {
+      "tu": 59.0,
+      "den": 61.5,
+      "thay": "tay lật cạp sau, thấy mặt trong cạp"
+    },
+    {
+      "tu": 62.0,
+      "den": 64.5,
+      "thay": "túi sau + mác nhỏ, thẻ treo"
+    },
+    {
+      "tu": 65.0,
+      "den": 68.5,
+      "thay": "tay cầm thẻ treo VERA WEAR, túi sau phía dưới"
+    }
   ],
   "lines": [
-    { "id": "hook",
-      "speak": "Quần jean mới tinh mà màu như đã mặc cả chục năm, là sao nhỉ?" },
-    { "id": "diem-ban-chinh",
-      "speak": "Đó là màu Dirty bên Vera Wear, nền xám xanh wash ố vàng kiểu cũ, nhìn là thấy cá tính. Mảng bạc ở đùi và quanh túi lên rất tự nhiên, khác hẳn mấy chiếc jean xanh trơn quen thuộc. Nhìn gần là thấy rõ thớ vải denim, form Regular ống suông, cạp cao." },
-    { "id": "bang-chung",
-      "speak": "Vậy chiếc quần này đặc biệt ở chỗ nào? Trải thẳng ra mới thấy ống suông rộng, đổ một đường từ hông xuống tận gấu, mặc lên thoải mái chứ không bó chân. Nhìn kỹ phần trên, cạp cao có đỉa cạp, cúc kim loại phía trước. Thiết kế năm túi kiểu jean, phía sau là hai túi với đường chỉ đôi may đều tay, nhìn rất gọn. Lật cạp ra là thấy phần lưng cao đúng như tên gọi. Màu cũ này rất dễ phối: áo phông dài tay trắng, thêm đôi giày thể thao trắng là đi chơi, đi cà phê hay dạo phố cuối tuần đều hợp. Thẻ treo Vera Wear đi kèm, hàng có thương hiệu đàng hoàng." },
-    { "id": "cta",
-      "speak": "Anh em ưng màu cũ cá tính này thì bấm giỏ hàng góc trái, chọn đúng size rồi chốt đơn nha.",
-      "overlay": { "type": "cta", "arrow": [190, 1420], "delay": 0.2 } }
+    {
+      "id": "hook-nhu-cau",
+      "speak": "Các anh muốn một chiếc jean màu cũ cá tính mà vẫn gọn gàng?",
+      "overlays": [
+        {
+          "type": "title",
+          "text": [
+            "VERA WEAR",
+            "JEAN MÀU DIRTY"
+          ],
+          "dur": 3.6
+        }
+      ]
+    },
+    {
+      "id": "ten-san-pham",
+      "speak": "Đây là quần jean nam ống suông màu Dirty của Vera Wear."
+    },
+    {
+      "id": "chat-lieu",
+      "speak": "Chất vải denim, màu xám xanh wash ố vàng kiểu cũ, loang nhạt dần ở túi sau và dọc hai ống quần, nhìn rất có chiều sâu."
+    },
+    {
+      "id": "tinh-huong",
+      "speak": "Ống suông rộng, form Regular nên rộng rãi, dễ cử động. Đi cà phê, dạo phố hay đi chơi cuối tuần đều thoải mái."
+    },
+    {
+      "id": "form",
+      "speak": "Cạp cao, lưng cao, ống quần suông thẳng từ đùi xuống tận gấu, đặt lên là thấy dáng đứng gọn."
+    },
+    {
+      "id": "hoan-thien",
+      "speak": "Phía trước là cúc kim loại và khoá kéo, năm túi kiểu jean. Phía sau có đỉa cạp, hai túi sau với đường chỉ may nổi, kèm mác nhỏ và thẻ treo của hãng. Lật cạp ra, mặt trong cũng được may gọn gàng."
+    },
+    {
+      "id": "loi-ich-cuoi",
+      "speak": "Vậy làm sao để màu cũ mà vẫn gọn? Các anh chỉ cần một chiếc áo phông dài tay trắng và đôi giày thể thao trắng là đủ."
+    },
+    {
+      "id": "cta-tu-van",
+      "speak": "Các anh để lại chiều cao cân nặng bên dưới, em tư vấn size cho chuẩn. Ưng thì bấm giỏ hàng góc trái nhé.",
+      "overlay": {
+        "type": "cta",
+        "arrow": [
+          190,
+          1420
+        ],
+        "delay": 0.2
+      }
+    }
   ],
   "visual": [
-    { "src": 0.3,  "zoom": 1.1,  "focus": [0.5, 0.45] },
-    { "src": 7.0,  "at": "màu Dirty",          "zoom": 1.15, "focus": [0.5, 0.45] },
-    { "src": 29.3, "at": "Mảng bạc ở đùi",     "zoom": 1.15, "focus": [0.5, 0.45] },
-    { "src": 16.0, "at": "khác hẳn",           "zoom": 1.1,  "focus": [0.5, 0.4] },
-    { "src": 10.2, "at": "thớ vải denim",      "zoom": 1.25, "focus": [0.5, 0.5] },
-    { "src": 13.0, "at": "Vậy chiếc quần",     "zoom": 1.05, "focus": [0.5, 0.5] },
-    { "src": 37.2, "at": "Trải thẳng ra",      "zoom": 1.0,  "focus": [0.5, 0.5] },
-    { "src": 33.6, "at": "tận gấu",            "zoom": 1.1,  "focus": [0.5, 0.6] },
-    { "src": 40.8, "at": "Nhìn kỹ phần trên",  "zoom": 1.15, "focus": [0.5, 0.35] },
-    { "src": 52.0, "at": "Thiết kế năm túi",   "zoom": 1.05, "focus": [0.5, 0.4] },
-    { "src": 57.0, "at": "hai túi với",        "zoom": 1.2,  "focus": [0.5, 0.45] },
-    { "src": 59.2, "at": "Lật cạp",            "zoom": 1.15, "focus": [0.5, 0.35] },
-    { "src": 45.8, "at": "rất dễ phối",        "zoom": 1.0,  "focus": [0.5, 0.5] },
-    { "src": 38.8, "at": "giày thể thao",      "zoom": 1.05, "focus": [0.5, 0.6] },
-    { "src": 65.2, "at": "Thẻ treo",           "zoom": 1.15, "focus": [0.5, 0.4] },
-    { "src": 24.0, "at_line": "cta",           "zoom": 1.1,  "focus": [0.5, 0.5] }
+    {
+      "src": 0.5,
+      "zoom": 1.05,
+      "focus": [
+        0.5,
+        0.45
+      ]
+    },
+    {
+      "src": 16.0,
+      "at": "Đây là quần jean",
+      "zoom": 1.15,
+      "focus": [
+        0.6,
+        0.35
+      ]
+    },
+    {
+      "src": 7.2,
+      "at": "Chất vải denim",
+      "zoom": 1.2,
+      "focus": [
+        0.5,
+        0.45
+      ]
+    },
+    {
+      "src": 10.2,
+      "at": "dọc hai ống quần",
+      "zoom": 1.1,
+      "focus": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "src": 29.2,
+      "at": "Ống suông rộng",
+      "zoom": 1.0,
+      "focus": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "src": 46.0,
+      "at": "Đi cà phê",
+      "zoom": 1.05,
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "trans": "dissolve"
+    },
+    {
+      "src": 36.6,
+      "at": "Cạp cao",
+      "zoom": 1.0,
+      "focus": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "src": 33.2,
+      "at": "xuống tận gấu",
+      "zoom": 1.1,
+      "focus": [
+        0.5,
+        0.6
+      ]
+    },
+    {
+      "src": 41.2,
+      "at": "cúc kim loại",
+      "zoom": 1.2,
+      "focus": [
+        0.5,
+        0.4
+      ]
+    },
+    {
+      "src": 57.6,
+      "at": "hai túi sau",
+      "zoom": 1.15,
+      "focus": [
+        0.5,
+        0.45
+      ]
+    },
+    {
+      "src": 62.2,
+      "at": "kèm mác nhỏ",
+      "zoom": 1.2,
+      "focus": [
+        0.6,
+        0.35
+      ]
+    },
+    {
+      "src": 59.0,
+      "at": "Lật cạp ra",
+      "zoom": 1.15,
+      "focus": [
+        0.5,
+        0.35
+      ]
+    },
+    {
+      "src": 52.0,
+      "at": "Vậy làm sao",
+      "zoom": 1.05,
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "trans": "dissolve"
+    },
+    {
+      "src": 21.0,
+      "at": "áo phông dài tay",
+      "zoom": 1.05,
+      "focus": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "src": 30.0,
+      "at": "để lại chiều cao",
+      "zoom": 1.0,
+      "focus": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "src": 65.0,
+      "at": "Ưng thì bấm",
+      "zoom": 1.1,
+      "focus": [
+        0.5,
+        0.35
+      ]
+    }
   ],
-  "hf": [
-    { "template": "the-san-pham-3d", "at_line": "cta", "start": -3.0,
-      "vars": { "image": "@product", "headline": "JEAN MÀU DIRTY", "sub": "Ống suông · cạp cao" } }
-  ],
-  "tiktok_caption": "✨ Jean màu Dirty wash cũ cá tính ✨ ✔ Denim ✔ Form Regular ống suông ✔ Cạp cao 👖",
-  "hashtags": ["#quanjeannam", "#quanbonam", "#jeanongsuong", "#maudirty", "#verawear", "#thoitrangnam"]
+  "tiktok_caption": "✨JEAN ỐNG SUÔNG VERA WEAR – màu Dirty wash cũ cá tính✨\n✔ Denim xám xanh wash ố vàng – màu cũ có chiều sâu\n✔ Lưng cao, ống suông Regular – rộng rãi mà vẫn gọn dáng",
+  "hashtags": [
+    "#quanjeannam",
+    "#jeanongsuong",
+    "#quanbonam",
+    "#verawear",
+    "#mixandmatch",
+    "#thoitrangnam"
+  ]
 }

@@ -58,7 +58,7 @@ Tốc độ đo trên máy shop (i5-10400F, RX 580 4 GB): lồng giọng ~2 phú
 |---|---|
 | Giọng | Minh Quân (`assets/voices/minh-quan`), speed 1.0, 32 bước, đọc liền theo cụm ~14 s rồi nhận dạng lời kiểm tra sót chữ (đọc lại tối đa 3 lần) — ~4,85 đơn vị/giây, ngân sách ≈ số giây × 4,3 âm tiết. Giọng tùy chọn: Giọng Shop (speed 1.34), Adam |
 | Model giọng | OmniVoice Q8 + audio.cpp v0.9.1, tải đúng bản ghim (kiểm sha256) bởi `tools/setup_runtime.py` |
-| Kiểu dựng | 2 kiểu theo 2 kênh, máy tự chọn theo video thô: **không có người mặc** (bày phẳng, tay sờ vải, mở hộp) → kiểu **MAC ARTHUR** (`voice-quy-ong`, sang, chậm, tiêu đề tên hãng); **có người mặc** → kiểu **review** (`voice-nang-dong`, chữ hiện từng từ, giọng "anh em"). Sửa tay: `make.py kenh <work/...> nguoi\|khong-nguoi` |
+| Kiểu dựng | 2 kiểu theo 2 kênh, máy tự chọn theo video thô: **không có người mặc** (bày phẳng, tay sờ vải, mở hộp) → kiểu **MAC ARTHUR** (`voice-quy-ong`, sang, chậm, tiêu đề tên hãng); **có người mặc** → kiểu **review** (`voice-nang-dong`, chữ hiện từng từ). Chỉ cách edit cố định theo kênh; giọng văn linh hoạt, xưng "mình" – "anh em". Luôn lồng giọng, độ dài ngẫu nhiên 30–49 s theo giọng đọc. Sửa tay: `make.py kenh <work/...> nguoi\|khong-nguoi` |
 | Video | 9:16, 30–49 s, nén GPU (AMD AMF / NVIDIA NVENC), tự về CPU khi GPU lỗi |
 | Nội dung | không bịa (chỉ thông tin sản phẩm + điều thấy trong video), số đọc bằng chữ, tiếng Anh đúng chính tả, không tên nền tảng, chữ ít, không SFX |
 | Chỉnh màu | đang tắt (`playbook/thu-vien.json → chinh_mau: true` để bật) |
