@@ -20,16 +20,30 @@ function Cai-Winget($id, $ten) {
     Lam-Moi-Path
 }
 
+function Tim-Python312 {
+    # py launcher: mọi bản 3.12 đã đăng ký (python.org, Astral/uv, StabilityMatrix…)
+    if (Co 'py') {
+        foreach ($l in (py -0p 2>$null)) {
+            if ("$l" -match '3\.12' -and "$l" -match '([A-Za-z]:\\.+?python\.exe)') { return $Matches[1] }
+        }
+    }
+    foreach ($c in 'python3.12', 'python') {
+        $g = Get-Command $c -ErrorAction SilentlyContinue
+        if ($g -and ("$(& $g.Source --version 2>&1)" -match '3\.12')) { return $g.Source }
+    }
+    return $null
+}
+
 Buoc '1/6 Phần mềm nền: Git, Python 3.12, Node.js'
 if (-not (Co 'git')) { Cai-Winget 'Git.Git' 'Git' }
-$py312 = $false
-if (Co 'py') { try { py -3.12 --version *> $null; $py312 = ($LASTEXITCODE -eq 0) } catch {} }
-if (-not $py312) { Cai-Winget 'Python.Python.3.12' 'Python 3.12' }
+$PY = Tim-Python312
+if (-not $PY) { Cai-Winget 'Python.Python.3.12' 'Python 3.12'; $PY = Tim-Python312 }
+if (-not $PY) { throw 'Không tìm thấy Python 3.12 sau khi cài — mở lại PowerShell rồi chạy lại file này.' }
 if (-not (Co 'node')) { Cai-Winget 'OpenJS.NodeJS.LTS' 'Node.js LTS' }
-Write-Host "  git: $(git --version)"; Write-Host "  python: $(py -3.12 --version)"; Write-Host "  node: $(node --version)"
+Write-Host "  git: $(git --version)"; Write-Host "  python: $(& $PY --version) ($PY)"; Write-Host "  node: $(node --version)"
 
 Buoc '2/6 Môi trường Python (.venv) + thư viện'
-if (-not (Test-Path '.venv\Scripts\python.exe')) { py -3.12 -m venv .venv }
+if (-not (Test-Path '.venv\Scripts\python.exe')) { & $PY -m venv .venv }
 & .venv\Scripts\python.exe -m pip install --upgrade pip --quiet
 & .venv\Scripts\python.exe -m pip install -r requirements.txt
 if ($LASTEXITCODE -ne 0) { throw 'pip install lỗi — xem dòng lỗi ở trên' }
