@@ -1,44 +1,59 @@
-# Nhánh hàng loạt (3 → 100+ video)
+# Nhánh hàng loạt (3 → 100+ video) — DÂY CHUYỀN
 
-Máy hiện tại yếu (2 nhân, 8 GB RAM, không GPU rời): mỗi video mất vài phút chuẩn bị + giọng clone có thể
-nhiều phút/câu. Chia việc để chạy lại được bất cứ lúc nào, không làm lại phần đã xong.
+Video thô **tắt tiếng**, **không chỉnh màu** (shop 04/12/2026) → chuẩn bị chỉ còn ảnh lưới + chỗ cắt gốc (~2 s/video).
+Việc nặng còn lại: Claude viết kịch bản (~2 phút/video), lồng giọng GPU (~4,4 s máy / 1 s tiếng ở 16 bước —
+nút cổ chai, MỘT engine vì card 4 GB chạy 2 engine là sập), dựng + nén (~40 s, lọc CPU + nén GPU).
+Nguyên tắc: **việc khác tài nguyên thì chạy chồng nhau; cùng tài nguyên thì xếp hàng.**
 
-## Bước 1 — Kiểm kê
+```
+Claude:  [ghép cả lô] [viết nhóm 1 (3 video)] [viết nhóm 2] [viết nhóm 3] … [soát check.jpg]
+GPU giọng:                         [v1][v2][v3]          [v4][v5][v6] …         (một engine giữ ấm)
+Dựng:                                 [v1] [v2] [v3]        [v4] …              (ngay sau giọng)
+```
 
-`PY tools/make.py scan "<thư mục vào>"` → trạng thái từng video (CHƯA LÀM / đã chuẩn bị / có kịch bản / XONG)
-và sản phẩm đã ghép. Video "CHƯA GHÉP": tự ghép bằng cách so sheet với ảnh sản phẩm; vẫn không được thì gom lại
-hỏi người dùng MỘT lần ở cuối, làm các video khác trước.
+## Bước 1 — Mở dây chuyền (chạy NỀN, run_in_background)
 
-## Bước 2 — Chuẩn bị (tuần tự, chạy nền)
+`PY tools/make.py lo "<thư mục>" --day-chuyen [--cho 1800]` — làm một lượt nhanh: lấy sản phẩm, bảng ghép,
+chuẩn bị, đề bài (tuần tự để chống lặp), rồi **đứng chờ**: kịch bản nào xuất hiện/sửa là tự vào hàng giọng → hàng
+dựng → `check.jpg` + chép link/ảnh sản phẩm. Kịch bản còn LỖI soát thì máy in lỗi, không lồng giọng, chờ sửa. Trạng thái: `<thư mục>/day-chuyen.json`. Dừng khi xong hết, hoặc
+`--cho` giây không có gì mới. Thiếu thông tin sản phẩm / chưa ghép → lệnh in VIỆC CHO CLAUDE và chưa chuẩn bị:
+làm xong rồi mở lại.
 
-Với mỗi video chưa có `clip.json`: `PY tools/make.py new "<video>" --product ... --out ...`.
-Chạy bằng lệnh nền (run_in_background), từng video một, vì grade + Whisper dùng hết CPU.
+## Bước 2 — Ghép cả lô một lần (lô nhiều sản phẩm)
 
-## Bước 3 — Đề bài
+Xem `<thư mục>/ghep-N.jpg` (hàng trên P1..Pn = ảnh sản phẩm, mỗi hàng Vk = 5 khung một video) +
+`ghep-chu-thich.txt`, ghi `ghep-san-pham.json` cho mọi video MỘT lần. Lô 1 sản phẩm: tự ghép, bỏ bước này.
 
-Với mỗi dự án: `PY tools/make.py plan "work/<...>"`. Đề bài bốc **lần lượt** (không song song) để bộ chống
-lặp thấy đề bài trước. Tạm ghi đề bài vào lịch sử ngay sau khi bốc: `PY tools/variety.py log "work/<...>"`
-(render sẽ ghi lại lần nữa, không sao).
+## Bước 3 — Viết kịch bản theo nhóm 3 (subagent song song)
 
-## Bước 4 — Viết kịch bản (giao subagent)
+Mỗi nhóm 3 video = 3 subagent (Agent, general-purpose) chạy CÙNG LÚC; nhóm xong là ghi `script.json` ngay —
+dây chuyền tự lồng giọng nhóm đó trong lúc nhóm sau đang viết. Không đợi cả lô.
+Brief cho mỗi subagent: chép mẫu ở `.claude/skills/lam-video/brief-subagent.md`. Tóm tắt:
+- dự án `work/<sản phẩm>/<clip>`; đọc `plan.json` (đề bài), `clip.json` (`info` = thông tin sản phẩm thật,
+  `doan_lien` = các đoạn liền mạch của video gốc), xem `sheet*.jpg`;
+- luật: SKILL.md mục "Luật bất di bất dịch" + `nhanh/kich-ban.md` + `nhanh/edit.md` + `playbook/script-format.md`;
+- **viết theo nguyên liệu**: TRƯỚC khi viết lời, ghi `"nguyen_lieu"` trong script.json = danh sách
+  `{"tu": giây, "den": giây, "thay": "cận cạp quần, tay chỉ cúc"}` đọc từ sheet. Mỗi ý trong lời phải có
+  (1) dữ kiện trong `info` hoặc thấy rõ trong nguyên liệu, và (2) một cảnh `visual` lấy từ đoạn nguyên liệu khớp ý đó.
+  Không nói điều không thấy/không có trong thông tin. Mỗi cảnh nằm trọn trong một `doan_lien`;
+- độ dài lời theo đề bài (~5,4 âm tiết/giây kể cả nghỉ), tiếng Anh viết đúng chính tả gốc;
+- chạy `PY tools/make.py soat <dự án>` đến khi hết LỖI (độ dài, số, cảnh, CTA, từ cấm); KHÔNG render;
+- trả về 2 dòng: hook + độ dài ước tính + cảnh báo.
+Claude chính duyệt nhanh từng script (sự thật, từ cấm, cảnh khớp ý) trước khi nhóm sau bắt đầu.
 
-Mỗi video một subagent (Agent, general-purpose), tối đa 3 chạy cùng lúc. Brief cho subagent:
-- đường dẫn dự án, yêu cầu đọc `.claude/skills/edit-video-ban-hang/SKILL.md` mục "Luật bất di bất dịch",
-  `nhanh/kich-ban.md`, `nhanh/edit.md` (+ `nhanh/video-co-thoai.md` nếu có thoại), `plan.json`, `clip.json`,
-  xem `sheet*.jpg`, rồi ghi `script.json` và chạy `PY tools/policy_check.py <script.json>` đến khi sạch;
-- KHÔNG render (render để luồng chính chạy tuần tự);
-- trả về: hook đã viết, độ dài ước tính, cảnh báo.
+## Bước 4 — Soát
 
-## Bước 5 — Render tuần tự
+Khi dây chuyền in `DỰNG XONG … -> xem check.jpg`: xem ảnh. Lỗi → sửa `script.json` (dây chuyền thấy file mới hơn
+video sẽ tự lồng lại câu đổi + dựng lại). ≤ 10 video xem hết; nhiều hơn xem 1/5 + mọi video có cảnh báo
+(`! … vắt qua chỗ cắt gốc`, cảnh trống). `PY tools/variety.py stats` để chắc không nguyên liệu nào dùng quá dày.
 
-`PY tools/make.py render-all "<thư mục vào>"` (chạy nền) hoặc từng `render`. Lỗi ở video nào → sửa script.json
-video đó (tự sửa theo thông báo lỗi), chạy lại; không chặn các video khác.
+## Bước 5 — Báo cáo
 
-## Bước 6 — Kiểm tra mẫu
+`dau-ra/<lô>/tong-ket.md` (video → file ra, độ dài) + lỗi + sản phẩm thiếu logo/thông tin.
 
-Chạy `make.py check` và xem `check.jpg` cho mọi video nếu ≤ 10 video; nhiều hơn thì kiểm 1/5 số video (ngẫu nhiên)
-+ mọi video có cảnh báo. `PY tools/variety.py stats` để chắc không nguyên liệu nào bị dùng quá dày.
-
-## Bước 7 — Báo cáo
-
-Bảng tổng (video → file ra, độ dài, cách dựng, hook), danh sách lỗi, danh sách sản phẩm thiếu logo/thông tin.
+## Tăng tốc thêm
+- Số bước giọng (`voice.steps`): **shop chọn giữ 16** (04/12/2026) — không tự hạ. 12 nhanh hơn ~27 %, whisper
+  nghe lại gần như bằng 16; 8 nhanh gấp đôi nhưng sai chữ nhiều hơn. Chỉ đổi khi shop tự yêu cầu.
+- Máy NVIDIA (CUDA): engine giọng `cuda` tự chọn (tools/gpu.py), nhanh hơn Vulkan nhiều → hàng dựng có thể thành
+  nút cổ chai: `lo.pipeline(..., render_workers=2)`.
+- Chỉnh màu bật lại (`thu-vien.json → chinh_mau: true`) làm chuẩn bị chậm ~2 phút/video, chạy trước khi viết.

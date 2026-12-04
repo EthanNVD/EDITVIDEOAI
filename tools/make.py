@@ -1,11 +1,18 @@
 """Lệnh chính của bộ edit video bán hàng (chạy từ thư mục gốc dự án, bằng .venv\\Scripts\\python.exe).
 
+  python tools/make.py kiem-tra                       # máy đã cài đủ chưa (python, ffmpeg, node, model, giọng, GPU)
+  python tools/make.py soat <work/...>                # soát script.json TRƯỚC khi lồng giọng (độ dài, số, cảnh, CTA)
   python tools/make.py setup                          # 1 lần: SFX/nhạc, font, model nhận diện mặt
+  python tools/make.py lo <thư mục video thô>         # CẢ LÔ: link -> sản phẩm -> chuẩn bị -> ghép -> đề bài -> render
+                                                      # -> dau-ra/<lô>/<sản phẩm>/ (chạy lại = làm tiếp chỗ dở)
+  python tools/make.py lo <thư mục> --day-chuyen      # DÂY CHUYỀN: chạy nền; kịch bản nào xong là lồng giọng (GPU)
+                                                      # rồi dựng ngay, song song với lúc Claude viết kịch bản tiếp
   python tools/make.py scan <thư mục vào>             # liệt kê video và trạng thái (chưa làm / có kịch bản / xong)
   python tools/make.py lay-sp <thư mục video thô>   # bước 0: lấy thông tin sản phẩm từ file link trong thư mục
   python tools/make.py new <video> [--product <SanPham/..>] [--out <thư mục ra>] [--strength 1.0] [--no-face]
-        # chuẩn hoá 9:16 + chỉnh sáng/màu/da -> master.mp4, ảnh lưới chọn cảnh, nhận dạng lời nói, clip.json
+        # ảnh lưới chọn cảnh + chỗ cắt gốc -> clip.json (chỉnh màu tắt; gốc không 9:16 thì chuẩn hoá master.mp4)
   python tools/make.py plan <work/...>                # bốc đề bài sáng tạo ngẫu nhiên, tránh lặp (plan.json)
+  python tools/make.py giong <work/...>               # chỉ lồng giọng (GPU) vào cache — dây chuyền dùng
   python tools/make.py render <work/...>              # dựng video từ script.json
   python tools/make.py render-all <thư mục vào>       # dựng mọi dự án đã có script.json mà chưa có video
   python tools/make.py check <work/...>               # xuất ảnh kiểm tra 8 khung của video đã dựng
@@ -21,6 +28,12 @@ import sys
 import unicodedata
 import urllib.request
 from pathlib import Path
+
+import os
+os.environ.setdefault("PYTHONIOENCODING", "utf-8")  # tiến trình con (policy_check, grade…) cũng in UTF-8
+for _s in (sys.stdout, sys.stderr):  # in tiếng Việt cả khi chuyển qua ống / ghi log (Windows mặc định cp1252)
+    if hasattr(_s, "reconfigure"):
+        _s.reconfigure(encoding="utf-8", errors="replace")
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import render  # noqa: E402
@@ -106,7 +119,7 @@ def scan(folder: Path):
         done = False
         if sj.exists():
             s = json.loads(sj.read_text(encoding="utf-8"))
-            out_dir = Path(s["out_dir"]) if s.get("out_dir") else OUT / s["product"]
+            out_dir = render.output_dir(s, proj)
             done = (out_dir / f"{proj.name}.mp4").exists()
         state = "XONG" if done else ("có kịch bản" if sj.exists() else ("đã chuẩn bị" if (proj / "clip.json").exists() else "CHƯA LÀM"))
         todo += not done
@@ -135,37 +148,89 @@ def contact_sheets(master: Path, proj: Path, dur: float):
     return sheets
 
 
+def grading_on() -> bool:
+    """Chỉnh màu + làm mịn da (grade.py, ~2 phút/video) đang TẮT theo shop 04/12/2026; bật lại: playbook/thu-vien.json
+    "chinh_mau": true, hoặc biến môi trường EDITVIDEO_GRADE=1 (=0 để ép tắt)."""
+    env = os.environ.get("EDITVIDEO_GRADE")
+    if env is not None:
+        return env == "1"
+    lib = json.loads((ROOT / "playbook" / "thu-vien.json").read_text(encoding="utf-8"))
+    return bool(lib.get("chinh_mau", False))
+
+
+def display_size(clip: Path) -> tuple[int, int]:
+    """Kích thước khi phát (đã tính xoay trong metadata: điện thoại hay lưu 1280x720 + xoay -90)."""
+    out = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries",
+                          "stream=width,height:stream_side_data=rotation", "-of", "json", str(clip)],
+                         capture_output=True, text=True, check=True).stdout
+    st = json.loads(out)["streams"][0]
+    w, h = int(st["width"]), int(st["height"])
+    rot = next((abs(int(float(d.get("rotation", 0)))) for d in st.get("side_data_list", []) if "rotation" in d), 0)
+    return (h, w) if rot % 180 == 90 else (w, h)
+
+
+def detect_cuts(video: Path, thr: float = 0.3) -> list[float]:
+    """Chỗ cắt có sẵn trong video thô (đổi cảnh đột ngột), ~1–2 s/video. Kịch bản chọn cảnh trong một đoạn liền."""
+    r = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(video), "-an", "-vf",
+                        f"scale=128:-2,select='gt(scene\\,{thr})',metadata=print:key=lavfi.scene_score",
+                        "-f", "null", "-"], capture_output=True, text=True, encoding="utf-8", errors="replace")
+    return [round(float(t), 2) for t in re.findall(r"pts_time:([0-9.]+)", r.stderr)]
+
+
+def normalize(clip: Path, master: Path):
+    """Chỉ đưa về 1080x1920 30 fps (xoay theo metadata, phủ kín rồi cắt giữa) — một lệnh ffmpeg, giải mã + nén GPU."""
+    import gpu
+    vf = "scale=1080:1920:force_original_aspect_ratio=increase:flags=lanczos,crop=1080:1920,setsar=1,fps=30,format=yuv420p"
+    for hw_off in (False, True):
+        cmd = ["ffmpeg", "-v", "error", "-y", *gpu.hwdec_args(hw_off), "-i", str(clip), "-map", "0:v:0", "-map", "0:a:0?",
+               "-vf", vf, *gpu.master_encoder(), "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", str(master)]
+        if subprocess.run(cmd).returncode == 0:
+            return
+    raise SystemExit(f"Không chuẩn hoá được {clip}")
+
+
 def new(clip: Path, product: Path | None, out_dir: Path | None, strength: float, no_face: bool):
     clip = clip.resolve()
     product = product.resolve() if product else find_product(clip)
     proj = project_dir(clip, product)
     proj.mkdir(parents=True, exist_ok=True)
     master = proj / "master.mp4"
-    print(f"1/3 chuẩn hoá 9:16 + cân sáng/màu + làm mịn da -> {master}")
-    args = [PY, str(ROOT / "tools" / "grade.py"), str(clip), str(master), "--strength", str(strength),
-            "--report", str(proj / "grade.json")]
-    if no_face:
-        args.append("--no-face")
-    subprocess.run(args, check=True)
+    if grading_on():
+        print(f"1/2 chuẩn hoá 9:16 + cân sáng/màu + làm mịn da -> {master}")
+        args = [PY, str(ROOT / "tools" / "grade.py"), str(clip), str(master), "--strength", str(strength),
+                "--report", str(proj / "grade.json")]
+        if no_face:
+            args.append("--no-face")
+        subprocess.run(args, check=True)
+    else:
+        w, h = display_size(clip)
+        if abs(w / h - 9 / 16) < 0.01:  # đã dọc 9:16: render đọc thẳng video gốc (cảnh nào cũng được scale khi render)
+            print(f"1/2 video gốc đã 9:16 ({w}x{h}) — không chỉnh màu, không tạo master")
+            master = clip
+        else:
+            print(f"1/2 chuẩn hoá {w}x{h} -> 9:16 (không chỉnh màu) -> {master}")
+            normalize(clip, master)
     dur = render.probe_duration(master)
-    print("2/3 ảnh lưới chọn cảnh")
+    print("2/2 ảnh lưới chọn cảnh")
     sheets = contact_sheets(master, proj, dur)
-    print("3/3 nhận dạng lời nói")
-    subprocess.run([PY, str(ROOT / "tools" / "transcribe.py"), str(master), str(proj)], check=True)
-    tr = json.loads((proj / "transcript.json").read_text(encoding="utf-8"))
+    cuts = detect_cuts(master)
+    edges = [0.0, *cuts, round(dur, 2)]
+    doan = [f"{a:.1f}–{b:.1f}s" for a, b in zip(edges, edges[1:])]
+    print(f"   đoạn liền mạch trong video gốc: {', '.join(doan)}")
+    # video thô tắt tiếng (shop 04/12/2026): không nhận dạng lời; nội dung = kịch bản mới + giọng lồng
     info = ""
     if product and (product / "thong_tin_san_pham.md").exists():
         info = (product / "thong_tin_san_pham.md").read_text(encoding="utf-8")
     logo = next((str(p) for p in sorted(product.glob("logo*.*"))), None) if product else None
     meta = {"clip": str(clip), "master": str(master), "duration": round(dur, 2),
             "product": product.name if product else None, "product_dir": str(product) if product else None,
-            "logo": logo, "has_speech": tr["has_speech"], "speech_ratio": tr["speech_ratio"],
+            "logo": logo, "has_speech": False, "speech_ratio": 0.0, "cuts": cuts, "doan_lien": doan,
             "sheets": sheets, "out_dir": str(out_dir.resolve()) if out_dir else None, "info": info}
     (proj / "clip.json").write_text(json.dumps(meta, ensure_ascii=False, indent=2), encoding="utf-8")
-    print(f"\nDự án: {proj}\nThời lượng: {dur:.1f}s | Có thoại: {'CÓ' if tr['has_speech'] else 'KHÔNG'}"
+    print(f"\nDự án: {proj}\nThời lượng: {dur:.1f}s"
           f" | Sản phẩm: {product.name if product else 'CHƯA GHÉP — tự ghép theo ảnh hoặc ghi product_dir'}"
           f" | Logo: {'có' if logo else 'KHÔNG (sẽ không chèn logo)'}\n"
-          f"Xem {', '.join(sheets)} + transcript.txt rồi viết script.json (playbook/script-format.md)")
+          f"Xem {', '.join(sheets)} rồi viết script.json (playbook/script-format.md)")
 
 
 LINK_RE = re.compile(r"https?://\S+")
@@ -204,7 +269,7 @@ def render_all(folder: Path):
         if not sj.exists():
             continue
         s = json.loads(sj.read_text(encoding="utf-8"))
-        out_dir = Path(s["out_dir"]) if s.get("out_dir") else OUT / s["product"]
+        out_dir = render.output_dir(s, proj)
         if not (out_dir / f"{proj.name}.mp4").exists():
             render.render(proj)
 
@@ -212,7 +277,7 @@ def render_all(folder: Path):
 def check(proj: Path):
     proj = proj.resolve()
     s = json.loads((proj / "script.json").read_text(encoding="utf-8"))
-    out_dir = Path(s["out_dir"]) if s.get("out_dir") else OUT / s["product"]
+    out_dir = render.output_dir(s, proj)
     video = out_dir / f"{proj.name}.mp4"
     dur = render.probe_duration(video)
     times = [0.2, 1.5, 3.0] + [dur * k / 6 for k in range(2, 6)] + [dur - 0.5]
@@ -231,16 +296,26 @@ if __name__ == "__main__":
     ap.add_argument("--out")
     ap.add_argument("--strength", type=float, default=1.0)
     ap.add_argument("--no-face", action="store_true")
+    ap.add_argument("--day-chuyen", action="store_true", help="lo: chạy hàng giọng (GPU) + hàng dựng song song, chờ kịch bản")
+    ap.add_argument("--cho", type=float, default=1800, help="lo --day-chuyen: giây chờ kịch bản mới trước khi dừng")
     a = ap.parse_args()
     if a.cmd == "setup":
         setup()
     elif a.cmd == "scan":
         scan(Path(a.path))
+    elif a.cmd == "lo":
+        import lo
+        if a.day_chuyen:
+            lo.pipeline(Path(a.path), wait=a.cho)
+        else:
+            lo.run(Path(a.path))
     elif a.cmd == "lay-sp":
         lay_sp(Path(a.path))
     elif a.cmd == "new":
         new(Path(a.path), Path(a.product) if a.product else None, Path(a.out) if a.out else None,
             a.strength, a.no_face)
+    elif a.cmd == "giong":
+        print(f"lời dài {render.voice(Path(a.path)):.1f}s")
     elif a.cmd == "render":
         render.render(Path(a.path))
     elif a.cmd == "render-all":
@@ -250,5 +325,11 @@ if __name__ == "__main__":
     elif a.cmd == "plan":
         import variety
         print(variety.brief(variety.plan(Path(a.path).resolve())))
+    elif a.cmd == "soat":
+        import soat_kich_ban
+        sys.exit(soat_kich_ban.soat(Path(a.path)))
+    elif a.cmd == "kiem-tra":
+        import kiem_tra
+        sys.exit(kiem_tra.main())
     else:
         print(__doc__)

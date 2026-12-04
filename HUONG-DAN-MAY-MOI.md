@@ -1,96 +1,58 @@
 # Cài dự án sang máy khác (Windows)
 
-Git chỉ chứa mã, skill, thư viện, thông tin sản phẩm, video thô (`VIDEO THO/`) và kịch bản (`work/**/script.json`).
-Những thứ nặng / tự tạo lại được thì KHÔNG có trong git: `.venv`, `runtime/` (model giọng ~1,6 GB),
-`hf/node_modules`, `work/**` video trung gian, `dau-ra/`, video mẫu tải của kênh khác, `_thamkhao/`.
+Git chứa: mã, skill Claude, thư viện, thông tin sản phẩm, **mẫu Giọng Shop** (`assets/voices/giong-shop`), video thô
+mẫu (`VIDEO THO/`), kịch bản (`work/**/*.json`). KHÔNG có (tự tải/tạo lại): `.venv`, `runtime/` (ffmpeg GPU + engine
++ model giọng ~2 GB, tải đúng bản ghim kiểm sha256), `hf/node_modules`, video trung gian, `dau-ra/`, video kênh khác.
 
-## 1. Cài phần mềm (một lần)
-
-- Git, Python **3.12**, Node.js ≥ 20, ffmpeg ≥ 7 (bản full có libass, thêm vào PATH).
-- Máy có **RX 580**: cài driver AMD Adrenalin mới (có Vulkan). Kiểm tra: `vulkaninfo --summary` phải thấy
-  `Radeon RX 580`.
-
-## 2. Lấy dự án
-
-Nên đặt đúng `D:\EDITVIDEOAI` (một số kịch bản ghi đường ra `D:/EDITVIDEOAI/dau-ra/...`).
-
-**Cách A — từ file `EDITVIDEOAI.bundle`** (không cần GitHub ở máy cũ; chép file qua USB / Google Drive / Zalo):
-chép file vào `D:\`, rồi:
+## 1. Lấy dự án
 
 ```powershell
-git clone D:\EDITVIDEOAI.bundle D:\EDITVIDEOAI
+git clone https://github.com/EthanNVD/EDITVIDEOAI.git D:\EDITVIDEOAI
 ```
 
-Muốn đưa lên GitHub từ máy mới (đăng nhập GitHub ở máy mới):
+Không có mạng tới GitHub ở máy cũ: tạo bundle (`git bundle create D:\EDITVIDEOAI.bundle --all`), chép qua USB, rồi
+`git clone D:\EDITVIDEOAI.bundle D:\EDITVIDEOAI`.
+
+Đặt thư mục khác `D:\EDITVIDEOAI` vẫn chạy: đường dẫn cũ trong `work/*.json` được tự dò lại theo thư mục dự án.
+
+## 2. Cài một lệnh
 
 ```powershell
-cd D:\EDITVIDEOAI; gh auth login --web; git remote remove origin; gh repo create EDITVIDEOAI --private --source . --push
+cd D:\EDITVIDEOAI; powershell -ExecutionPolicy Bypass -File .\cai-dat.ps1
 ```
 
-**Cách B — từ GitHub** (khi repo đã có trên GitHub):
+Làm lần lượt: Git/Python 3.12/Node (cài bằng winget nếu thiếu) → `.venv` + thư viện → HyperFrames → phông/SFX/model dò
+mặt (`make.py setup`) → ffmpeg + engine giọng + model OmniVoice (`setup_runtime.py`; NVIDIA tự tải thêm bản CUDA)
+→ `make.py kiem-tra`. Lỗi mạng giữa chừng: chạy lại, bước xong rồi được bỏ qua.
 
-```powershell
-git clone <URL repo> D:\EDITVIDEOAI
-```
+## 3. Chọn GPU cho giọng (máy có 2 card)
 
-```powershell
-cd D:\EDITVIDEOAI; py -3.12 -m venv .venv; .venv\Scripts\pip install -r requirements.txt
-```
-
-```powershell
-npm install --prefix hf
-```
-
-```powershell
-.venv\Scripts\python.exe tools\make.py setup; .venv\Scripts\python.exe tools\setup_runtime.py
-```
-
-`setup` chép phông Segoe/Arial từ Windows, tạo SFX, tải model dò mặt. `setup_runtime.py` tải engine giọng
-(Vulkan + CPU), model OmniVoice và giọng mẫu "Quốc Bảo" vào `runtime/`.
-
-Tuỳ chọn, dự án tham khảo gốc:
-
-```powershell
-git clone https://github.com/EthanNVD/edit-video-affiliate2 _thamkhao\edit-video-affiliate2
-```
-
-## 3. Cho giọng đọc chạy bằng RX 580
-
-Engine giọng mặc định dùng Vulkan, GPU số 0. Máy vừa có card onboard vừa có RX 580 thì RX 580 thường là số 1:
+Engine giọng dùng Vulkan, GPU số 0. Máy vừa có card onboard vừa có card rời thì card rời thường là số 1:
 
 ```powershell
 vulkaninfo --summary
 ```
 
-Xem RX 580 là `GPU0` hay `GPU1`, rồi đặt (một lần, mở lại terminal/Claude sau khi đặt):
+Xem card rời là `GPU0` hay `GPU1`, rồi đặt (một lần, mở lại terminal/Claude sau khi đặt):
 
 ```powershell
 [Environment]::SetEnvironmentVariable('EDITVIDEO_TTS_DEVICE','1','User')
 ```
 
-Muốn ép chạy CPU: `EDITVIDEO_TTS_BACKEND=cpu`; số luồng CPU: `EDITVIDEO_TTS_THREADS`.
+Ép giọng chạy CPU (rất chậm, chỉ để thử): `EDITVIDEO_TTS_BACKEND=cpu`. Ép nén CPU: `EDITVIDEO_ENCODER=x264`.
 
-## 4. Render lại 3 video lồng voice đã có kịch bản
+## 4. Chạy thử với lô mẫu
 
-Kịch bản đã nằm sẵn trong `work/.../script.json`; chỉ cần tạo lại `master.mp4` (chuẩn hoá + chỉnh màu) rồi dựng:
+Mở Claude Code tại `D:\EDITVIDEOAI`, gõ `/lam-video D:\EDITVIDEOAI\VIDEO THO`. Ba video đã có kịch bản nên máy chỉ
+lồng giọng + dựng (~7 phút). Thành phẩm: `dau-ra\VIDEO THO\<sản phẩm>\`.
 
-```powershell
-.venv\Scripts\python.exe tools\make.py scan "VIDEO THO"
-```
-
-Với từng video trong `VIDEO THO` (ghép sản phẩm đọc từ `VIDEO THO\ghep-san-pham.json`):
+Hoặc không cần Claude:
 
 ```powershell
-.venv\Scripts\python.exe tools\make.py new "VIDEO THO\<tên video>.mp4"
+.venv\Scripts\python.exe tools\make.py lo "VIDEO THO"
 ```
 
-```powershell
-.venv\Scripts\python.exe tools\make.py render-all "VIDEO THO"
-```
-
-Kết quả: `dau-ra\long-voice\<sản phẩm>\<clip>.mp4` + `.txt` (caption, hashtag).
-
-## 5. Đồng bộ giữa hai máy
+## 5. Đồng bộ giữa các máy
 
 Làm xong trên một máy:
 

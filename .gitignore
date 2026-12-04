@@ -40,3 +40,12 @@ assets/fonts/arial*.ttf
 
 # --- File chuyển máy (bundle) ---
 _chuyen-may/
+
+# --- Lời chép nguyên văn video của kênh khác (bản quyền của họ): chỉ giữ cuts/metrics/phân tích ---
+mau/**/transcript.json
+mau/**/transcript.txt
+
+# --- Trạng thái / ảnh tạm của lô (máy tự tạo lại) ---
+**/day-chuyen.json
+**/ghep-*.jpg
+**/ghep-chu-thich.txt

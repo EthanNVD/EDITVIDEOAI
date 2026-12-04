@@ -1,5 +1,7 @@
 {
   "che_do": "long-voice",
+  "chinh_mau": false,
+  "_chinh_mau_ghi_chu": "false = bỏ chỉnh màu/làm mịn da (shop 04/12/2026), master chỉ chuẩn hoá 9:16; true = bật lại grade.py (~2 phút/video).",
   "_che_do_ghi_chu": "long-voice = mặc định: tắt tiếng gốc, kịch bản mới, giọng clone (cả video có người nói). giu-loi = giữ lời gốc như cũ.",
   "_ghi_chu": "Thư viện nguyên liệu để mỗi video một khác. tools/variety.py bốc ngẫu nhiên có trọng số, bỏ những thứ vừa dùng gần đây, và bỏ những thứ cần dữ kiện mà sản phẩm không có (needs). Thêm nguyên liệu mới: thêm phần tử vào đúng mảng, không cần sửa code. 'needs' nhận: price, promo, rating, sold, colors, material, detail, speech, no_speech, person.",
   "hook_types": [
@@ -185,6 +187,114 @@
       "needs": [
         "detail"
       ]
+    },
+    {
+      "id": "khen-cuong-dieu",
+      "ten": "Khen cường điệu kiểu bạn bè",
+      "mau": "Phải cảm ơn ai nghĩ ra cái thắt lưng này, hay thật sự anh em ạ.",
+      "energy": "cao",
+      "nguon": "mau-04-12-dot1"
+    },
+    {
+      "id": "dang-tung-dong",
+      "ten": "Khẳng định đáng tiền",
+      "mau": "Đáng từng đồng luôn cái quần này anh em ạ.",
+      "energy": "cao",
+      "nguon": "mau-04-12-dot1"
+    },
+    {
+      "id": "so-sanh-la",
+      "ten": "So sánh lạ gây tò mò",
+      "mau": "Thắt lưng mà như cái bánh tráng, nghĩa là sao?",
+      "energy": "cao",
+      "nguon": "mau-04-12-dot1"
+    },
+    {
+      "id": "dip-tang-qua",
+      "ten": "Dịp tặng quà, khỏi phải nghĩ",
+      "mau": "Sắp Tết mà tặng chồng chiếc quần này thì khỏi phải nghĩ.",
+      "energy": "trung",
+      "nguon": "mau-04-12-dot1"
+    },
+    {
+      "id": "nguoi-than-xac-nhan",
+      "ten": "Người thân xác nhận",
+      "mau": "Vợ mình bảo đi đâu cũng thấy mình mặc cái quần này, mà đúng thật.",
+      "energy": "trung",
+      "nguon": "mau-04-12-dot1"
+    },
+    {
+      "id": "tin-vui-dung-nhom",
+      "ten": "Tin vui cho đúng một nhóm người",
+      "mau": "Tin vui cho anh em dưới mét bảy: em này có bản ngắn rồi.",
+      "energy": "cao",
+      "nguon": "mau-04-12-dot1"
+    },
+    {
+      "id": "goi-vong-dang",
+      "ten": "Gọi đúng chiều cao / vóc dáng",
+      "mau": "Anh em chỉ mét sáu mấy thì xem ngay em này.",
+      "energy": "trung",
+      "nguon": "mau-04-12-dot1"
+    },
+    {
+      "id": "dip-so-lo",
+      "ten": "Dịp quan trọng + sợ lỡ",
+      "mau": "Đi ăn cưới mà thiếu đôi giày này là hỏng anh em ạ.",
+      "energy": "cao",
+      "nguon": "mau-04-12-dot1"
+    },
+    {
+      "id": "chi-tiet-nhin-la-sang",
+      "ten": "Một chi tiết nhìn là thấy sang",
+      "mau": "Nhìn cái mũi giày bóng như gương này xem, sang hẳn.",
+      "energy": "trung",
+      "nguon": "mau-04-12-dot1",
+      "needs": [
+        "detail"
+      ]
+    },
+    {
+      "id": "dieu-can-nhat",
+      "ten": "Điều khách cần nhất ở món này",
+      "mau": "Quần đi làm, cần nhất là đứng form mà mặc tám tiếng vẫn dễ chịu.",
+      "energy": "thap",
+      "nguon": "mau-04-12-dot2"
+    },
+    {
+      "id": "dang-tim-thi-xem",
+      "ten": "Đang tìm X thì xem ngay",
+      "mau": "Anh đang tìm chiếc quần vừa lịch sự đi làm, vừa thoải mái đi chơi thì xem em này.",
+      "energy": "trung",
+      "nguon": "mau-04-12-dot2"
+    },
+    {
+      "id": "anh-co-de-y",
+      "ten": "Anh có để ý không",
+      "mau": "Anh có để ý không, chỉ cần đúng một chiếc áo là cả bộ đồ trông khác hẳn.",
+      "energy": "thap",
+      "nguon": "mau-04-12-dot2"
+    },
+    {
+      "id": "thuong-va-tot",
+      "ten": "Bình thường và chất lượng khác nhau ở đâu",
+      "mau": "Quần thường mặc lên chỉ thấy vừa, quần tốt thì mặc cả ngày vẫn thấy dễ chịu.",
+      "energy": "thap",
+      "nguon": "mau-04-12-dot2"
+    },
+    {
+      "id": "dep-nhung",
+      "ten": "Nghịch lý: đẹp nhưng…",
+      "mau": "Có những chiếc quần nhìn rất đẹp, nhưng mặc lâu lại bí và khó cử động.",
+      "energy": "trung",
+      "nguon": "mau-04-12-dot2"
+    },
+    {
+      "id": "the-ten-hang",
+      "ten": "Thẻ tên hãng + dòng sản phẩm (chữ, giọng vào sau)",
+      "mau": "(chữ `brand`) MAC ARTHUR / ÁO POLO PLATINUM — giọng vào sau 1,5 s hoặc không lời",
+      "energy": "thap",
+      "nguon": "mau-04-12-dot2"
     }
   ],
   "khung_kich_ban": [
@@ -287,15 +397,16 @@
     },
     {
       "id": "nhanh-gon",
-      "ten": "Siêu ngắn 15–22s: 3–4 câu",
+      "ten": "Ngắn gọn 30–33s: 5–6 câu",
       "cau": [
         "hook",
         "diem-ban-chinh",
+        "bang-chung",
         "cta"
       ],
       "do_dai": [
-        15,
-        22
+        30,
+        33
       ],
       "needs": [
         "no_speech"
@@ -380,6 +491,237 @@
         45
       ],
       "nguon": "ducthuanreview"
+    },
+    {
+      "id": "khen-bang-chung-dung-that",
+      "ten": "Khen → tính năng → bằng chứng dùng lâu → điểm cần lưu ý thật → hợp với ai → tóm 'giá ổn, bền ổn' → CTA",
+      "cau": [
+        "hook-khen",
+        "tinh-nang-chinh",
+        "bang-chung-dung-lau",
+        "luu-y-that",
+        "hop-voi-ai",
+        "tom-gia-tri",
+        "cta"
+      ],
+      "do_dai": [
+        33,
+        44
+      ],
+      "nguon": "mau-04-12-dot1"
+    },
+    {
+      "id": "giai-thich-demo",
+      "ten": "Câu lạ → giải thích → demo từng bước → lợi ích 'mua 1 được 2' → giá + độ bền → CTA",
+      "cau": [
+        "hook-la",
+        "giai-thich",
+        "demo-buoc-1",
+        "demo-buoc-2",
+        "loi-ich",
+        "gia-do-ben",
+        "cta"
+      ],
+      "do_dai": [
+        30,
+        35
+      ],
+      "nguon": "mau-04-12-dot1"
+    },
+    {
+      "id": "qua-tang-go-lo",
+      "ten": "Dịp tặng → nỗi sợ khi tặng → chi tiết gỡ nỗi sợ → quà phải đẹp + mặc nhiều dịp → phối theo dịp → chất/form → màu → CTA",
+      "cau": [
+        "hook-dip",
+        "noi-so",
+        "go-noi-so",
+        "qua-dep-nhieu-dip",
+        "phoi-theo-dip",
+        "chat-form",
+        "mau-sac",
+        "cta"
+      ],
+      "do_dai": [
+        36,
+        42
+      ],
+      "nguon": "mau-04-12-dot1"
+    },
+    {
+      "id": "chuyen-rieng-ly-do",
+      "ten": "Người thân nói → lý do riêng của mình → chi tiết giải quyết → đa dụng → chất/form → hoàn thiện → CTA",
+      "cau": [
+        "hook-nguoi-than",
+        "ly-do-rieng",
+        "chi-tiet-giai-quyet",
+        "da-dung",
+        "chat-form",
+        "hoan-thien",
+        "cta"
+      ],
+      "do_dai": [
+        32,
+        38
+      ],
+      "nguon": "mau-04-12-dot1"
+    },
+    {
+      "id": "dung-nhom-size",
+      "ten": "Gọi đúng nhóm → nỗi khổ (dài, phải sửa) → giải pháp size/độ dài + ví dụ của chính mình → form → phối → dặn chọn size → CTA",
+      "cau": [
+        "hook-nhom",
+        "noi-kho",
+        "giai-phap-size",
+        "vi-du-ban-than",
+        "form",
+        "phoi-do",
+        "dan-chon-size",
+        "cta"
+      ],
+      "do_dai": [
+        40,
+        46
+      ],
+      "nguon": "mau-04-12-dot1"
+    },
+    {
+      "id": "chi-tiet-den-cam-nhan",
+      "ten": "Chi tiết đẹp nhất → đi lượt chất liệu/chi tiết → mình đang dùng → tính năng chính → hiệu ứng phong cách → giá tầm → lưu ý thật + mẹo size → CTA",
+      "cau": [
+        "hook-chi-tiet",
+        "luot-chi-tiet",
+        "dang-dung",
+        "tinh-nang-chinh",
+        "phong-cach",
+        "tam-gia",
+        "luu-y-meo-size",
+        "cta"
+      ],
+      "do_dai": [
+        42,
+        48
+      ],
+      "nguon": "mau-04-12-dot1"
+    },
+    {
+      "id": "chuyen-dip-quan-trong",
+      "ten": "Dịp quan trọng + sợ lỡ → chuyện của mình → giải pháp → hợp với ai → chi tiết đẹp → chất liệu → bằng chứng ảnh/cảnh thật → dịp dùng → CTA",
+      "cau": [
+        "hook-dip",
+        "chuyen-rieng",
+        "giai-phap",
+        "hop-voi-ai",
+        "chi-tiet",
+        "chat-lieu",
+        "bang-chung-anh",
+        "dip-dung",
+        "cta"
+      ],
+      "do_dai": [
+        44,
+        49
+      ],
+      "nguon": "mau-04-12-dot1"
+    },
+    {
+      "id": "nhu-cau-chuan-thuong-hieu",
+      "ten": "Điều khách cần nhất → tên sản phẩm → chất liệu → tình huống ngồi lâu/lái xe → độ bền giặt máy → form tôn dáng → hoàn thiện → lợi ích cuối → CTA để lại chiều cao cân nặng",
+      "cau": [
+        "hook-nhu-cau",
+        "ten-san-pham",
+        "chat-lieu",
+        "tinh-huong",
+        "do-ben",
+        "form",
+        "hoan-thien",
+        "loi-ich-cuoi",
+        "cta-tu-van"
+      ],
+      "do_dai": [
+        44,
+        49
+      ],
+      "nguon": "mau-04-12-dot2"
+    },
+    {
+      "id": "dang-tim-thi-xem",
+      "ten": "Đang tìm X thì xem → điểm nhấn thiết kế → form → phối theo dịp → chất liệu → xử lý/độ bền → chi tiết → CTA",
+      "cau": [
+        "hook-dang-tim",
+        "diem-nhan",
+        "form",
+        "phoi-theo-dip",
+        "chat-lieu",
+        "do-ben",
+        "chi-tiet",
+        "cta"
+      ],
+      "do_dai": [
+        38,
+        44
+      ],
+      "nguon": "mau-04-12-dot2"
+    },
+    {
+      "id": "quan-sat-mo-dau",
+      "ten": "'Anh có để ý' → tên sản phẩm + lợi ích → điểm nhấn 1 → chi tiết 2 → chất liệu → phối → tóm lợi ích → 'nếu anh thích…' → CTA",
+      "cau": [
+        "hook-quan-sat",
+        "ten-loi-ich",
+        "diem-nhan-1",
+        "chi-tiet-2",
+        "chat-lieu",
+        "phoi-do",
+        "tom-loi-ich",
+        "neu-anh-thich",
+        "cta"
+      ],
+      "do_dai": [
+        40,
+        46
+      ],
+      "nguon": "mau-04-12-dot2"
+    },
+    {
+      "id": "nghich-ly-loi-khuyen",
+      "ten": "Nghịch lý (đẹp nhưng bí) → lời khuyên cách chọn → sản phẩm đáp ứng → tình huống → form → đa dụng → xử lý vải → chi tiết → 'nếu anh cần…' → CTA",
+      "cau": [
+        "hook-nghich-ly",
+        "loi-khuyen",
+        "dap-ung",
+        "tinh-huong",
+        "form",
+        "da-dung",
+        "xu-ly-vai",
+        "chi-tiet",
+        "cta"
+      ],
+      "do_dai": [
+        42,
+        48
+      ],
+      "nguon": "mau-04-12-dot2"
+    },
+    {
+      "id": "khong-loi-chu-thich",
+      "ten": "Không lời: thẻ tên hãng → 5–6 khối tính năng (mỗi khối 1 chú thích: tiêu đề + 2 ý) → khối cuối tên sản phẩm + lời mời",
+      "cau": [
+        "the-ten-hang",
+        "khoi-1",
+        "khoi-2",
+        "khoi-3",
+        "khoi-4",
+        "khoi-5",
+        "ket-ten-moi"
+      ],
+      "do_dai": [
+        42,
+        49
+      ],
+      "nguon": "mau-04-12-dot2",
+      "needs": [
+        "no_speech"
+      ]
     }
   ],
   "cta": [
@@ -390,7 +732,9 @@
     "Muốn có một chiếc như vậy thì bấm giỏ hàng góc trái nha.",
     "Chốt đơn ở giỏ hàng góc trái, shop gửi ngay.",
     "Ưng thì bấm giỏ hàng góc trái chốt đơn nha anh em.",
-    "Các anh bấm giỏ hàng góc trái để chọn size phù hợp nhé."
+    "Các anh bấm giỏ hàng góc trái để chọn size phù hợp nhé.",
+    "Anh để lại chiều cao cân nặng bên dưới, em tư vấn size chuẩn; muốn xem màu thì bấm giỏ hàng góc trái nhé.",
+    "Link mình để ngay giỏ hàng góc trái, anh em tham khảo thêm nha."
   ],
   "giu_chan": [
     {
@@ -525,25 +869,24 @@
       "36": "dựa vào phụ đề trơn"
     }
   },
+  "_toc_do_giong_ghi_chu": "Giọng mặc định = Giọng Shop (giọng chủ shop clone, 04/12/2026). 0.92 = đúng tốc độ nói thật ~6,0 âm tiết/giây; không đổi.",
   "toc_do_giong": [
-    1.1,
-    1.15,
-    1.2,
-    1.25
+    0.92
   ],
   "do_dai_muc_tieu": [
     [
-      22,
-      30
-    ],
-    [
       30,
-      38
+      36
     ],
     [
-      38,
-      46
+      36,
+      42
+    ],
+    [
+      42,
+      49
     ]
   ],
-  "uu_tien_kenh_mau": 0.9
+  "uu_tien_kenh_mau": 0.9,
+  "_do_dai_ghi_chu": "Video ra 30–50 s tuỳ loại (shop 04/12/2026). Độ dài lấy theo mục 'Độ dài' của cách dựng trước, rồi tới khung kịch bản; variety.py luôn ép vào 30–49 s."
 }

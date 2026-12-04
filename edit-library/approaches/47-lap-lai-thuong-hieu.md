@@ -224,7 +224,7 @@
 ## (j) Lưu ý
 
 - Marker ở CTA là lần marker thứ 2 (lần 1 ở câu giới thiệu), đúng giới hạn.
-- Tên thương hiệu trong giọng đọc thử nghe trước: nếu đọc sai thì phiên âm theo huong-dan-doc-so.md.
+- Tên thương hiệu trong giọng đọc thử nghe trước: giữ chính tả gốc; đọc sai thì thêm vào playbook/doc-tieng-anh.json (huong-dan-doc-so.md mục 5).
 - **Luật chung:** mỗi thủ pháp chỉ làm nhân vật chính một lần trong video; cú va đập toàn khung (crash + paparazzi + price-slam) tối đa 3 lần; sau thông tin quan trọng (giá, thương hiệu, con số) giữ yên tối thiểu 1 giây trước khi cắt.
 - **Che mặt người nói:** cảnh nào có mặt người bán đang nói thì dùng `zoom` 1.3–1.4 và `focus` y = 0.9–1.0; cảnh cận sản phẩm lấy `src` ở đoạn không có mặt.
 - **Số trong `speak`:** viết bằng chữ theo `playbook/huong-dan-doc-so.md` (4.8 → "bốn phẩy tám", 4.354 → "bốn nghìn ba trăm năm mươi bốn chiếc").

@@ -1,4 +1,4 @@
-# Áo sơ mi Gentleman Silk dài tay TMAX LUXURY
+# Áo sơ mi hộp Gentleman dài tay T-MAX Luxury
 
 **Tên đầy đủ trên TikTok Shop:**
 Áo Sơ Mi Hộp Gentleman Silk Dài Tay Regular Fit TMAX LUXURY Cao Cấp – Phong Cách Công Sở Lịch Lãm, Thiết Kế Sang Trọng
@@ -6,7 +6,7 @@
 | Mục | Thông tin |
 |---|---|
 | Thương hiệu | TMAX LUXURY |
-| Loại sản phẩm | Áo sơ mi nam dài tay (bán kèm hộp, theo tên "sơ mi hộp") |
+| Loại sản phẩm | Áo sơ mi nam dài tay (sơ mi hộp — bán kèm hộp) |
 | Mã mẫu | Gentleman Silk |
 | Nền tảng bán | TikTok Shop |
 | Product ID | 1737891850039493995 |
@@ -15,20 +15,24 @@
 
 ## Đặc điểm chi tiết
 
-- **Dáng:** Regular Fit, dài tay (theo tên).
-- **Thiết kế:** cổ button down, có cúc cài ve cổ, giúp giữ form cổ gọn gàng, cố định ve cổ, vẻ ngoài lịch lãm, chỉn chu suốt cả ngày (theo ảnh).
-- **Phong cách:** công sở, lịch lãm (theo tên).
-- **Màu thấy trong ảnh:** trắng. Các màu khác chưa rõ.
-- **Thấy trong video thô (quay thật):** áo trắng dài tay, cổ có cúc ve, mặc sơ vin với quần âu.
+- **Thiết kế cổ:** cổ button down (cúc cài giữ hai đầu ve) — giữ form cổ luôn gọn gàng, cố định phần ve cổ, vẻ ngoài
+  lịch lãm, chỉn chu suốt cả ngày (theo chữ trong ảnh).
+- **Form dáng:** Regular Fit, dài tay (theo tên).
+- **Màu sắc:** trắng (theo ảnh; tên không ghi phân loại màu khác).
+- **Phong cách:** công sở lịch lãm, thiết kế sang trọng; ảnh phối với quần âu đen.
+- **Đóng gói:** "sơ mi hộp" — áo bán kèm hộp (theo tên).
+- **Chất liệu:** chưa rõ — tên có chữ "Silk" là tên dòng (Gentleman Silk), ảnh không ghi thành phần vải. Không khẳng định là lụa.
 
 ## Ảnh dẫn chứng
 
 ![Ảnh sản phẩm](anh_san_pham.jpg)
 
-`anh_san_pham.jpg` (1600×1600): người mẫu mặc áo sơ mi trắng sơ vin với quần âu đen, ô phóng to cổ áo, chữ "Cúc cổ button down – giữ form cổ luôn gọn gàng, cố định phần ve cổ, mang lại vẻ ngoài lịch lãm, chỉn chu suốt cả ngày". Dẫn chứng cho thiết kế cổ áo.
+`anh_san_pham.jpg` (1600×1600): logo TMAX LUXURY, người mẫu mặc sơ mi trắng dài tay với quần âu đen, ảnh cận cổ áo có
+cúc cài ve, chữ "Cúc cổ button down — giữ form cổ luôn gọn gàng, cố định phần ve cổ, mang lại vẻ ngoài lịch lãm,
+chỉn chu suốt cả ngày".
 
 ## Chưa lấy được
 
-Giá, khuyến mãi, chất liệu chi tiết (tên có chữ "Silk" nhưng không ghi thành phần), bảng màu, size, đánh giá, số đã bán, tên shop: trang sản phẩm yêu cầu đăng nhập + captcha.
+Giá, size, thành phần vải, đánh giá, số đã bán, tên shop: trang sản phẩm cần đăng nhập/captcha; ảnh không ghi.
 
-*Nguồn: og_info trong link chia sẻ + nội dung ảnh + quan sát video thô. Ngày lấy: 03/12/2026.*
+*Nguồn: og_info trong link chia sẻ + nội dung ảnh. Ngày lấy: 04/12/2026.*

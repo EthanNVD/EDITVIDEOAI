@@ -7,7 +7,8 @@ Một lần chạy làm hết:
   4. Mặt: tìm khuôn mặt (YuNet nếu có model, không thì Haar), làm mịn da CHỈ trong vùng
      mặt/cổ theo mặt nạ màu da, giữ lại một phần vân da để không bị "nhựa", rồi nâng sáng mặt.
      Không làm mịn toàn khung vì vải màu be/kem trùng màu da sẽ bị nhoè chất vải.
-  5. ffmpeg: tăng bão hoà nhẹ, khử nhiễu nhẹ, làm nét nhẹ, giữ nguyên âm thanh gốc.
+  5. ffmpeg: tăng bão hoà nhẹ, khử nhiễu nhẹ, làm nét CAS 0,6 (thử 04/12/2026: nét chỉ may/vân vải hơn unsharp
+     và hơn Real-ESRGAN — AI làm mờ đường may, xoá cúc), giữ nguyên âm thanh gốc.
 
 Dùng:  python grade.py <vao.mp4> <ra.mp4> [--no-face] [--strength 0..1] [--report grade.json]
 """
@@ -21,6 +22,9 @@ from pathlib import Path
 
 import cv2
 import numpy as np
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import gpu  # noqa: E402  (ffmpeg đầy đủ + bộ nén GPU theo card)
 
 W, H, FPS = 1080, 1920, 30
 ROOT = Path(__file__).resolve().parent.parent
@@ -48,7 +52,7 @@ def reader(src: Path, start: float | None = None, frames: int | None = None, sca
     vf = norm_filter()
     if scale != 1.0:
         vf += f",scale={int(W*scale)}:{int(H*scale)}"
-    cmd = ["ffmpeg", "-v", "error"]
+    cmd = ["ffmpeg", "-v", "error", *gpu.hwdec_args()]
     if start is not None:
         cmd += ["-ss", f"{start:.3f}"]
     cmd += ["-i", str(src)]
@@ -210,6 +214,8 @@ def main() -> int:
     ap.add_argument("--no-face", action="store_true")
     ap.add_argument("--strength", type=float, default=1.0)
     ap.add_argument("--report")
+    ap.add_argument("--sharpen", choices=["unsharp", "cas", "none"], default="cas")
+    ap.add_argument("--cas", type=float, default=0.6, help="độ nét cas 0..1")
     a = ap.parse_args()
     src, dst = Path(a.src), Path(a.dst)
     info = probe(src)
@@ -222,8 +228,10 @@ def main() -> int:
     if has_audio(info):
         enc += ["-i", str(src), "-map", "0:v", "-map", "1:a:0", "-c:a", "aac", "-b:a", "192k", "-shortest"]
     sat = 1 + 0.07 * a.strength
-    enc += ["-vf", f"eq=saturation={sat:.3f},hqdn3d=1.2:1.2:3:3,unsharp=5:5:0.35:5:5:0,format=yuv420p",
-            "-c:v", "libx264", "-preset", "fast", "-crf", "17", "-movflags", "+faststart", str(dst)]
+    # làm nét: "cas" (Contrast Adaptive Sharpening) nét rõ hơn mà ít viền trắng hơn unsharp; "unsharp" là cách cũ
+    sharp = {"unsharp": "unsharp=5:5:0.35:5:5:0", "cas": f"cas={a.cas:.2f}", "none": "null"}[a.sharpen]
+    enc += ["-vf", f"eq=saturation={sat:.3f},hqdn3d=1.2:1.2:3:3,{sharp},format=yuv420p",
+            *gpu.master_encoder(), "-movflags", "+faststart", str(dst)]  # GPU theo card, không có thì x264
 
     dec = reader(src)
     out = subprocess.Popen(enc, stdin=subprocess.PIPE)

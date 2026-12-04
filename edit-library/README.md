@@ -99,7 +99,7 @@ của clip đó để chọn giây cận/toàn cho đúng.
 - Phụ đề tối thiểu 84 px ở khung 1920; chữ quan trọng tránh y < 250 và y > 1600.
 - Che mặt người đang nói: `zoom` 1.3–1.4, `focus` y = 0.9–1.0.
 - Số trong `speak` viết bằng chữ theo `playbook/huong-dan-doc-so.md`.
-- Render xong kiểm 4–6 khung: không lộ mặt người nói, chữ không tràn, giá đúng.
+- Render xong kiểm 4–6 khung: chữ không tràn, không che mặt/sản phẩm, giá đúng.
 
 ## Thêm một cách mới
 

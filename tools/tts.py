@@ -2,11 +2,13 @@
 
 - edge   : giọng Microsoft (vi-VN-NamMinhNeural / vi-VN-HoaiMyNeural), cần mạng. Dùng tạm.
 - vieneu : VieNeu-TTS chạy trên máy (CPU). Cần đăng nhập HuggingFace và đồng ý điều khoản neucodec.
-- clonevoice : giọng preset Quốc Bảo (mặc định) và 5 giọng preset khác, kèm sẵn trong repo này.
+- clonevoice : "Giọng Shop" (MẶC ĐỊNH, giọng chủ shop clone, assets/voices/giong-shop, speed 0.92 = đúng tốc
+               độ nói thật) + 6 giọng preset (Quốc Bảo…) trong runtime/voices.
+               Thiếu "speed" trong script -> dùng "speed" ghi trong voice.json của giọng.
                Chạy bằng engine audio.cpp (OmniVoice) trong thư mục runtime/ của repo,
                tải 1 lần bằng `python tools/setup_runtime.py`. Không cần app CloneVoice riêng,
                không cần ổ D:. Windows dùng GPU Vulkan (~10 s/câu), Linux dùng CPU (chậm hơn nhiều).
-               {"engine":"clonevoice","voice":"Quốc Bảo","speed":1.2,"steps":16}
+               {"engine":"clonevoice","voice":"Giọng Shop","speed":0.92,"steps":16}
                Model OmniVoice là CC-BY-NC: chỉ dùng phi thương mại.
 Mỗi câu được lưu cache theo nội dung, sửa câu nào chỉ đọc lại câu đó.
 """
@@ -20,7 +22,24 @@ from pathlib import Path
 
 import soundfile as sf
 
+import gpu  # noqa: F401  (đặt ffmpeg đầy đủ lên PATH; chọn engine theo card)
+
 _vieneu = None
+_LEX = None
+
+
+def fix_english(text):
+    """Áp bảng playbook/doc-tieng-anh.json: giữ chính tả tiếng Anh gốc (giọng clone đọc chuẩn hơn phiên âm)."""
+    global _LEX
+    import re
+    if _LEX is None:
+        p = Path(__file__).resolve().parents[1] / "playbook" / "doc-tieng-anh.json"
+        rows = json.loads(p.read_text(encoding="utf-8")).get("thay", {}) if p.exists() else {}
+        _LEX = [(re.compile(rf"(?<!\w){re.escape(k)}(?!\w)", re.IGNORECASE), v)
+                for k, v in sorted(rows.items(), key=lambda kv: -len(kv[0]))]
+    for pat, rep in _LEX:
+        text = pat.sub(rep, text)
+    return text
 
 
 def _key(text, voice):
@@ -90,11 +109,10 @@ class _CloneVoice:
         if self.system not in ("windows", "linux"):
             raise RuntimeError(f"Giọng clonevoice chưa hỗ trợ {platform.system()} (chỉ Windows/Linux)")
         self.app = _runtime_root(voice)
-        # chọn phần cứng theo máy (không cần sửa script.json): biến môi trường EDITVIDEO_TTS_BACKEND (vulkan|cpu),
-        # EDITVIDEO_TTS_DEVICE (số thứ tự GPU Vulkan, máy có cả card onboard + RX 580 thì thường là 1),
-        # EDITVIDEO_TTS_THREADS (luồng CPU)
-        self.backend = os.environ.get("EDITVIDEO_TTS_BACKEND") or voice.get(
-            "backend", "vulkan" if self.system == "windows" else "cpu")
+        # chọn phần cứng theo máy (không cần sửa script.json): tools/gpu.py tự chọn cuda (NVIDIA, có engine cuda)
+        # > vulkan (AMD/NVIDIA/Intel) > cpu; ghi đè: EDITVIDEO_TTS_BACKEND (cuda|vulkan|cpu),
+        # EDITVIDEO_TTS_DEVICE (số thứ tự GPU), EDITVIDEO_TTS_THREADS (luồng CPU)
+        self.backend = voice.get("backend") or gpu.tts_backend(self.app / "engines")
         self.device = int(os.environ.get("EDITVIDEO_TTS_DEVICE") or voice.get("device", 0))
         self.threads = int(os.environ.get("EDITVIDEO_TTS_THREADS") or voice.get("threads", os.cpu_count() or 4))
         self.work = work_dir / "clonevoice-engine"
@@ -108,15 +126,17 @@ class _CloneVoice:
             raise RuntimeError(f"Chưa có model ở {self.model_path} — chạy `python tools/setup_runtime.py` trước")
         if not self.exe.exists():
             raise RuntimeError(f"Chưa có engine ở {self.exe} — chạy `python tools/setup_runtime.py` trước")
-        self.voice_wav, self.voice_text = self._find_voice(voice.get("voice", "Quốc Bảo"))
+        self.voice_wav, self.voice_text, self.voice_speed = self._find_voice(voice.get("voice", "Giọng Shop"))
         atexit.register(self.stop)
 
     def _find_voice(self, name):
+        # giọng riêng của shop nằm trong repo (assets/voices) để chuyển máy không mất; giọng preset ở runtime/voices
         voices_dir = self.app / "voices"
-        for vj in voices_dir.glob("*/voice.json"):
+        own = Path(__file__).resolve().parents[1] / "assets" / "voices"
+        for vj in [*own.glob("*/voice.json"), *voices_dir.glob("*/voice.json")]:
             meta = json.loads(vj.read_text(encoding="utf-8"))
             if meta.get("name", "").lower() == name.lower() or vj.parent.name.startswith(name):
-                return vj.parent / "reference.wav", meta["transcript"]
+                return vj.parent / "reference.wav", meta["transcript"], meta.get("speed", 1.0)
         raise ValueError(f"Không thấy giọng '{name}' trong {voices_dir} — chạy `python tools/setup_runtime.py`")
 
     def start(self):
@@ -171,7 +191,7 @@ class _CloneVoice:
                 self.start()
             body = json.dumps({
                 "model": self.model_id, "input": text, "voice_ref": str(self.voice_wav.resolve()),
-                "reference_text": self.voice_text, "response_format": "wav", "speed": voice.get("speed", 1.0),
+                "reference_text": self.voice_text, "response_format": "wav", "speed": voice.get("speed", self.voice_speed),
                 "options": {"language": "vi", "num_inference_steps": voice.get("steps", 16),
                             "text_chunk_size": voice.get("chunk", 200)},
             }).encode("utf-8")
@@ -194,6 +214,7 @@ _clone = None
 def say(text, voice, cache_dir: Path) -> Path:
     """Trả về file wav 44.1 kHz mono đã cắt khoảng lặng đầu/cuối."""
     cache_dir.mkdir(parents=True, exist_ok=True)
+    text = fix_english(text)
     k = _key(text, voice)
     final = cache_dir / f"{k}.wav"
     if final.exists():

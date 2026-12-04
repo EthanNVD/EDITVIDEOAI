@@ -1,0 +1,18 @@
+{
+  "_ghi_chu": "Bảng sửa chữ trước khi gửi giọng đọc (tools/tts.py tự áp, không phân biệt hoa thường, theo ranh giới từ). Giọng Shop (OmniVoice) đọc tiếng Anh viết NGUYÊN GỐC chuẩn hơn phiên âm (thử 04/12/2026: 'Luxury', 'Regular Fit', 'button down' nghe đúng; 'Lắc-xu-rỳ', 'Rê-giu-lờ Phít' nghe sai). Nên: tách từ ghép tiếng Anh, đổi phiên âm cũ về chính tả gốc. Thêm từ mới khi nghe thử thấy đọc sai.",
+  "thay": {
+    "Slimfit": "Slim Fit",
+    "Slim-fit": "Slim Fit",
+    "Regularfit": "Regular Fit",
+    "Buttondown": "button down",
+    "Button-down": "button down",
+    "Lắc-xu-rỳ": "Luxury",
+    "Lắc xu rỳ": "Luxury",
+    "Ti Mác": "T-MAX",
+    "Xlim-phít": "Slim Fit",
+    "Rê-giu-lờ Phít": "Regular Fit",
+    "Rê-giu-lờ": "Regular",
+    "lô-phơ": "loafer",
+    "bút-tần đao": "button down"
+  }
+}

@@ -14,6 +14,7 @@ from pathlib import Path
 import numpy as np
 import soundfile as sf
 
+import gpu  # chọn phần cứng: ffmpeg đầy đủ, bộ nén GPU theo card, zoom CPU/GPU (tools/gpu.py)
 import tts
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -28,6 +29,7 @@ XFADE = {
     "slice": ("hlslice", 0.25, "swoosh"),
     "dissolve": ("fade", 0.35, None),
 }
+FILTER_THREADS = 4  # luồng lọc ffmpeg (đo 04/12/2026: 2→4 luồng không chậm hơn, cần cho giải mã GPU) (style.filter_threads / EDITVIDEO_FILTER_THREADS)
 PAPARAZZI_CUTS = [0, 22, 40]  # khung hình: khoảng cách 22f -> 18f, dồn dập dần (beat-cut-moves)
 
 
@@ -64,6 +66,11 @@ def orig_wav(source, a, b, cache):
     """Cắt lời thoại gốc [a, b] từ video đã chuẩn hoá: lọc ồn, lọc rền thấp, mono 44.1 kHz."""
     cache.mkdir(parents=True, exist_ok=True)
     out = cache / f"orig_{a:07.3f}_{b:07.3f}.wav"
+    has_audio = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "a", "-show_entries", "stream=index",
+                                "-of", "csv=p=0", str(source)], capture_output=True, text=True).stdout.strip()
+    if not out.exists() and not has_audio:  # video thô tắt tiếng: đoạn "orig" thành khoảng lặng (hình chạy trước lời)
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", f"anullsrc=r={SR}:cl=mono",
+                        "-t", f"{b - a:.3f}", str(out)], check=True)
     if not out.exists():
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{a:.3f}", "-t", f"{b - a:.3f}", "-i", str(source),
                         "-vn", "-ac", "1", "-ar", str(SR), "-af",
@@ -77,6 +84,7 @@ def build_timeline(script, style, project, source=None):
     """Mỗi câu là MỘT trong hai loại:
     - "speak": câu đọc bằng giọng AI (video không thoại, hoặc chèn hook/CTA).
     - "orig": {"start": a, "end": b}: đoạn lời thoại gốc trong video (video có thoại).
+    - "mute": giây: không lời, chỉ nhạc + hình (chữ chú thích `caption` gánh nội dung).
     """
     gap = style["gap_between_lines"]
     cache = project / "cache" / "voice"
@@ -85,6 +93,13 @@ def build_timeline(script, style, project, source=None):
         if line.get("orig"):
             a, b = float(line["orig"]["start"]), float(line["orig"]["end"])
             wav = orig_wav(source, a, b, cache)
+        elif line.get("mute"):
+            # đoạn chỉ có nhạc + hình (kiểu video không lời của kênh thương hiệu): khoảng lặng "mute" giây
+            cache.mkdir(parents=True, exist_ok=True)
+            wav = cache / f"mute_{float(line['mute']):.2f}.wav"
+            if not wav.exists():
+                subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "anullsrc=r=44100:cl=mono",
+                                "-t", f"{float(line['mute']):.2f}", str(wav)], check=True)
         else:
             try:
                 wav = tts.say(line["speak"], script["voice"], cache)
@@ -107,16 +122,111 @@ def build_timeline(script, style, project, source=None):
     return total
 
 
-def build_shots(script, style, src_dur):
+SYL_RE = re.compile(r"[^\W_]+(?:-[^\W_]+)*|[,;:]|[.!?…]", re.UNICODE)
+
+
+def keyword_time(line, kw, after=0):
+    """Giây (tuyệt đối) giọng đọc bắt đầu nói `kw` trong câu `line`, tìm từ ký tự `after`.
+    Ước lượng theo âm tiết: tiếng Việt đọc đều từng âm tiết (từ nối gạch '-' = nhiều âm tiết);
+    dấu , ; : nghỉ ~0,6 âm tiết, dấu . ! ? nghỉ ~0,9. Trả (giây, vị trí ký tự) hoặc None."""
+    text = line.get("speak") or ""
+    i = text.lower().find(kw.lower(), after)
+    if i < 0:
+        return None
+    toks = []
+    for m in SYL_RE.finditer(text):
+        tok = m.group()
+        toks.append((m.start(), 0.6 if tok in ",;:" else 0.9 if tok in ".!?…" else float(len(tok.split("-")))))
+    while toks and text[toks[-1][0]] in ",;:.!?…":  # dấu câu cuối: TTS đã cắt lặng
+        toks.pop()
+    total = sum(w for _, w in toks) or 1.0
+    before = sum(w for p, w in toks if p < i)
+    return line["_start"] + line["_dur"] * before / total, i
+
+
+def calm_fx(effect, trans, style):
+    """Kênh mẫu: chỉ cắt thẳng hoặc hoà tan nhẹ; chỉ zoom chậm/đứng yên (không punch/crash/chớp)."""
+    if style.get("calm"):
+        trans = trans if trans in ("cut", "dissolve") else "cut"
+        effect = effect if effect in ("zoom_in", "zoom_out", "static") else "zoom_in"
+    return effect, trans
+
+
+def visual_shots(script, style):
+    """Dải hình tách khỏi lời (học từ kênh mẫu 03/12/2026): script["visual"] là danh sách cảnh theo thứ tự;
+    cảnh đầu bắt đầu ở 0, mỗi cảnh sau bắt đầu khi giọng đọc nói tới từ khoá `at` (cắt sớm `lead` giây, mặc định
+    style.cut_lead = 0,3), hoặc ở đầu câu `at_line`, hoặc ở giây `t`; `shift` cộng thêm giây. Từ khoá được tìm
+    lần lượt từ chỗ cảnh trước, nên từ lặp lại sẽ khớp lần nói kế tiếp; `line` giới hạn tìm trong một câu.
+    Cảnh ngắn hơn style.visual_min (1,2 s) bị bỏ kèm cảnh báo."""
+    fps = style["fps"]
+    lines = script["lines"]
+    ids = {ln.get("id"): k for k, ln in enumerate(lines)}
+    end_t = lines[-1]["_slot_end"]
+    lead_def = style.get("cut_lead", 0.3)
+    vmin = style.get("visual_min", 1.2)
+    warnings, starts = [], []
+    cur_line, cur_pos = 0, 0
+    for k, v in enumerate(script["visual"]):
+        if "src" not in v:
+            raise ValueError(f"visual #{k + 1} thiếu 'src'")
+        if k == 0:
+            t = 0.0
+        elif "at" in v:
+            rng = [ids[v["line"]]] if v.get("line") else range(cur_line, len(lines))
+            hit = None
+            for li in rng:
+                r = keyword_time(lines[li], v["at"], cur_pos if li == cur_line else 0)
+                if r:
+                    hit, cur_line, cur_pos = r[0], li, r[1] + len(v["at"])
+                    break
+            if hit is None:
+                raise ValueError(f"visual #{k + 1}: không thấy '{v['at']}' trong lời đọc (sau cảnh trước)")
+            t = hit - v.get("lead", lead_def)
+        elif "at_line" in v:
+            li = ids[v["at_line"]]
+            t, cur_line, cur_pos = lines[li]["_start"] - v.get("lead", 0.0), li, 0
+        elif "t" in v:
+            t = float(v["t"])
+        else:
+            raise ValueError(f"visual #{k + 1} cần 'at', 'at_line' hoặc 't'")
+        t += v.get("shift", 0.0)
+        if starts and t - starts[-1][0] < vmin:
+            warnings.append(f"visual #{k + 1} ('{v.get('at', v.get('at_line', t))}') cách cảnh trước "
+                            f"{t - starts[-1][0]:.2f}s < {vmin}s — bỏ")
+            continue
+        starts.append((t, v))
+    if end_t - starts[-1][0] < vmin and len(starts) > 1:
+        warnings.append(f"cảnh cuối chỉ {end_t - starts[-1][0]:.2f}s — gộp vào cảnh trước")
+        starts.pop()
+    shots = []
+    frames = [round(t * fps) for t, _ in starts] + [round(end_t * fps)]
+    for k, (t, v) in enumerate(starts):
+        n = frames[k + 1] - frames[k]
+        line = next((ln for ln in lines if ln["_start"] - 0.01 <= t < ln["_slot_end"]), lines[0])
+        effect, trans = calm_fx(v.get("effect", "zoom_in"), v.get("trans", "cut") if k else "cut", style)
+        if n / fps > 7.5:
+            warnings.append(f"cảnh #{k + 1} dài {n / fps:.1f}s (kênh mẫu hiếm khi > 7 s)")
+        shots.append({**v, "f": frames[k], "n": n, "t": frames[k] / fps, "dur": n / fps,
+                      "speed": v.get("speed", 1.0), "effect": effect, "zamt": style.get("zoom_amount", 0.10),
+                      "zoom": v.get("zoom", 1.0), "focus": v.get("focus", [0.5, 0.5]),
+                      "trans": trans, "line": line, "first_in_line": k == 0})
+    return shots, warnings
+
+
+def build_shots(script, style, src_dur, cuts=()):
     fps = style["fps"]
     bpm = style.get("music", {}).get("bpm")
     beat = 60.0 / bpm if (bpm and style.get("beat_snap")) else None
-    shots, warnings = [], []
-    for line in script["lines"]:
+    shots, warnings = visual_shots(script, style) if script.get("visual") else ([], [])
+    for line in ([] if script.get("visual") else script["lines"]):
         f0, f1 = round(line["_start"] * fps), round(line["_slot_end"] * fps)
         if shots:  # nối liền khung hình với câu trước
             f0 = shots[-1]["f"] + shots[-1]["n"]
         items = line.get("shots") or [{}]
+        if style.get("min_shot") and not line.get("orig"):
+            # nhịp kênh mẫu: không chia câu thành cảnh ngắn hơn min_shot giây (thường còn 1 cảnh / câu)
+            slot = line["_slot_end"] - line["_start"]
+            items = items[:max(1, int(slot // style["min_shot"]))]
         if line.get("orig"):  # cảnh không ghi src = hình khớp tiếng (người nói đúng khẩu hình)
             o = float(line["orig"]["start"])
             items = [dict(s, _sync=o) if "src" not in s else s for s in items]
@@ -140,8 +250,10 @@ def build_shots(script, style, src_dur):
             if "_sync" in s:
                 s = dict(s, src=s["_sync"] + max(0.0, bounds[k] / fps - line["_start"]),
                          effect=s.get("effect", "static"))
+            effect, trans = calm_fx(s.get("effect", "zoom_in"), trans, style)
             shots.append({**s, "f": bounds[k], "n": n, "t": bounds[k] / fps, "dur": n / fps,
-                          "speed": s.get("speed", 1.0), "effect": s.get("effect", "zoom_in"),
+                          "speed": s.get("speed", 1.0), "effect": effect,
+                          "zamt": style.get("zoom_amount", 0.10),
                           "zoom": s.get("zoom", 1.0), "focus": s.get("focus", [0.5, 0.5]),
                           "trans": trans, "line": line, "first_in_line": k == 0})
     # khung dư cho chuyển cảnh xfade: cảnh trước kéo dài thêm đúng thời lượng chuyển cảnh
@@ -155,6 +267,11 @@ def build_shots(script, style, src_dur):
             new = max(0.0, src_dur - 0.05 - need)
             warnings.append(f"cảnh {s['src']:.1f}s thiếu {s['src'] + need - src_dur:.2f}s, lùi về {new:.1f}s")
             s["src"] = new
+        # cảnh vắt qua chỗ cắt có sẵn trong video gốc (clip.json "cuts") -> hình nhảy giữa cảnh
+        cut = next((c for c in cuts if s["src"] + 0.15 < c < s["src"] + need - 0.15), None)
+        if cut is not None:
+            warnings.append(f"cảnh #{i + 1} (gốc {s['src']:.1f}s, dài {need:.1f}s) vắt qua chỗ cắt gốc {cut:.1f}s "
+                            f"— hình nhảy giữa cảnh; dời src hoặc thêm điểm cắt")
     return shots, warnings
 
 
@@ -163,10 +280,11 @@ def zoom_expr(s, fps):
     N = s["n"] + s["extra"]
     b = s["zoom"]
     eff = s["effect"]
+    a = s.get("zamt", 0.10)
     if eff == "zoom_in":
-        return f"{b}*(1+0.10*min(on/{N},1))"
+        return f"{b}*(1+{a}*min(on/{N},1))"
     if eff == "zoom_out":
-        return f"{b}*(1.12-0.12*min(on/{N},1))"
+        return f"{b}*(1+{1.2 * a:.3f}-{1.2 * a:.3f}*min(on/{N},1))"
     if eff == "punch":
         return f"{b}*(1.10+0.14*exp(-on/5))"
     if eff == "crash":  # crash-zoom-punch: lùi nhẹ 6f rồi đẩy gấp 6f, chạm đích nảy lại hoặc rung
@@ -201,7 +319,10 @@ def shake_terms(s, shakes, fps):
     return tx, ty
 
 
-def shot_chain(i, s, style, shakes):
+def shot_chain(i, s, style, shakes, zoom="cpu"):
+    """Một cảnh: chỉnh tốc độ/khung, phóng + lia theo zoom_expr, rung khi va đập.
+    zoom="cpu": phóng 1,5 lần (lanczos) rồi zoompan — trên RX 580 nhanh gấp đôi GPU (đo 04/12/2026).
+    zoom="gpu": libplacebo (Vulkan) cắt khung lẻ điểm ảnh + phóng ewa_lanczos — dùng trên NVIDIA."""
     W, H, fps = style["width"], style["height"], style["fps"]
     N = s["n"] + s["extra"]
     head = f"[{i}:v]setpts=(PTS-STARTPTS)/{s['speed']},fps={fps}"
@@ -213,18 +334,27 @@ def shot_chain(i, s, style, shakes):
     z = zoom_expr(s, fps)
     fx, fy = s["focus"]
     tx, ty = shake_terms(s, shakes, fps)
-    return (f"{head},scale={int(W * 1.5)}:{int(H * 1.5)}:flags=lanczos,"
-            f"zoompan=z='{z}':x='(iw-iw/zoom)*{fx}{tx}':y='(ih-ih/zoom)*{fy}{ty}':d=1:s={W}x{H}:fps={fps},"
-            f"tpad=stop_mode=clone:stop_duration=1,trim=end_frame={N},setpts=PTS-STARTPTS,"
+    tail = (f"tpad=stop_mode=clone:stop_duration=1,trim=end_frame={N},setpts=PTS-STARTPTS,"
             f"format=yuv420p,setsar=1,settb=AVTB[v{i}]")
+    if zoom == "gpu":
+        # cùng công thức: 'on' (khung ra) -> 'n'; biên độ rung tính trên khung 1,5 lần -> chia 1,5 về khung gốc
+        zn = re.sub(r"\bon\b", "n", z)
+        sx = re.sub(r"\bon\b", "n", tx).replace("+", "+(1/1.5)*") if tx else ""
+        sy = re.sub(r"\bon\b", "n", ty).replace("+", "+(1/1.5)*") if ty else ""
+        return (f"{head},libplacebo=w={W}:h={H}:crop_w='iw/({zn})':crop_h='ih/({zn})':"
+                f"crop_x='(iw-cw)*{fx}{sx}':crop_y='(ih-ch)*{fy}{sy}':upscaler=ewa_lanczos:format=yuv420p,{tail}")
+    return (f"{head},scale={int(W * 1.5)}:{int(H * 1.5)}:flags=lanczos,"
+            f"zoompan=z='{z}':x='(iw-iw/zoom)*{fx}{tx}':y='(ih-ih/zoom)*{fy}{ty}':d=1:s={W}x{H}:fps={fps},{tail}")
 
 
-def video_graph(shots, source, style, shakes):
+def video_graph(shots, source, style, shakes, zoom="cpu", hw_off=False):
     args, chains = [], []
     for i, s in enumerate(shots):
         src_len = (s["n"] + s["extra"]) / style["fps"] * s["speed"] + 0.4
-        args += ["-ss", f"{s['src']:.3f}", "-t", f"{src_len:.3f}", "-i", str(source)]
-        chains.append(shot_chain(i, s, style, shakes))
+        # -threads 1: mỗi cảnh một bộ giải mã; giải mã đa luồng giữ nhiều khung đệm/luồng → 15+ cảnh hết RAM (04/12/2026)
+        args += gpu.hwdec_args(hw_off) + ["-threads", "1", "-ss", f"{s['src']:.3f}", "-t", f"{src_len:.3f}",
+                                    "-i", str(source)]
+        chains.append(shot_chain(i, s, style, shakes, zoom))
     acc = "v0"
     for i in range(1, len(shots)):
         s, out = shots[i], f"x{i}"
@@ -391,6 +521,8 @@ class Fx:
     def __init__(self):
         self.sfx, self.shakes, self.impacts = [], [], []
         self._cut_i = 0
+        self.text_free_at, self.text_count = 0.0, 0  # chế độ chữ 'plain': giãn cách + đếm số lần chữ
+        self.caption_count = 0  # chú thích tính năng góc dưới-trái (đếm riêng, không giãn cách với chữ khác)
 
     def cut_sfx(self, t, gain=0.7):
         # S2: hai mẫu luân phiên, âm lượng giảm dần để không thành "súng máy"
@@ -408,7 +540,294 @@ def overlay_events(line, total, fx, W, H, style):
     return out
 
 
+def balance_lines(text, max_one=14):
+    """Tách chữ thành 2 dòng dài gần bằng nhau (kênh mẫu luôn xếp chữ cân trên-dưới). '|' = chỗ tách tự chọn.
+    Ngắn (≤ max_one ký tự) thì để một dòng."""
+    if "|" in text:
+        a, b = text.split("|", 1)
+        return [a.strip(), b.strip()]
+    words = text.split()
+    if len(text) <= max_one or len(words) < 2:
+        return [text]
+    best = min(range(1, len(words)),
+               key=lambda i: abs(len(" ".join(words[:i])) - len(" ".join(words[i:]))))
+    return [" ".join(words[:best]), " ".join(words[best:])]
+
+
+def hook_text(ov, line, total, fx, pl, txt):
+    """Chữ hook đầu video kiểu @ducthuanreview (đo 04/12/2026 trên 3 video, 8 khung/s):
+    - nội dung = câu nói đầu tiên RÚT GỌN ý (6–10 từ), viết như văn nói, in hoa, 2 dòng dài gần bằng nhau;
+    - hiện ngay ~0,1 s, TỪNG TỪ ~75 ms/từ (cả câu ~0,5 s), không tiếng hiệu ứng;
+    - giữ tới khi nói xong câu đầu (2,2–3,3 s kể từ đầu câu), mờ đi ~0,15 s trong khoảng lặng;
+    - chữ trắng rất đậm, KHÔNG viền, bóng đen CỨNG lệch xuống-phải; dòng dài nhất ~80 % bề ngang; giữa khung."""
+    hk = {"font": "Montserrat Black", "size_max": 100, "width": 860, "y": 960, "line_gap": 1.18, "shad": 6,
+          "fscx": 106, "fsp": 2, "word_ms": 75, "word_fade_ms": 90, "fade_out_ms": 150,
+          "min_hold": 2.2, "max_hold": 3.3, **pl.get("hook", {})}
+    raw = ov["text"] if isinstance(ov["text"], str) else " | ".join(ov["text"])
+    lines = [txt(s) for s in balance_lines(raw.replace("  ", " ").strip(), hk.get("max_one", 14))]
+    t0 = line["_start"] + ov.get("delay", 0.1)
+    speech_end = line["_start"] + line["_dur"] + 0.15
+    t1 = min(max(speech_end, line["_start"] + hk["min_hold"]), line["_start"] + hk["max_hold"], total)
+    if ov.get("dur"):
+        t1 = min(t0 + float(ov["dur"]), total)
+    # cùng một cỡ cho 2 dòng, dòng dài nhất rộng ~hk.width px
+    longest = max(lines, key=lambda s: text_width(s, 100))
+    w100 = text_width(longest, 100) * 0.7 * hk["fscx"] / 100 + hk["fsp"] * max(len(longest) - 1, 0)
+    size = int(min(hk["size_max"], 100 * hk["width"] / max(w100, 1)))
+    gap = int(size * hk["line_gap"])
+    y_mid = ov.get("y", hk["y"])
+    ys = [y_mid] if len(lines) == 1 else [y_mid - gap // 2, y_mid + gap - gap // 2]
+    out, k = [], 0
+    for y, s in zip(ys, lines):
+        parts = []
+        for w in s.split(" "):
+            a = k * hk["word_ms"]
+            parts.append(f"{{\\1a&HFF&\\4a&HFF&\\t({a},{a + hk['word_fade_ms']},\\1a&H00&\\4a&H00&)}}{w}")
+            k += 1
+        tags = (f"\\pos(540,{y})\\fn{hk['font']}\\fs{size}\\b0\\bord0\\shad{hk['shad']}\\fscx{hk['fscx']}"
+                f"\\fsp{hk['fsp']}\\1c&HFFFFFF&\\4c&H000000&\\blur0.4\\fad(0,{hk['fade_out_ms']})")
+        out.append(ev(t0, t1, "Title", f"{{{tags}}}" + " ".join(parts), layer=6))
+    fx.text_free_at = t1 + pl.get("gap", 2.0)
+    fx.text_count += 1
+    return out
+
+
+def caption_text(ov, line, total, fx, pl):
+    """Chú thích tính năng góc dưới-trái (@macarthur.men áo polo Hybrid, video KHÔNG lời — đo 04/12/2026):
+    dòng 1 chữ hẹp đậm (Anton) viết thường có dấu, dòng 2 nhỏ hơn, các ý cách nhau ' • ' (vd 'Thoáng khí • Nhanh khô');
+    đặt x ~9 % bề ngang, đáy dòng 2 ở ~76 % chiều cao; chữ trắng + bóng mềm (đọc được cả trên vải trắng);
+    trượt nhẹ từ trái 0,28 s + mờ dần, dòng 2 vào sau 0,12 s; giữ suốt đoạn nói về tính năng đó rồi mờ 0,2 s.
+    ov: {"type":"caption","text":"Chất vải nhẹ, mềm mại","sub":"Thoáng khí • Nhanh khô","dur":4.5}"""
+    cp = {"font": "Anton", "sub_font": "Montserrat Bold", "size": 82, "sub_size": 50, "x": 96, "y": 1390,
+          "gap": 80, "max": 6, "slide": 40, "min_hold": 1.8, **pl.get("caption", {})}
+    if fx.caption_count >= cp["max"]:
+        return []
+    t0 = line["_start"] + ov.get("delay", 0.15)
+    t1 = min(t0 + float(ov["dur"]), total) if ov.get("dur") else min(max(line["_slot_end"], t0 + cp["min_hold"]), total)
+    x, y, s = ov.get("x", cp["x"]), ov.get("y", cp["y"]), cp["slide"]
+    shadow = "\\bord0\\shad2\\4c&H000000&\\blur0.8"
+    title = ov["text"] if isinstance(ov["text"], str) else " ".join(ov["text"])
+    out = [ev(t0, t1, "Title", f"{{\\an1\\move({x - s},{y},{x},{y},0,280)\\fn{cp['font']}\\fs{cp['size']}\\b0"
+                               f"\\1c&HFFFFFF&{shadow}\\4a&H70&\\fad(160,200)}}{title.replace('|', ' ')}", layer=6)]
+    if ov.get("sub"):
+        y2 = y + cp["gap"]
+        out.append(ev(t0, t1, "Title", f"{{\\an1\\move({x - s},{y2},{x},{y2},120,400)\\fn{cp['sub_font']}"
+                                       f"\\fs{cp['sub_size']}\\b0\\1c&HFFFFFF&{shadow}\\1a&HFF&\\4a&HFF&"
+                                       f"\\t(120,400,\\1a&H18&\\4a&H80&)\\fad(0,200)}}{ov['sub']}", layer=6))
+    fx.caption_count += 1
+    return out
+
+
+def brand_badge(ov, line, total, fx, pl, txt):
+    """Thẻ tên thương hiệu mở đầu (@macarthur.men áo polo Platinum — đo 04/12/2026, 8 khung/s):
+    dòng 1 tên hãng chữ đậm trắng, chữ giãn rộng rồi khít lại (0,45 s) + gạch mảnh phía trên quét từ giữa ra;
+    dòng 2 = [hộp trắng chữ đen 'ÁO POLO'] quét trái→phải + chữ ánh kim (xám bạc, viền tối) gõ từng ký tự.
+    Dựng xong ~1,5 s, giữ tới ~3,5 s, đặt ở 1/4 trên khung (không che sản phẩm ở giữa).
+    ov: {"type":"brand","text":["MAC ARTHUR","ÁO POLO","PLATINUM"]} (2 phần tử = không có chữ ánh kim)."""
+    bd = {"font": "Montserrat Black", "size1": 84, "size2": 72, "y1": 420, "line_gap": 1.85, "pad": 26,
+          "hold": 3.6, "char_ms": 55, "metal": "&HC4C4C4&", "metal_hi": "&HF4F4F4&", **pl.get("brand", {})}
+    texts = [txt(t) for t in (ov["text"] if isinstance(ov["text"], list) else [ov["text"]])]
+    t0 = line["_start"] + ov.get("delay", 0.05)
+    t1 = min(t0 + float(ov.get("dur", bd["hold"])), total)
+    f, s1, s2 = bd["font"], bd["size1"], bd["size2"]
+    wid = lambda t, s: int(text_width(t, s) * 0.7)  # noqa: E731 — đo thật libass ≈ 0,7 lần ước lượng
+    y1 = ov.get("y", bd["y1"])
+    fo = "\\fad(0,220)"
+    out = [ev(t0, t1, "Title", f"{{\\an5\\pos(540,{y1})\\fn{f}\\fs{s1}\\b0\\bord0\\shad3\\4c&H000000&\\4a&H70&"
+                               f"\\1c&HFFFFFF&\\fsp40\\alpha&HFF&\\t(0,450,0.5,\\fsp4\\alpha&H00&){fo}}}{texts[0]}",
+                  layer=6)]
+    bw = int(wid(texts[0], s1) * 0.55)
+    yb = y1 - int(s1 * 0.78)
+    out.append(ev(t0, t1, "Box", f"{{\\an7\\pos(0,0)\\1c&HFFFFFF&\\bord0\\shad0\\clip(540,0,540,1920)"
+                                 f"\\t(120,520,0.6,\\clip({540 - bw // 2},0,{540 + bw // 2},1920)){fo}\\p1}}"
+                                 f"m {540 - bw // 2} {yb} l {540 + bw // 2} {yb} l {540 + bw // 2} {yb + 5} "
+                                 f"l {540 - bw // 2} {yb + 5}{{\\p0}}", layer=6))
+    if len(texts) > 1:
+        y2 = y1 + int(s1 * bd["line_gap"])
+        wb = wid(texts[1], s2) + 2 * bd["pad"]
+        wm = wid(texts[2], s2) + 10 if len(texts) > 2 else 0
+        x0 = 540 - (wb + (18 + wm if wm else 0)) // 2
+        h2 = int(s2 * 0.66)
+        out.append(ev(t0, t1, "Box", f"{{\\an7\\pos(0,0)\\1c&HFFFFFF&\\bord0\\shad3\\4a&H90&\\clip({x0},0,{x0},1920)"
+                                     f"\\t(350,650,0.6,\\clip({x0},0,{x0 + wb},1920)){fo}\\p1}}"
+                                     f"m {x0} {y2 - h2} l {x0 + wb} {y2 - h2} l {x0 + wb} {y2 + h2} l {x0} {y2 + h2}"
+                                     f"{{\\p0}}", layer=6))
+        out.append(ev(t0, t1, "Title", f"{{\\an4\\pos({x0 + bd['pad']},{y2})\\fn{f}\\fs{s2}\\b0\\bord0\\shad0"
+                                       f"\\1c&H000000&\\alpha&HFF&\\t(520,680,\\alpha&H00&){fo}}}{texts[1]}", layer=7))
+        if wm:
+            xm = x0 + wb + 18
+            chars = "".join(f"{{\\alpha&HFF&\\t({700 + i * bd['char_ms']},{740 + i * bd['char_ms']},\\alpha&H00&)}}{c}"
+                            for i, c in enumerate(texts[2]))
+            base = f"\\an4\\pos({xm},{y2})\\fn{f}\\fs{s2}\\b0{fo}"
+            # ánh kim: lớp xám bạc viền tối + nửa trên sáng hơn (giả dải chuyển màu kim loại)
+            out.append(ev(t0, t1, "Title", f"{{{base}\\1c{bd['metal']}\\3c&H202020&\\bord3\\shad2\\4a&H80&}}{chars}",
+                          layer=7))
+            out.append(ev(t0, t1, "Title", f"{{{base}\\1c{bd['metal_hi']}\\bord0\\shad0"
+                                           f"\\clip(0,0,1080,{y2 - int(s2 * 0.08)})}}{chars}", layer=8))
+    fx.text_free_at = t1 + pl.get("gap", 2.0)
+    fx.text_count += 1
+    return out
+
+
+def plain_overlay(ov, line, total, fx, W, H, style):
+    """Chữ kiểu kênh mẫu (@ducthuanreview, @macarthur.men — đo 03/12/2026): chữ in hoa đậm, trắng, viền tối mảnh
+    + bóng mềm; hiện bằng mờ dần ~0,16 s, đứng yên, tắt mờ ~0,22 s. Không phóng/nhoè/gạch chân/rung/tiếng 'vút'.
+    Chữ ít: tối đa style.plain.max_texts lần / video, lần sau cách lần trước >= plain.gap giây (dư thì bỏ)."""
+    pl = style.get("plain", {})
+    kind = ov["type"]
+    if kind in pl.get("drop", ["ticker"]):
+        return []
+    if kind == "caption":  # chú thích tính năng: đếm riêng, không bị luật giãn cách chữ chặn
+        return caption_text(ov, line, total, fx, pl)
+    t0 = line["_start"] + ov.get("delay", 0.1)
+    if t0 < fx.text_free_at or fx.text_count >= pl.get("max_texts", 4):
+        return []
+    hold = pl.get("title_hold", 3.2) if kind == "title" else pl.get("hold", 2.4)
+    t1 = min(t0 + min(float(ov.get("dur", hold)), hold), total)
+    font = pl.get("font", "Be Vietnam Pro Black")
+    oc = inline_color(pl.get("outline_color", "&H00202020"))
+    accent = inline_color(style.get("accent", "&H0070C8E0"))
+    fade = f"\\fad({pl.get('fade_in_ms', 160)},{pl.get('fade_out_ms', 220)})"
+
+    def txt(s):
+        s = s.replace("|", " ").replace("  ", " ").strip()
+        return s.upper() if pl.get("upper", True) else s
+
+    def one(y, size, text, col="", fnt=None):
+        # giữ một dòng: chữ dài thì thu cỡ cho vừa bề ngang. Đo thật (libass 04/12/2026): Be Vietnam Pro Black và
+        # Montserrat Bold/ExtraBold/Black in hoa đều rộng ~0,7 lần ước lượng của text_width
+        w = text_width(txt(text), size) * 0.7
+        size = int(size * min(1.0, pl.get("max_width", 960) / max(w, 1)))
+        tags =(f"\\pos(540,{y})\\fn{fnt or font}\\fs{size}\\b0\\bord{pl.get('bord', 3)}\\shad{pl.get('shad', 3)}"
+                f"\\1c&HFFFFFF&\\3c{oc}\\4c&H000000&\\4a&H60&\\blur0.8{col}{fade}")
+        return ev(t0, t1, "Title", f"{{{tags}}}{txt(text)}", layer=6)
+
+    look = pl.get("look", "plain")
+
+    def fit(text, size, max_w=None):
+        w = text_width(txt(text), size) * 0.7 * pl.get("fscx", 100) / 100
+        w += pl.get("fsp", 0) * max(len(txt(text)) - 1, 0)
+        k = min(1.0, (max_w or pl.get("max_width", 960)) / max(w, 1))
+        return int(size * k), int(w * k)
+
+    if kind == "hook":
+        return hook_text(ov, line, total, fx, pl, txt)
+    if kind == "brand":
+        return brand_badge(ov, line, total, fx, pl, txt)
+
+    if look == "review":
+        # @ducthuanreview: chữ trắng đậm, KHÔNG viền, bóng đen cứng lệch xuống-phải; hiện TỪNG TỪ (hiệu ứng
+        # "đánh máy" của CapCut, ~75 ms/từ); đặt giữa khung ngang ngực; mọi chữ cùng một kiểu.
+        texts = ov["text"] if isinstance(ov["text"], list) else [ov["text"]]
+        if kind in ("outline", "slam"):
+            texts = [ov["text"]] + ([ov["sub"]] if ov.get("sub") else [])
+        if kind not in ("title", "outline", "slam", "label", "marker", "badge", "stats"):
+            return []
+        size0 = pl.get("title_size", 74) if kind == "title" else pl.get("label_size", 66)
+        y0 = ov.get("y", pl.get("title_y", 960)) if kind == "title" else pl.get("label_y", 1000)
+        rf = pl.get("review_font", pl.get("font", "Montserrat ExtraBold"))
+        step, win, k = pl.get("word_ms", 75), pl.get("word_fade_ms", 110), 0
+        out = []
+        # các dòng chữ thường cùng một cỡ (theo dòng dài nhất) cho cân trên-dưới
+        body = [t for i, t in enumerate(texts) if not (kind in ("outline", "slam") and i == 0)]
+        same = min((fit(t, size0)[0] for t in body), default=size0)
+        for i, t in enumerate(texts):
+            size = fit(t, pl.get("big_size", 130))[0] if (kind in ("outline", "slam") and i == 0) else same
+            words = txt(t).split(" ")
+            parts = []
+            for w in words:
+                a = k * step
+                parts.append(f"{{\\1a&HFF&\\4a&HFF&\\t({a},{a + win},\\1a&H00&\\4a&H{pl.get('shadow_alpha', '30')}&)}}{w}")
+                k += 1
+            yy = y0 + i * int(size0 * pl.get("line_gap", 1.25))
+            if kind in ("outline", "slam") and i > 0:  # dòng phụ dưới con số to
+                yy += int(pl.get("big_size", 130) * 0.35)
+            tags = (f"\\pos(540,{yy})\\fn{rf}\\fs{size}\\b0\\bord0"
+                    f"\\shad{pl.get('shad', 5)}\\fscx{pl.get('fscx', 100)}\\fsp{pl.get('fsp', 0)}"
+                    f"\\1c&HFFFFFF&\\4c&H000000&\\blur0.6\\fad(0,{pl.get('fade_out_ms', 200)})")
+            out.append(ev(t0, t1, "Title", f"{{{tags}}}" + " ".join(parts), layer=6))
+        fx.text_free_at = t1 + pl.get("gap", 3.0)
+        fx.text_count += 1
+        return out
+
+    if look == "macarthur" and kind == "title":
+        # @macarthur.men (mẫu văn bản CapCut): dòng 1 chữ đậm trắng viền đen dày + 2 gạch đôi (trên-trái,
+        # dưới-phải); dòng 2 chữ tròn Montserrat trắng viền đen, phát sáng vàng; sao ✦ nhỏ lấp lánh quanh dòng 2.
+        texts = ov["text"] if isinstance(ov["text"], list) else [ov["text"]]
+        s1, w1 = fit(texts[0], pl.get("title_size", 92), pl.get("max_width", 900))
+        y1 = ov.get("y", pl.get("title_y", 470))
+        out = []
+        f1 = pl.get("font", "Be Vietnam Pro Black")
+        out.append(ev(t0, t1, "Title", f"{{\\pos(540,{y1})\\fn{f1}\\fs{s1}\\b0\\bord{pl.get('bord', 6)}\\shad2"
+                                       f"\\1c&HFFFFFF&\\3c&H000000&\\4c&H000000&\\4a&H70&{fade}}}{txt(texts[0])}",
+                      layer=6))
+        # 2 gạch đôi: dài ~1/3 dòng 1, quét ra trong 0,3 s
+        bl = int(w1 * 0.34)
+        xl, xr = 540 - w1 // 2, 540 + w1 // 2
+        ytop, ybot = y1 - int(s1 * 0.74), y1 + int(s1 * 0.62)
+        for (x0, yb, grow_left) in ((xl - 8, ytop, False), (xr + 8 - bl, ybot, True)):
+            bars = " ".join(f"m {x0} {yb + d} l {x0 + bl} {yb + d} l {x0 + bl} {yb + d + 5} l {x0} {yb + d + 5}"
+                            for d in (0, 11))
+            c0 = f"\\clip({x0 + bl},0,{x0 + bl},{H})" if grow_left else f"\\clip({x0},0,{x0},{H})"
+            out.append(ev(t0, t1, "Box", f"{{\\an7\\pos(0,0)\\1c&HFFFFFF&\\3c&H000000&\\bord2\\shad0{c0}"
+                                         f"\\t(60,360,0.6,\\clip({x0},0,{x0 + bl},{H}))\\fad(0,{pl.get('fade_out_ms', 220)})"
+                                         f"\\p1}}{bars}{{\\p0}}", layer=6))
+        if len(texts) > 1:
+            f2 = pl.get("font2", "Montserrat Black")
+            s2, w2 = fit(texts[1], int(pl.get("title_size", 92) * pl.get("title2_ratio", 0.92)), pl.get("max_width", 900))
+            y2 = y1 + int(s1 * pl.get("line2_gap", 1.5))
+            glow = inline_color(pl.get("glow_color", "&H0033CCFF"))
+            base = f"\\pos(540,{y2})\\fn{f2}\\fs{s2}\\b0{fade}"
+            out.append(ev(t0, t1, "Title", f"{{{base}\\1a&HFF&\\3c{glow}\\3a&H20&\\bord{pl.get('glow_bord', 14)}"
+                                           f"\\shad0\\blur{pl.get('glow_blur', 9)}}}{txt(texts[1])}", layer=5))
+            out.append(ev(t0, t1, "Title", f"{{{base}\\1c&HFFFFFF&\\3c&H000000&\\bord{pl.get('bord2', 5)}\\shad0}}"
+                                           f"{txt(texts[1])}", layer=6))
+            xl2, xr2 = 540 - w2 // 2, 540 + w2 // 2
+            stars = [(xl2 - 34, y2 - int(s2 * 0.8), 17, 150), (xl2 - 74, y2 - int(s2 * 0.3), 11, 520),
+                     (540 + w2 // 4, y2 + int(s2 * 0.82), 14, 330), (xr2 - 12, y2 + int(s2 * 1.0), 13, 760),
+                     (xr + 46, y1 - int(s1 * 0.45), 10, 900)]
+            dur_ms = int((t1 - t0) * 1000)
+            for (cx, cy, r, d) in stars:
+                q = max(2, int(r * 0.24))
+                shape = (f"m 0 {-r} l {q} {-q} l {r} 0 l {q} {q} l 0 {r} l {-q} {q} l {-r} 0 l {-q} {-q}")
+                tw, tt = [], d
+                while tt < dur_ms - 300:
+                    tw.append(f"\\t({tt},{tt + 260},\\fscx100\\fscy100\\alpha&H00&)"
+                              f"\\t({tt + 260},{tt + 620},\\fscx45\\fscy45\\alpha&HA0&)")
+                    tt += 1100
+                out.append(ev(t0, t1, "Box", f"{{\\an5\\pos({cx},{cy})\\1c&HFFFFFF&\\bord0\\shad0\\blur0.7"
+                                             f"\\fscx45\\fscy45\\alpha&HFF&{''.join(tw)}\\fad(0,200)\\p1}}{shape}{{\\p0}}",
+                              layer=7))
+        fx.text_free_at = t1 + pl.get("gap", 3.0)
+        fx.text_count += 1
+        return out
+
+    out = []
+    if kind == "title":
+        texts = ov["text"] if isinstance(ov["text"], list) else [ov["text"]]
+        size = pl.get("title_size", 80)
+        y0 = ov.get("y", pl.get("title_y", 470))
+        for i, t in enumerate(texts):
+            col = f"\\1c{accent}" if (pl.get("accent_title") and i in ov.get("accent_lines", [])) else ""
+            out.append(one(y0 + i * int(size * 1.18), size if i == 0 else int(size * pl.get("title2_ratio", 1.0)), t, col))
+    elif kind in ("outline", "slam"):
+        y = ov.get("y", pl.get("big_y", 900))
+        big = pl.get("big_size", 120)
+        out.append(one(y, big, ov["text"]))
+        if ov.get("sub"):
+            out.append(one(y + int(big * 0.85), pl.get("label_size", 60), ov["sub"]))
+    elif kind in ("label", "marker", "badge", "stats"):
+        out.append(one(pl.get("label_y", 1080), pl.get("label_size", 60), ov["text"], fnt=pl.get("label_font")))
+    else:
+        return []
+    fx.text_free_at = t1 + pl.get("gap", 3.0)
+    fx.text_count += 1
+    return out
+
+
 def one_overlay(ov, line, total, fx, W, H, style):
+    if style.get("text_mode") == "plain" and ov["type"] != "cta":
+        return plain_overlay(ov, line, total, fx, W, H, style)
     t0 = line["_start"] + ov.get("delay", 0.1)
     t1 = total if ov.get("hold") else (t0 + ov["dur"] if ov.get("dur") else line["_slot_end"])
     t1 = min(t1, total)
@@ -533,7 +952,7 @@ def one_overlay(ov, line, total, fx, W, H, style):
         if ov.get("show_text") and ov.get("text"):
             x, yy = ov.get("x", 430), ov.get("y", 1420)
             out.append(ev(t0, t1, "Badge", f"{{\\pos({x},{yy}){POP}}}{ov['text']}", layer=3))
-        ax, ay = ov.get("arrow", [110, 1330])
+        ax, ay = ov.get("arrow", [190, 1420])
         sc = int(ov.get("arrow_scale", 1.35) * 100)
         arrow = "m 30 0 l 70 0 l 70 80 l 100 80 l 50 140 l 0 80 l 30 80"
         color = inline_color(ov.get("arrow_color", "&H0000E5FF"))
@@ -553,7 +972,9 @@ def one_overlay(ov, line, total, fx, W, H, style):
                           layer=3))
             t += seg
             k += 1
-        fx.sfx.append(("pop", t0, 0.8))
+        cta_sfx = ov.get("sfx", style.get("sfx", {}).get("cta", "pop"))  # "" = mũi tên im (kênh mẫu 04/12/2026)
+        if cta_sfx:
+            fx.sfx.append((cta_sfx, t0, 0.8))
     return out
 
 
@@ -681,7 +1102,7 @@ def find_logo(script, project):
         return p if p.exists() else None
     pdir = script.get("product_dir")
     if pdir:
-        base = Path(pdir) if Path(pdir).is_absolute() else ROOT / pdir
+        base = local_path(pdir)
         for ext in ("png", "webp", "jpg", "jpeg"):
             for p in base.glob(f"logo*.{ext}"):
                 return p
@@ -689,9 +1110,9 @@ def find_logo(script, project):
 
 
 def logo_chain(idx, cfg, base, total):
-    """Logo góc trên trái, trong vùng an toàn (dưới thanh trên của app), hiện cả video."""
+    """Logo sát góc trên trái (shop yêu cầu 04/12/2026), hiện cả video."""
     w = int(cfg.get("width", 190))
-    x, y = cfg.get("x", 60), cfg.get("y", 300)
+    x, y = cfg.get("x", 40), cfg.get("y", 40)
     op = cfg.get("opacity", 0.92)
     t0 = cfg.get("from", 0.0)
     return (f"[{idx}:v]format=rgba,scale={w}:-1:flags=lanczos,colorchannelmixer=aa={op},"
@@ -699,31 +1120,112 @@ def logo_chain(idx, cfg, base, total):
             f"[{base}][logo]overlay={x}:{y}:enable='between(t,{t0},{total})'[withlogo]")
 
 
+def local_path(p) -> Path:
+    """Đường dẫn ghi ở máy khác / thư mục khác (vd D:/EDITVIDEOAI/...) -> đúng chỗ trong dự án này.
+    Giữ nguyên nếu đã tồn tại; không thì bỏ dần phần đầu cho tới khi ROOT/<phần còn lại> tồn tại
+    (hoặc cha của nó tồn tại — thư mục ra chưa tạo). Đường tương đối tính từ ROOT."""
+    p = Path(p)
+    if not p.is_absolute():
+        return (ROOT / p).resolve()
+    if p.exists():
+        return p
+    parts = p.parts[1:]
+    for i in range(len(parts)):
+        cand = ROOT.joinpath(*parts[i:])
+        if cand.exists():
+            return cand
+    for i in range(len(parts)):  # chưa tồn tại (thư mục ra): khớp theo thư mục cha có trong dự án
+        if (ROOT / parts[i]).exists() and parts[i] in ("dau-ra", "work", "SanPham", "VIDEO THO"):
+            return ROOT.joinpath(*parts[i:])
+    return p
+
+
+def output_dir(script, project):
+    """Thư mục ra: script.out_dir > clip.json out_dir (make.py lo đặt dau-ra/<lô>/<sản phẩm>) > dau-ra/<sản phẩm>."""
+    if script.get("out_dir"):
+        return local_path(script["out_dir"])
+    cj = project / "clip.json"
+    if cj.exists():
+        od = json.loads(cj.read_text(encoding="utf-8")).get("out_dir")
+        if od:
+            return local_path(od)
+    return ROOT / "dau-ra" / script["product"]
+
+
+def export_product(out_dir, product_dir):
+    """Đặt cạnh video thành phẩm: link_san_pham.txt (link lấy lúc nghiên cứu), ảnh sản phẩm, thông tin sản phẩm."""
+    if not product_dir:
+        return
+    pdir = local_path(product_dir)
+    if not pdir.exists():
+        return
+    import shutil
+    out_dir = Path(out_dir)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    meta = {}
+    if (pdir / "meta.json").exists():
+        meta = json.loads((pdir / "meta.json").read_text(encoding="utf-8-sig"))
+    lines = [f"Sản phẩm: {meta.get('title') or pdir.name}"]
+    if meta.get("input_url"):
+        lines.append(f"Link chia sẻ: {meta['input_url']}")
+    if meta.get("product_url"):
+        lines.append(f"Link sản phẩm: {meta['product_url']}")
+    if meta.get("platform"):
+        lines.append(f"Nền tảng: {meta['platform']} · lấy lúc {meta.get('fetched_at', '')}")
+    (out_dir / "link_san_pham.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    for p in [*pdir.glob("anh_san_pham.*"), pdir / "thong_tin_san_pham.md"]:
+        if p.exists():
+            shutil.copy2(p, out_dir / p.name)
+
+
 def check_policy(project):
     """Chặn render nếu kịch bản/caption còn từ CẤM (playbook/tu-cam.json)."""
     r = subprocess.run([sys.executable, str(ROOT / "tools" / "policy_check.py"), str(project / "script.json")],
-                       capture_output=True, text=True, encoding="utf-8")
-    print(r.stdout.strip())
+                       capture_output=True, text=True, encoding="utf-8",
+                       env={**os.environ, "PYTHONIOENCODING": "utf-8"})
+    print(r.stdout.strip() or r.stderr.strip())
     if r.returncode != 0:
         raise SystemExit("DỪNG: script.json còn từ CẤM — viết lại các câu trên rồi render lại.")
 
 
-def render(project: Path):
+def load_job(project: Path):
+    """script + style + video nguồn của một dự án (đã kiểm từ cấm)."""
     project = project.resolve()
     check_policy(project)
     script = json.loads((project / "script.json").read_text(encoding="utf-8"))
+    if not script.get("product_dir") and (project / "clip.json").exists():  # logo + link lấy theo sản phẩm đã ghép
+        script["product_dir"] = json.loads((project / "clip.json").read_text(encoding="utf-8")).get("product_dir")
     style = json.loads((ROOT / "styles" / f"{script.get('style', 'chot-don')}.json").read_text(encoding="utf-8"))
     # nguồn mặc định: master.mp4 đã chuẩn hoá 1080x1920 + chỉnh màu/da (make.py new tạo ra)
-    source = Path(script.get("source") or (project / "master.mp4"))
-    if not source.is_absolute():
-        source = (ROOT / source).resolve()
+    # không chỉnh màu + video gốc đã 9:16 thì clip.json "master" trỏ thẳng video gốc (make.py new)
+    cj = project / "clip.json"
+    cmaster = json.loads(cj.read_text(encoding="utf-8")).get("master") if cj.exists() else None
+    cmaster = local_path(cmaster) if cmaster else None
+    source = local_path(script.get("source") or (cmaster if cmaster and cmaster.exists() else project / "master.mp4"))
+    if not source.exists():
+        raise SystemExit(f"DỪNG: không có video nguồn {source} — chạy `make.py lo <thư mục lô>` (tự chuẩn bị lại) "
+                         f"hoặc `make.py new <video gốc>` rồi dựng lại.")
+    return project, script, style, source
+
+
+def voice(project: Path) -> float:
+    """Chỉ lồng giọng (GPU) vào cache/voice — dây chuyền `lo` chạy hàng giọng tách khỏi hàng dựng hình.
+    Trả về độ dài lời (giây). Câu đã đọc rồi lấy lại từ cache."""
+    project, script, style, source = load_job(project)
+    return build_timeline(script, style, project, source)
+
+
+def render(project: Path):
+    project, script, style, source = load_job(project)
     src_dur = probe_duration(source)
     W, H, fps = style["width"], style["height"], style["fps"]
 
     total = build_timeline(script, style, project, source)
     if total > MAX_SECONDS + style["tail"]:
         raise SystemExit(f"DỪNG: lời đọc dài {total:.1f}s, vượt {MAX_SECONDS}s — rút gọn câu/bớt câu rồi render lại.")
-    shots, warnings = build_shots(script, style, src_dur)
+    cj = project / "clip.json"
+    cuts = json.loads(cj.read_text(encoding="utf-8")).get("cuts", []) if cj.exists() else []
+    shots, warnings = build_shots(script, style, src_dur, cuts)
     total = min((shots[-1]["f"] + shots[-1]["n"]) / fps, MAX_SECONDS)
     for w in warnings:
         print("  ! " + w)
@@ -732,7 +1234,8 @@ def render(project: Path):
     build_ass(script, style, shots, total, project / "cache" / "subs.ass", fx)
     voice_wav, sfx_wav = build_audio(script, style, total, fx, project)
 
-    vargs, chains, last = video_graph(shots, source, style, fx.shakes)
+    zoom0 = style.get("zoom_backend") or gpu.zoom_backend()
+    vargs, chains, last = video_graph(shots, source, style, fx.shakes, zoom0)
     n = len(shots)
     music = ROOT / "assets" / "music" / style["music"]["file"]
     fontsdir = os.path.relpath(ROOT / "assets" / "fonts", project).replace("\\", "/")
@@ -745,7 +1248,7 @@ def render(project: Path):
 
     # lớp hiệu ứng HyperFrames (Three.js/GSAP) đã render trong suốt: đặt đúng giây, nằm trên cùng
     import hf  # noqa: E402  (tools/hf.py)
-    for i, item in enumerate(script.get("hf", [])):
+    for i, item in enumerate(script.get("hf", []) if style.get("hf", True) else []):
         mov = hf.render_overlay(item, project, script)
         st = float(item.get("start", 0.0))
         if item.get("at_line"):  # thẻ bám theo câu (video lồng voice: giờ câu chỉ biết sau khi đọc)
@@ -765,7 +1268,7 @@ def render(project: Path):
         cur, k = "withlogo", k + 1
     graph.append(f"[{cur}]format=yuv420p[vout]")
 
-    mv = style["music"]["volume"]
+    mv = script.get("music_volume", style["music"]["volume"])  # cách dựng tự chọn mức nhạc (117: 0,08–0,12)
     graph += [
         f"[{n}:a]aformat=sample_rates=44100:channel_layouts=mono,asplit=2[vo1][vo2]",
         f"[{n + 1}:a]aformat=sample_rates=44100:channel_layouts=mono,atrim=0:{total:.3f},volume={mv},"
@@ -775,19 +1278,36 @@ def render(project: Path):
         "[vo1][duck][fx]amix=inputs=3:normalize=0,"
         f"loudnorm=I={style['loudness']}:TP=-1.5:LRA=11,aresample=44100[aout]",
     ]
-    out_dir = Path(script["out_dir"]) if script.get("out_dir") else ROOT / "dau-ra" / script["product"]
+    out_dir = output_dir(script, project)
     out_dir.mkdir(parents=True, exist_ok=True)
     out = out_dir / f"{project.name}.mp4"
-    cmd = (["ffmpeg", "-v", "error", "-stats", "-y"] + vargs +
-           ["-i", str(voice_wav), "-stream_loop", "-1", "-i", str(music), "-i", str(sfx_wav)] + extra_in +
-           ["-filter_complex", ";".join(graph), "-map", "[vout]", "-map", "[aout]",
-            "-t", f"{total:.3f}", "-r", str(fps), "-c:v", "libx264", "-preset", "medium", "-crf", "19",
-            "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", str(out)])
-    (project / "cache" / "ffmpeg_cmd.txt").write_text(" ".join(cmd), encoding="utf-8")
-    subprocess.run(cmd, cwd=project, check=True)
+    # nén theo card (tools/gpu.py: NVIDIA nvenc, AMD amf, Intel qsv); zoom GPU lỗi -> zoom CPU; nén GPU lỗi -> x264
+    enc_order = gpu.encoder_order(style.get("encoder"))
+    # lần đầu: zoom đã chọn + giải mã GPU; thử lại: zoom CPU + giải mã CPU (đỡ tốn RAM), cuối cùng nén x264
+    tries = list(dict.fromkeys([(zoom0, enc_order[0]), ("cpu", enc_order[0]), ("cpu", "x264")]))
+    ft = os.environ.get("EDITVIDEO_FILTER_THREADS") or str(style.get("filter_threads", FILTER_THREADS))
+    for k_try, (zoom, name) in enumerate(tries):
+        if k_try:
+            vargs, chains, _ = video_graph(shots, source, style, fx.shakes, zoom, hw_off=True)
+            graph[:len(chains)] = chains
+        cmd = (["ffmpeg", "-v", "error", "-stats", "-y", "-filter_complex_threads", ft] + vargs +
+               ["-i", str(voice_wav), "-stream_loop", "-1", "-i", str(music), "-i", str(sfx_wav)] + extra_in +
+               ["-filter_complex", ";".join(graph), "-map", "[vout]", "-map", "[aout]",
+                "-t", f"{total:.3f}", "-r", str(fps)] + gpu.ENCODERS[name] +
+               ["-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", str(out)])
+        (project / "cache" / "ffmpeg_cmd.txt").write_text(" ".join(cmd), encoding="utf-8")
+        try:
+            subprocess.run(cmd, cwd=project, check=True)
+            print(f"  zoom: {zoom} · nén: {name}")
+            break
+        except subprocess.CalledProcessError:
+            if k_try == len(tries) - 1:
+                raise
+            print(f"  ! zoom {zoom} / nén {name} lỗi — thử zoom {tries[k_try + 1][0]} / nén {tries[k_try + 1][1]}")
 
     cap = script.get("tiktok_caption", "")
     (out_dir / f"{project.name}.txt").write_text(f"{cap}\n\n{' '.join(script.get('hashtags', []))}\n", encoding="utf-8")
+    export_product(out_dir, script.get("product_dir"))  # link + ảnh sản phẩm cạnh video
     import variety  # noqa: E402  ghi đề bài đã dùng vào lịch sử để video sau tránh lặp
     variety.log(project)
     print(f"XONG {out}  ({total:.1f}s, {n} cảnh, {len(fx.sfx)} SFX, logo: {'có' if logo else 'không'})")

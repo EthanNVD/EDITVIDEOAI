@@ -1,47 +1,122 @@
 {
   "product": "02_Quan_Au_Nam_Cheo_Day_81_T",
-  "product_dir": "SanPham/02_Quan_Au_Nam_Cheo_Day_81_T",
-  "out_dir": "D:/EDITVIDEOAI/dau-ra/long-voice/02_Quan_Au_Nam_Cheo_Day_81_T",
-  "style": "voice-quy-ong",
-  "voice": {"engine": "clonevoice", "voice": "Quốc Bảo", "speed": 1.15, "steps": 16},
-  "logo": {"width": 190, "x": 60, "y": 300},
+  "product_dir": "D:\\EDITVIDEOAI\\SanPham\\02_Quan_Au_Nam_Cheo_Day_81_T",
+  "style": "voice-nang-dong",
+  "voice": {
+    "engine": "clonevoice",
+    "voice": "Giọng Shop",
+    "speed": 0.92,
+    "steps": 16
+  },
+  "music_volume": 0.05,
+  "visual": [
+    {
+      "src": 3.5,
+      "zoom": 1.1,
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "effect": "zoom_in"
+    },
+    {
+      "src": 8.0,
+      "zoom": 1.05,
+      "focus": [
+        0.5,
+        0.6
+      ],
+      "at": "Quần âu T-MAX",
+      "effect": "zoom_out"
+    },
+    {
+      "src": 28.0,
+      "zoom": 1.05,
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "at": "Nhìn gần nhé",
+      "effect": "static"
+    },
+    {
+      "src": 14.0,
+      "zoom": 1.05,
+      "focus": [
+        0.5,
+        0.6
+      ],
+      "at": "Mình đang mặc"
+    },
+    {
+      "src": 20.0,
+      "zoom": 1.05,
+      "focus": [
+        0.5,
+        0.6
+      ],
+      "at": "Link mình để"
+    }
+  ],
   "lines": [
-    {"id": "hook", "speak": "Đàn ông đi làm, chỉ cần một chiếc quần âu vừa dáng là nhìn đã khác.",
-     "shots": [{"src": 42.6, "effect": "zoom_in", "zoom": 1.05, "focus": [0.5, 0.6]},
-               {"src": 46.4, "effect": "zoom_in", "zoom": 1.1, "focus": [0.5, 0.5]}],
-     "overlays": [{"type": "title", "text": ["ĐI LÀM CHỈN CHU", "bắt đầu từ|chiếc quần âu"], "accent_lines": [1], "y": 470, "delay": 0.1, "dur": 3.6},
-                  {"type": "ticker", "text": "T-MAX LUXURY  •  QUẦN ÂU VẢI CHÉO 81  •  SLIMFIT – REGULAR FIT", "hold": true, "y": 1200, "delay": 0.4, "speed": 120, "repeat": 4}]},
-    {"id": "chat-vai", "speak": "Quần âu Ti Mác Lắc-xu-rỳ, may từ vải chéo tám mốt, bản nâng cấp của vải bảy chín.",
-     "trans": "dissolve",
-     "shots": [{"src": 0.9, "effect": "zoom_in", "zoom": 1.1, "focus": [0.5, 0.5]},
-               {"src": 50.2, "effect": "zoom_in", "zoom": 1.15, "focus": [0.5, 0.4]}],
-     "overlays": [{"type": "slam", "text": "81", "sub": "Bản nâng cấp vải 79", "y": 760, "delay": 1.6, "dur": 2.6}]},
-    {"id": "do-day", "speak": "Vải dày dặn mà vẫn mềm, mặc được quanh năm.",
-     "shots": [{"src": 28.0, "effect": "zoom_in", "zoom": 1.2, "focus": [0.5, 0.4]},
-               {"src": 57.6, "effect": "static", "zoom": 1.1, "focus": [0.5, 0.5]}],
-     "overlays": [{"type": "label", "text": "Dày dặn · mềm · mặc 4 mùa", "delay": 0.3, "dur": 2.4}]},
-    {"id": "form", "speak": "Lưng cao, có dáng Xlim-phít ôm gọn, hoặc Rê-giu-lờ Phít thoải mái hơn, tuỳ anh em chọn.",
-     "shots": [{"src": 48.4, "effect": "zoom_in", "zoom": 1.15, "focus": [0.5, 0.35]},
-               {"src": 37.0, "effect": "static", "zoom": 1.1, "focus": [0.5, 0.5]},
-               {"src": 26.6, "effect": "zoom_out", "zoom": 1.1, "focus": [0.5, 0.6]}],
-     "overlays": [{"type": "marker", "text": "Slimfit|hoặc Regular Fit", "y": 760, "delay": 0.8, "dur": 3.0}]},
-    {"id": "the-treo", "speak": "Thẻ treo in thương hiệu rõ ràng, cầm lên là thấy chỉn chu.",
-     "trans": "leak",
-     "shots": [{"src": 53.6, "effect": "zoom_in", "zoom": 1.15, "focus": [0.4, 0.4]},
-               {"src": 33.6, "effect": "zoom_in", "zoom": 1.2, "focus": [0.4, 0.4]}],
-     "overlays": [{"type": "label", "text": "Thẻ treo T-MAX LUXURY", "delay": 0.4, "dur": 2.2}]},
-    {"id": "phoi-do", "speak": "Phối sơ mi trắng với giày tây đen, đi làm hay gặp đối tác đều lịch sự.",
-     "shots": [{"src": 40.6, "effect": "zoom_in", "zoom": 1.05, "focus": [0.5, 0.6]},
-               {"src": 61.2, "effect": "static", "zoom": 1.1, "focus": [0.5, 0.5]}]},
-    {"id": "size-mau", "speak": "Size từ hai tám đến ba sáu, có bảy màu từ đen, na-vi đến xanh rêu.",
-     "shots": [{"src": 64.0, "effect": "zoom_in", "zoom": 1.1, "focus": [0.5, 0.5]},
-               {"src": 59.0, "effect": "static", "zoom": 1.15, "focus": [0.5, 0.5]}],
-     "overlays": [{"type": "outline", "text": "7 MÀU", "sub": "Size 28 – 36", "y": 760, "delay": 0.2, "dur": 2.8, "fill_at": 0.7, "accent": true}]},
-    {"id": "cta", "speak": "Ưng mẫu nào, anh em bấm vào giỏ hàng góc trái để chốt đơn nhé.",
-     "shots": [{"src": 64.8, "effect": "zoom_in", "zoom": 1.1, "focus": [0.5, 0.5]}],
-     "overlay": {"type": "cta", "arrow": [110, 1330], "delay": 0.2}}
+    {
+      "id": "the-hang",
+      "orig": {
+        "start": 0.6,
+        "end": 2.1
+      },
+      "overlays": [
+        {
+          "type": "brand",
+          "text": [
+            "T-MAX LUXURY",
+            "QUẦN ÂU",
+            "VẢI CHÉO 81"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hook-chi-tiet",
+      "speak": "Quần âu may sẵn, mà mặc lên cứ như đồ đặt thợ may đo riêng vậy anh em."
+    },
+    {
+      "id": "luot-chi-tiet",
+      "speak": "Quần âu T-MAX Luxury, vải chéo tám mốt, loại vải các tiệm may đo hay dùng, dày dặn mà vẫn mềm."
+    },
+    {
+      "id": "demo",
+      "speak": "Nhìn gần nhé: cạp lưng cao, cúc cạp làm gọn, phía trước có ly ép thẳng nên đứng dáng. Ra phía sau là túi có khuy cài, thẻ treo in thương hiệu đầy đủ, đường may đều. Hai túi chéo hai bên cho tay vào cũng rất vừa, nhìn tổng thể là thấy làm chỉn chu."
+    },
+    {
+      "id": "dang-dung",
+      "speak": "Mình đang mặc màu xanh than, phối sơ mi trắng với giày lười, đi làm hay gặp khách đều lịch sự, trông gọn người hẳn."
+    },
+    {
+      "id": "meo-size",
+      "speak": "Có bảy màu, size từ hai tám đến ba sáu; phân vân thì để lại chiều cao cân nặng, mình tư vấn cho."
+    },
+    {
+      "id": "cta",
+      "speak": "Link mình để ngay giỏ hàng góc trái, anh em tham khảo thêm nha.",
+      "overlay": {
+        "type": "cta",
+        "arrow": [
+          190,
+          1420
+        ],
+        "delay": 0.2
+      }
+    }
   ],
   "hf": [],
-  "tiktok_caption": "Đi làm chỉn chu bắt đầu từ một chiếc quần âu vừa dáng. Vải chéo 81 dày mà mềm, lưng cao, có Slimfit và Regular Fit, size 28–36, 7 màu ✨",
-  "hashtags": ["#quanau", "#quanaunam", "#macdep", "#outfitcongso", "#thoitrangnam", "#tmaxluxury"]
+  "tiktok_caption": "Quần âu may sẵn mà mặc lên cứ như may đo 😎 Vải chéo 81, lưng cao, ly ép thẳng, túi sau có khuy, 7 màu, size 28–36.",
+  "hashtags": [
+    "#quanau",
+    "#quanaunam",
+    "#macdep",
+    "#outfitcongso",
+    "#thoitrangnam",
+    "#tmaxluxury"
+  ]
 }

@@ -7,7 +7,7 @@ sheet ảnh của clip.
 
 - Đọc giây trên sheet. Mỗi câu 1–3 cảnh; cảnh khớp lời (nói khoá → cận khoá; nói form → toàn thân).
 - Không dùng cảnh mờ, rung, chuyển động lỗi, tay che sản phẩm. Không dùng một đoạn nguồn quá 2 lần.
-- Clip không thoại có người đang nói nhép (lộ mặt nói nhưng tiếng đã bỏ): che bằng `zoom` 1.3–1.4 + `focus` y 0.9–1.0.
+- Cảnh có mặt người: dùng thoải mái (video thô của shop có mặt người không nói; shop 04/12/2026).
 
 ## 2. Hiệu ứng và nhịp
 
@@ -21,14 +21,14 @@ sheet ảnh của clip.
 
 - `hook_text`: mặc định KHÔNG dùng. Chỉ dùng khi hook là số liệu/ưu đãi thật (≤ 2 dòng, ≤ 14 ký tự/dòng).
 - Nhãn `overlay` (badge / marker / price): tối đa 2 cái cả video, chỉ cho ưu đãi hoặc số liệu nổi bật có trong thông tin.
-- Câu cuối luôn có `overlay` `cta`: `{"type":"cta","arrow":[110,1330],"delay":0.2}` — chỉ mũi tên, không chữ (giọng đọc nói câu CTA).
+- Câu cuối luôn có `overlay` `cta`: `{"type":"cta","arrow":[190,1420],"delay":0.2}` — chỉ mũi tên, không chữ (giọng đọc nói câu CTA).
   (đổi chữ cho hợp, ≤ 16 ký tự/dòng, không tên nền tảng).
 - Vùng an toàn 1080×1920: chữ quan trọng trong y 290–1250, x 120–890. Riêng mũi tên CTA chỉ xuống góc trái dưới.
 
 ## 4. Logo hãng
 
-- Tự lấy `logo*.png|webp|jpg` trong thư mục sản phẩm, đặt góc trên trái (x 60, y 300, rộng 190) cả video.
-- Muốn đổi: `"logo": {"width": 170, "x": 60, "y": 300, "opacity": 0.9}`. Không có file logo → không chèn
+- Tự lấy `logo*.png|webp|jpg` trong thư mục sản phẩm, đặt góc trên trái (x 40, y 40, rộng 190) cả video.
+- Muốn đổi: `"logo": {"width": 170, "x": 40, "y": 40, "opacity": 0.9}`. Không có file logo → không chèn
   (ghi vào báo cáo cuối để người dùng bổ sung).
 
 ## 5. Thẻ HyperFrames (`hf`) theo đề bài
@@ -48,7 +48,8 @@ sheet ảnh của clip.
 
 ## 6. Màu, sáng, da
 
-- `master.mp4` đã được cân sáng/cân trắng/làm mịn da/sáng mặt tự động (`grade.json` ghi thông số).
-- Xem sheet: còn tối/ám màu → `make.py new ... --strength 1.3`; da bệt nhựa/mất vân vải → `--strength 0.6`;
+- **Chỉnh màu đang TẮT** (shop 04/12/2026, `playbook/thu-vien.json → chinh_mau: false`): render đọc thẳng video gốc.
+- Khi shop bật lại (`chinh_mau: true`): `master.mp4` được cân sáng/cân trắng/làm mịn da tự động (`grade.json`).
+  Còn tối/ám màu → `make.py new ... --strength 1.3`; da bệt nhựa/mất vân vải → `--strength 0.6`;
   sản phẩm màu be/kem bị nhoè chất vải → thêm `--no-face`.
 - `style.grade` chỉ là sắc thái nhẹ của phong cách, không chỉnh nặng thêm.

@@ -5,6 +5,12 @@
   "height": 1920,
   "fps": 30,
   "beat_snap": true,
+  "calm": true,
+  "min_shot": 3.4,
+  "zoom_amount": 0.05,
+  "text_mode": "plain",
+  "hf": false,
+  "plain": {"font": "Be Vietnam Pro Black", "upper": true, "title_size": 96, "title2_ratio": 1.0, "label_size": 90, "big_size": 150, "title_y": 900, "label_y": 980, "big_y": 900, "bord": 2, "shad": 5, "outline_color": "&H00202020", "accent_title": false, "fade_in_ms": 160, "fade_out_ms": 200, "title_hold": 3.2, "hold": 2.4, "gap": 2.0, "max_texts": 3, "drop": ["ticker"], "look": "review", "review_font": "Montserrat ExtraBold", "line_gap": 1.25, "shadow_alpha": "30", "fscx": 112, "fsp": 3, "word_ms": 75, "word_fade_ms": 110, "max_width": 940},
   "cut_sfx": false,
   "flash_on_line_change": false,
   "gap_between_lines": 0.15,
@@ -23,6 +29,6 @@
   "title": {"size": 92, "fg": "&H00FFFFFF", "outline_color": "&H00101010", "accent": "&H0000D7FF", "lead": true},
   "label": {"size": 62, "fg": "&H00FFFFFF", "outline_color": "&H00101010", "y": 1100, "bar": true, "sfx": "pop", "sfx_gain": 0.35},
   "music": {"bpm": 100, "file": "review.wav", "volume": 0.18},
-  "sfx": {"before_cta": "", "start": "", "volume": 0.5},
+  "sfx": {"cta": "", "before_cta": "", "start": "", "volume": 0.5},
   "_ghi_chu": "Nhạc 0.18 vì không còn tiếng gốc; tự hạ khi giọng đọc."
 }

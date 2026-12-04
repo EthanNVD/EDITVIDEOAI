@@ -134,6 +134,19 @@ def approach_transitions(a: dict) -> list[str]:
     return re.findall(r"`(\w+)`", m.group(1)) if m else []
 
 
+def approach_length(a: dict) -> list[int] | None:
+    """Độ dài theo loại cách dựng: dòng '**Độ dài:** 34–42 s' trong file cách dựng (đo từ video mẫu)."""
+    try:
+        text = (ROOT / a["file"]).read_text(encoding="utf-8")
+    except OSError:
+        return None
+    m = re.search(r"\*\*Độ dài:\*\*\s*(\d+)\s*[–-]\s*(\d+)", text)
+    return [int(m.group(1)), int(m.group(2))] if m else None
+
+
+LEN_MIN, LEN_MAX = 30, 49  # shop yêu cầu 04/12/2026: video ra 30–50 s tuỳ loại (render dừng nếu > 49 s)
+
+
 def approach_ok(a: dict, f: set[str]) -> bool:
     if a["id"] in LIB.get("cach_dung_tat", {}).get("ds", []):
         return False
@@ -193,9 +206,11 @@ def plan(project: Path, seed: int | None = None) -> dict:
         cards = [c for c in cards if c["id"] in ("khong", "so-lieu-giua")] or cards
     card = pick(rng, cards, "hf", hist, product, key=lambda c: c["id"], weight=lambda c: c.get("w", 1))
     cta = pick(rng, LIB["cta"], "cta", hist, product)
-    lo, hi = frame.get("do_dai") or rng.choice(LIB["do_dai_muc_tieu"])
-    if ap["nguon"] == "kenh-mau" and "speech" in f and not frame.get("do_dai"):
+    # độ dài: cách dựng quyết định trước (mỗi loại một độ dài như video mẫu), rồi tới khung kịch bản
+    lo, hi = approach_length(ap) or frame.get("do_dai") or rng.choice(LIB["do_dai_muc_tieu"])
+    if ap["nguon"] == "kenh-mau" and "speech" in f and not (approach_length(ap) or frame.get("do_dai")):
         lo, hi = LIB.get("do_dai_review_noi", [34, 48])  # kênh mẫu: video người nói 33–50 s
+    lo, hi = max(LEN_MIN, min(lo, LEN_MAX - 3)), min(LEN_MAX, max(hi, LEN_MIN + 3))
     sstyles = [s for s in script_styles() if not ("speech" in f and "khong-loi" in s["id"])]
     sstyle = pick(rng, sstyles, "script_style", hist, product, key=lambda s: s["id"]) if sstyles else None
     p = {
@@ -216,7 +231,8 @@ def plan(project: Path, seed: int | None = None) -> dict:
 def brief(p: dict) -> str:
     out = [
         f"ĐỀ BÀI cho {p['project']}",
-        f"- Cách dựng chính: #{p['approach']} {p['approach_name']} — {p['approach_idea']} (đọc {p['approach_file']})",
+        f"- Cách dựng chính: #{p['approach']} {p['approach_name']} — {p['approach_idea']} (đọc {p['approach_file']}; "
+        f"nếu có mục (h) 'Dấu hiệu riêng' thì làm đúng để không lẫn kiểu)",
         f"- Phong cách: {p['style']} | Bộ chuyển cảnh: {p['transitions']} | Thẻ HyperFrames: {p['hf_name']}",
         f"- Hook: {p['hook_name']} (ví dụ: {p['hook_example']})",
         f"- Khung kịch bản: {p['frame_name']} → {' / '.join(p['frame_lines'])}",

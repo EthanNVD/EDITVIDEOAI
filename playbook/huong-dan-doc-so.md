@@ -36,15 +36,15 @@ Trong tiếng Việt `4.354` = 4.354 chiếc, không phải 4 phẩy 354.
 
 ## 5. Từ tiếng Anh — phải đọc chuẩn
 
-- `caption` giữ đúng chính tả tiếng Anh (tên thương hiệu, tên shop).
-- Trong `speak`, thử để nguyên từ tiếng Anh rồi **nghe thử** câu đọc. Nếu giọng
-  đọc sai, viết phiên âm tiếng Việt trong `speak` (caption vẫn giữ chính tả gốc).
-- Phiên âm gợi ý cho sản phẩm hiện tại (cần nghe thử để chốt):
-  - `The Carpenter` → "đờ Các-pen-tơ"
-  - `Star Shop` → "Xta Sóp"
-  - `Luxury` → "Lắc-xu-rỳ"
-  - `Regular fit` → "Rê-giu-lờ Phít"
-  - `form`, `size` → để nguyên nếu nghe thử đọc đúng, sai thì viết "phom", "xai".
+Nội dung đọc là tiếng Việt; chỉ thỉnh thoảng xen tên thương hiệu / thuật ngữ tiếng Anh — những từ đó phải đọc
+**chuẩn tiếng Anh**.
+- **Giữ nguyên chính tả tiếng Anh trong `speak`, KHÔNG phiên âm.** Giọng Shop (OmniVoice) đọc từ gốc chuẩn hơn
+  (thử 04/12/2026 bằng whisper nghe lại: "T-MAX Luxury", "Regular Fit", "button down" → đúng;
+  "Lắc-xu-rỳ", "Rê-giu-lờ Phít", "bút-tần đao" → nghe thành "Lắc Suu Dì", "đề du lời phít", "bút tấn đào").
+- Tách từ ghép: "Slim Fit" (không "Slimfit"), "button down". Tên viết hoa giữ nguyên ("T-MAX", "Denizo").
+- `tools/tts.py` tự áp bảng `playbook/doc-tieng-anh.json` trước khi đọc (tách từ ghép, đổi phiên âm cũ về chữ gốc).
+  Nghe thử thấy từ nào đọc sai → thêm một dòng vào bảng đó (ví dụ viết tách âm tiết tiếng Anh "Gen-tle-man").
+- `form`, `size`, `sale`… để nguyên.
 
 ## 6. Kiểm tra trước khi render
 

@@ -5,6 +5,8 @@
 *.wav binary
 *.mp3 binary
 *.jpg binary
+*.jpeg binary
 *.png binary
+*.webp binary
 *.ttf binary
 *.onnx binary

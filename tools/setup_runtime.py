@@ -1,10 +1,11 @@
-"""Tải 1 lần các thành phần giọng đọc cho repo này (chạy 1 lần trên máy mới).
+﻿"""Tải 1 lần các thành phần giọng đọc cho repo này (chạy 1 lần trên máy mới).
 
     python tools/setup_runtime.py
 
 Tải gì (đều kiểm SHA256, tải lại nếu thiếu/sai):
 - Model OmniVoice Q8 (~1,35 GB, HuggingFace) -> runtime/models/OmniVoice-GGUF/
-- Engine audio.cpp v0.9.1 (Windows: Vulkan + CPU; Linux: CPU) -> runtime/engines/<backend>/
+- Engine audio.cpp v0.9.1 (Windows: Vulkan + CPU, thêm CUDA nếu máy có card NVIDIA; Linux: CPU) -> runtime/engines/<backend>/
+- ffmpeg đầy đủ (Windows, có GPU: Vulkan/libplacebo/NVENC/AMF/QSV) -> runtime/ffmpeg/bin/
 - 6 giọng preset tiếng Việt (Quốc Bảo, Hà My, Thu Trang, Bà Ngọc, Minh Khôi, Ông Hùng)
   từ repo clonevoice (commit đã ghim) -> runtime/voices/<id>/reference.wav + voice.json
 
@@ -100,6 +101,25 @@ def main() -> None:
         sys.exit(1)
     print(f"setup_runtime: {platform.system()} ({platform.machine()}), runtime ở {RUNTIME}")
 
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import gpu  # noqa: E402
+    print(f"Card: {gpu.vendor()} ({'; '.join(gpu.adapters()) or 'không thấy'})")
+
+    # 0. ffmpeg đầy đủ (Vulkan/libplacebo/NVENC/AMF/QSV) -> runtime/ffmpeg/bin; tools/gpu.py tự dùng
+    if system == "windows":
+        print("0) ffmpeg đầy đủ (GPU)")
+        f = MANIFEST["ffmpeg"]["windows"]
+        archive = RUNTIME / "downloads" / f["url"].rsplit("/", 1)[-1]
+        bin_dir = RUNTIME / "ffmpeg" / "bin"
+        if not (bin_dir / "ffmpeg.exe").exists():
+            download(f["url"], archive, f["sha256"], f["size"])
+            bin_dir.mkdir(parents=True, exist_ok=True)
+            with zipfile.ZipFile(archive) as z:
+                for name in z.namelist():
+                    if "/bin/" in name and name.endswith(".exe"):
+                        (bin_dir / name.rsplit("/", 1)[-1]).write_bytes(z.read(name))
+        print(f"  ffmpeg: {bin_dir / 'ffmpeg.exe'}")
+
     # 1. Model
     print("1) Model OmniVoice Q8")
     m = MANIFEST["model"]
@@ -109,12 +129,23 @@ def main() -> None:
     # 2. Engine
     print("2) Engine audio.cpp", MANIFEST["engine_version"])
     backends = ["vulkan", "cpu"] if system == "windows" else ["cpu"]
+    if system == "windows" and gpu.vendor() == "nvidia":
+        backends.insert(0, "cuda")  # ~1 GB (engine + thư viện CUDA 12.4); chỉ máy có card NVIDIA
     dl_dir = RUNTIME / "downloads"
     for backend in backends:
         e = MANIFEST["engines"][system][backend]
         archive = dl_dir / e["url"].rsplit("/", 1)[-1]
         download(e["url"], archive, e["sha256"], e["size"])
         extract_engine(archive, RUNTIME / "engines" / backend, system)
+        if e.get("cudart"):  # thư viện CUDA đi kèm, giải nén cùng chỗ với audiocpp_server.exe
+            c = e["cudart"]
+            arc2 = dl_dir / c["url"].rsplit("/", 1)[-1]
+            download(c["url"], arc2, c["sha256"], c["size"])
+            server_dir = (RUNTIME / "engines" / backend / MANIFEST["server_binary"][system]).parent
+            if not (server_dir / ".cudart-ok").exists():
+                with zipfile.ZipFile(arc2) as z:
+                    z.extractall(server_dir)
+                (server_dir / ".cudart-ok").write_text("ok", encoding="utf-8")
 
     # 3. Giọng preset
     print("3) Giọng preset (6 giọng)")
@@ -133,7 +164,7 @@ def main() -> None:
     print("setup_runtime xong. Tiếp theo:")
     print("  python tools/make.py setup")
     print("  python tools/make.py render \"work/<Sản phẩm>/<clip>\"")
-    print("Giọng mặc định: Quốc Bảo (nam trung niên). Đổi giọng bằng \"voice\" trong script.json.")
+    print("Giọng mặc định: Giọng Shop (assets/voices/giong-shop, speed 0.92). Đổi giọng bằng \"voice\" trong script.json.")
 
 
 if __name__ == "__main__":

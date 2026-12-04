@@ -1,4 +1,4 @@
-"""Nhận dạng lời nói tiếng Việt trong video (faster-whisper, chạy CPU) để biết video CÓ THOẠI hay không
+"""Nhận dạng lời nói tiếng Việt trong video (faster-whisper: GPU NVIDIA/CUDA nếu có, không thì CPU — tools/gpu.py) để biết video CÓ THOẠI hay không
 và có mốc thời gian từng câu/từng chữ để cắt.
 
 Dùng:  python tools/transcribe.py <video> <thư mục ra> [--model small]
@@ -14,6 +14,8 @@ import os
 import subprocess
 import tempfile
 from pathlib import Path
+
+import gpu  # noqa: F401  (ffmpeg đầy đủ; chọn cuda/cpu cho whisper)
 
 
 def has_audio(video: Path) -> bool:
@@ -43,7 +45,8 @@ def main() -> int:
                             "-af", "highpass=f=80,afftdn=nf=-25", str(wav)], check=True)
             import soundfile as sf
             audio, _ = sf.read(str(wav), dtype="float32")  # tự đọc wav: tránh lỗi lệch phiên bản PyAV
-            model = WhisperModel(a.model, device="cpu", compute_type="int8", cpu_threads=os.cpu_count() or 4)
+            dev, ctype = gpu.whisper_device()  # AMD/Intel: ctranslate2 chỉ có CUDA -> CPU
+            model = WhisperModel(a.model, device=dev, compute_type=ctype, cpu_threads=os.cpu_count() or 4)
             segs, info = model.transcribe(audio, language="vi", vad_filter=True, word_timestamps=True,
                                           beam_size=5, condition_on_previous_text=False,
                                           vad_parameters={"min_silence_duration_ms": 400})

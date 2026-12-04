@@ -10,7 +10,7 @@ Không có chi tiết như vậy → không dùng cách này.
 (b) **Thân:** giới thiệu hãng + chi tiết (`label`) → lợi ích (`marker`) → dáng/form (`label`) → dịp mặc →
     điểm phụ (đóng hộp, quà tặng: có thể chèn thẻ HyperFrames `the-san-pham-3d` với `at_line`).
 (c) **Kết:** cảnh gọn + CTA mũi tên.
-(d) **Nhịp cảnh:** 2–3 s/cảnh. Video có người nói: `zoom` 1.3–1.4 + `focus` y 0.85–0.95 để cắt miệng.
+(d) **Nhịp cảnh:** 2–3 s/cảnh. Có mặt người dùng bình thường (zoom theo chi tiết cần khoe).
 (e) Chuyển cảnh: Dùng: `cut`, `dissolve`, `leak`
 (f) **Chữ:** `title` + 1 `marker` + 2 `label`.
 (g) **Âm thanh:** nhạc 0,17, không SFX cắt.

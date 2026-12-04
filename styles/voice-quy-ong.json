@@ -1,10 +1,16 @@
 {
   "name": "Lồng voice – quý ông",
-  "description": "Video lồng giọng AI (tắt tiếng gốc) cho đồ công sở nam: cảnh sản phẩm không lộ miệng người nói, zoom chậm vào chi tiết, chữ KHÔNG nền (trắng viền tối + bóng mềm), tiêu đề chữ có chân Playfair, nhấn vàng đồng. Chữ động học từ video-shotcraft: blur-slide, lead-word-zoom, marker gạch chân, outline-word-fill, score-slam (≤ 2 lần/video). CTA cuối chỉ mũi tên.",
+  "description": "Video lồng giọng AI (tắt tiếng gốc) cho đồ công sở nam: zoom chậm vào chi tiết, chữ KHÔNG nền (trắng viền tối + bóng mềm), tiêu đề chữ có chân Playfair, nhấn vàng đồng. Chữ động học từ video-shotcraft: blur-slide, lead-word-zoom, marker gạch chân, outline-word-fill, score-slam (≤ 2 lần/video). CTA cuối chỉ mũi tên.",
   "width": 1080,
   "height": 1920,
   "fps": 30,
   "beat_snap": true,
+  "calm": true,
+  "min_shot": 3.4,
+  "zoom_amount": 0.05,
+  "text_mode": "plain",
+  "hf": false,
+  "plain": {"font": "Be Vietnam Pro Black", "upper": true, "title_size": 92, "title2_ratio": 0.92, "label_size": 68, "big_size": 120, "title_y": 470, "label_y": 1080, "big_y": 900, "bord": 6, "shad": 3, "outline_color": "&H00202020", "accent_title": true, "fade_in_ms": 160, "fade_out_ms": 220, "title_hold": 3.2, "hold": 2.4, "gap": 2.0, "max_texts": 3, "drop": ["ticker"], "look": "macarthur", "font2": "Montserrat Black", "label_font": "Montserrat ExtraBold", "big_font": "Montserrat Black", "max_width": 900, "line2_gap": 1.5, "bord2": 5, "glow_color": "&H0033CCFF", "glow_bord": 14, "glow_blur": 9},
   "cut_sfx": false,
   "flash_on_line_change": false,
   "gap_between_lines": 0.22,
@@ -23,6 +29,6 @@
   "title": {"size": 100, "fg": "&H00FFFFFF", "outline_color": "&H00141414", "accent": "&H0070C8E0", "lead": true},
   "label": {"size": 62, "fg": "&H00FFFFFF", "outline_color": "&H00141414", "y": 1100, "bar": true, "sfx": "swoosh", "sfx_gain": 0.25},
   "music": {"bpm": 82, "file": "sang-trong.wav", "volume": 0.17},
-  "sfx": {"before_cta": "", "start": "", "volume": 0.45},
+  "sfx": {"cta": "", "before_cta": "", "start": "", "volume": 0.45},
   "_ghi_chu": "Nhạc 0.17 vì không còn tiếng gốc; tự hạ khi giọng đọc. Chữ đặt trong vùng an toàn y 290–1250."
 }

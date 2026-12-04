@@ -8,10 +8,10 @@
    - video nằm trong thư mục sản phẩm (`SanPham/<NN_ten>/video-tho/...`), hoặc
    - thư mục chứa video đặt gần trùng tên sản phẩm (vd `Denizo_Quan_Kaki/`).
    Không trùng thì Claude tự so hình với ảnh sản phẩm.
-3. Gõ lệnh cho Claude, ví dụ:
-   `/edit-video-ban-hang D:\Video\dau-vao xuất ra D:\Video\dau-ra`
-4. Claude tự làm hết: chỉnh màu/da → nghe lời (nếu có thoại) → bốc đề bài khác nhau cho từng video → viết kịch bản
-   → dựng → kiểm tra → xuất `.mp4` + `.txt` (caption, hashtag). Chạy lại lệnh là làm tiếp phần dở.
+3. Gõ lệnh cho Claude, ví dụ: `/lam-video D:\Video\dau-vao`
+4. Claude tự làm hết: lấy thông tin sản phẩm → ghép video ↔ sản phẩm bằng hình → bốc đề bài khác nhau cho từng
+   video → viết kịch bản (máy soát) → máy lồng Giọng Shop + dựng → Claude xem ảnh kiểm tra → xuất `.mp4` + `.txt`
+   (caption, hashtag) ở `dau-ra/<thư mục>/<sản phẩm>/`. Chạy lại lệnh là làm tiếp phần dở.
 
 ## Dạy thêm phong cách
 
@@ -26,7 +26,7 @@ Thả video mẫu vào `mau/video/`, link vào `mau/links.txt`, kịch bản m�
 - Nhạc riêng có bản quyền: bỏ `.wav` vào `assets/music/`, ghi tên file vào `music.file` của style.
 - Xem nguyên liệu nào đang dùng nhiều: `.venv\Scripts\python.exe tools\variety.py stats`.
 
-## Lưu ý máy hiện tại
+## Lưu ý
 
-i5-7200U + Intel HD 620 + 8 GB RAM: chuẩn bị ~2 phút/video, thẻ 3D ~1,5 phút, giọng clone chậm
-(xem số đo thực tế trong báo cáo chạy thử). Model giọng OmniVoice là giấy phép CC-BY-NC (phi thương mại).
+Máy shop (i5-10400F, RX 580 4 GB, 16 GB RAM): giọng ~2 phút/video, dựng ~25 s/video, 30 video ≈ 60 phút.
+Model giọng OmniVoice là giấy phép CC-BY-NC (phi thương mại).

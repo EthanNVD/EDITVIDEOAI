@@ -1,0 +1,83 @@
+# EDITVIDEOAI — tự động làm video bán hàng 9:16
+
+Bỏ vào một thư mục **video thô (tắt tiếng) + file link sản phẩm** → ra video bán hàng dọc 30–49 s: kịch bản mới
+theo thông tin sản phẩm thật, lồng **Giọng Shop** (giọng clone của chủ shop), dựng cắt theo lời, logo hãng, mũi tên
+giỏ hàng, caption + hashtag. Claude Code viết kịch bản; máy lo phần còn lại.
+
+```
+VIDEO THO/                          dau-ra/VIDEO THO/
+├─ video1.mp4          /lam-video   ├─ 02_Quan_Au_.../video1.mp4  (+ .txt caption, link, ảnh, thông tin)
+├─ video2.mp4        ───────────►   ├─ 03_Ao_So_Mi_.../video2.mp4
+└─ linksanpham.txt                  └─ tong-ket.md
+```
+
+## Cài trên máy mới (Windows 10/11)
+
+Cần: GPU có Vulkan (AMD/NVIDIA/Intel, ≥ 4 GB VRAM nên có), ~6 GB ổ trống, mạng để tải ~2 GB.
+
+1. Cài [Claude Code](https://claude.com/claude-code) (app desktop hoặc CLI) và Git nếu chưa có.
+2. Lấy dự án (nên đặt đúng `D:\EDITVIDEOAI`; đặt chỗ khác vẫn chạy):
+
+```powershell
+git clone https://github.com/EthanNVD/EDITVIDEOAI.git D:\EDITVIDEOAI
+```
+
+3. Cài mọi thứ bằng một lệnh (Python 3.12, Node, thư viện, ffmpeg GPU, engine + model giọng đã ghim phiên bản):
+
+```powershell
+cd D:\EDITVIDEOAI; powershell -ExecutionPolicy Bypass -File .\cai-dat.ps1
+```
+
+Cuối lệnh phải thấy `SẴN SÀNG`. Kiểm tra lại bất cứ lúc nào:
+
+```powershell
+.venv\Scripts\python.exe tools\make.py kiem-tra
+```
+
+Máy có cả card onboard và card rời: xem `HUONG-DAN-MAY-MOI.md` mục 3 để chọn đúng GPU cho giọng.
+
+## Dùng
+
+Mở Claude Code ở thư mục dự án, gõ:
+
+```
+/lam-video D:\EDITVIDEOAI\VIDEO THO
+```
+
+Claude làm theo `.claude/skills/lam-video/SKILL.md`: kiểm tra máy → lấy thông tin sản phẩm từ link → ghép video với
+sản phẩm → mở dây chuyền → viết kịch bản từng video (mỗi bản được `make.py soat` kiểm trước) → máy tự lồng giọng +
+dựng → Claude soát ảnh kiểm tra → báo cáo. Quy trình viết từng bước, có ví dụ và lệnh soát tự động, nên các model
+nhẹ hơn (Sonnet, Opus effort thấp) cũng làm đúng.
+
+Tốc độ đo trên máy shop (i5-10400F, RX 580 4 GB): lồng giọng ~2 phút/video (nút cổ chai, một hàng GPU), dựng
+~25 s/video chạy chồng lên; 30 video ≈ 60 phút.
+
+## Chuẩn của shop (đã cài sẵn)
+
+| | |
+|---|---|
+| Giọng | Giọng Shop (`assets/voices/giong-shop`), speed 0.92, 16 bước — đúng tốc độ nói thật ~6 âm tiết/giây |
+| Model giọng | OmniVoice Q8 + audio.cpp v0.9.1, tải đúng bản ghim (kiểm sha256) bởi `tools/setup_runtime.py` |
+| Video | 9:16, 30–49 s, nén GPU (AMD AMF / NVIDIA NVENC), tự về CPU khi GPU lỗi |
+| Nội dung | không bịa (chỉ thông tin sản phẩm + điều thấy trong video), số đọc bằng chữ, tiếng Anh đúng chính tả, không tên nền tảng, chữ ít, không SFX |
+| Chỉnh màu | đang tắt (`playbook/thu-vien.json → chinh_mau: true` để bật) |
+
+## Cấu trúc
+
+| Thư mục | Chứa |
+|---|---|
+| `.claude/skills/lam-video/` | **quy trình chạy** + ví dụ + brief subagent |
+| `.claude/skills/edit-video-ban-hang/` | bộ luật chi tiết, nhánh kịch bản/edit/hàng loạt/học từ mẫu |
+| `.claude/skills/lay-thong-tin-san-pham/` | lấy tên + ảnh sản phẩm từ link |
+| `tools/` | `make.py` (lệnh chính), `lo.py` (lô + dây chuyền), `render.py`, `tts.py`, `soat_kich_ban.py`, `kiem_tra.py`, `gpu.py` |
+| `playbook/`, `edit-library/`, `recipes/`, `styles/`, `hf/templates/` | thư viện: hook, khung kịch bản, cách dựng, phong cách, thẻ hiệu ứng |
+| `assets/` | phông, nhạc, mẫu Giọng Shop, model dò mặt |
+| `SanPham/` | thông tin + ảnh từng sản phẩm |
+| `VIDEO THO/` | lô video mẫu để chạy thử |
+| `work/` | dự án từng video (chỉ json được lưu trong git) |
+| `dau-ra/`, `runtime/`, `.venv/` | sinh ra khi chạy — không có trong git |
+
+## Lưu ý giấy phép
+
+Model giọng OmniVoice theo giấy phép **CC-BY-NC** (phi thương mại) — xem điều khoản của model trước khi dùng cho
+mục đích thương mại. Mẫu Giọng Shop là giọng của chủ shop; không dùng để giả giọng người khác.
