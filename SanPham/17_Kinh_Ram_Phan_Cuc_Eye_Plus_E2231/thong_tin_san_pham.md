@@ -12,6 +12,7 @@ Kính Râm Phân Cực Eye Plus E2231 Dáng Vuông Thể Thao Gọng Nhựa Nhá
 | Product ID | 1730395960705780198 |
 | Link chia sẻ gốc | https://vt.tiktok.com/ZS95khQogL8GF-EppsL/ |
 | Link sản phẩm | https://www.tiktok.com/view/product/1730395960705780198 |
+| Link chia sẻ khác | https://vt.tiktok.com/ZS95Bm7QbNAp5-RE7UX/ |
 
 ## Đặc điểm chi tiết
 

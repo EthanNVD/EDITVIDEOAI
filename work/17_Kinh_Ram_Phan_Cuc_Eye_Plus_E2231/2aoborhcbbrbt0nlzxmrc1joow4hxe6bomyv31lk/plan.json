@@ -1,0 +1,49 @@
+{
+  "project": "D:\\EDITVIDEOAI\\work\\17_Kinh_Ram_Phan_Cuc_Eye_Plus_E2231\\2aoborhcbbrbt0nlzxmrc1joow4hxe6bomyv31lk",
+  "product": "17_Kinh_Ram_Phan_Cuc_Eye_Plus_E2231",
+  "facts": [
+    "detail",
+    "no_speech",
+    "person",
+    "promo"
+  ],
+  "kenh": "review",
+  "kenh_ten": "Kiểu review (@ducthuanreview) — video có người mặc",
+  "approach": "109",
+  "approach_name": "Lồng voice: số liệu đinh mở đầu",
+  "approach_file": "edit-library/kenh-mau/approaches/109-voice-so-lieu-dinh.md",
+  "approach_idea": "Hook là một con số/tên vải thật hiện kiểu chữ rỗng lấp đầy, giọng đọc liệt kê điểm thật, mỗi điểm một nhãn.",
+  "style": "voice-nang-dong",
+  "hook": "anh-co-de-y",
+  "hook_name": "Anh có để ý không",
+  "hook_example": "Anh có để ý không, chỉ cần đúng một chiếc áo là cả bộ đồ trông khác hẳn.",
+  "frame": "ba-ly-do",
+  "frame_name": "3 lý do nên mua",
+  "frame_lines": [
+    "hook",
+    "ly-do-1",
+    "ly-do-2",
+    "ly-do-3",
+    "cta"
+  ],
+  "retention": "cau-hoi-dac-biet",
+  "retention_name": "Câu hỏi giữa video kiểu kênh review",
+  "transitions": "cut",
+  "hf": "khong",
+  "hf_name": "Không dùng thẻ HyperFrames",
+  "cta": "Anh em bấm giỏ hàng góc trái để chọn size phù hợp nhé.",
+  "voice": {
+    "engine": "clonevoice",
+    "voice": "Minh Quân",
+    "speed": 1.0,
+    "steps": 32
+  },
+  "voice_speed": 1.0,
+  "target_seconds": [
+    34,
+    40
+  ],
+  "script_style": "review-anh-em",
+  "script_style_file": "playbook/kich-ban/phong-cach/review-anh-em.md",
+  "seed": null
+}

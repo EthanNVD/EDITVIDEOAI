@@ -42,7 +42,7 @@ def facts(clip: dict) -> set[str]:
     f = set()
     if re.search(r"(giá|price)[^\n|]*\|?\s*[^\n]*\d[\d.,]*\s*(k|đ|vnđ|nghìn|000)", known):
         f.add("price")
-    if re.search(r"(giảm|deal|khuyến mãi|voucher|ưu đãi|sale|mở bán)", known):
+    if re.search(r"(giảm giá|giảm \d|deal|khuyến mãi|voucher|ưu đãi|sale|mở bán)", known):
         f.add("promo")
     if re.search(r"\d[.,]\d\s*(sao|★|/5)", known):
         f.add("rating")
