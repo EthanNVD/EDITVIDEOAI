@@ -1120,22 +1120,24 @@ def logo_chain(idx, cfg, base, total):
             f"[{base}][logo]overlay={x}:{y}:enable='between(t,{t0},{total})'[withlogo]")
 
 
+PROJECT_DIRS = ("work", "dau-ra", "SanPham", "assets", "VIDEO THO", "mau")
+
+
 def local_path(p) -> Path:
-    """Đường dẫn ghi ở máy khác / thư mục khác (vd D:/EDITVIDEOAI/...) -> đúng chỗ trong dự án này.
-    Giữ nguyên nếu đã tồn tại; không thì bỏ dần phần đầu cho tới khi ROOT/<phần còn lại> tồn tại
-    (hoặc cha của nó tồn tại — thư mục ra chưa tạo). Đường tương đối tính từ ROOT."""
+    """Đường dẫn ghi ở máy khác / bản sao khác của dự án (vd D:/EDITVIDEOAI/work/...) -> đúng chỗ trong dự án ĐANG
+    chạy: phần từ thư mục dự án (work, dau-ra, SanPham…) trở đi được nối vào ROOT. Đường tương đối tính từ ROOT.
+    Đường ngoài dự án (thư mục video của người dùng) giữ nguyên."""
     p = Path(p)
     if not p.is_absolute():
         return (ROOT / p).resolve()
-    if p.exists():
+    try:
+        p.relative_to(ROOT)
         return p
+    except ValueError:
+        pass
     parts = p.parts[1:]
-    for i in range(len(parts)):
-        cand = ROOT.joinpath(*parts[i:])
-        if cand.exists():
-            return cand
-    for i in range(len(parts)):  # chưa tồn tại (thư mục ra): khớp theo thư mục cha có trong dự án
-        if (ROOT / parts[i]).exists() and parts[i] in ("dau-ra", "work", "SanPham", "VIDEO THO"):
+    for i, part in enumerate(parts):
+        if part in PROJECT_DIRS and (i == 0 or parts[i - 1] != "work"):
             return ROOT.joinpath(*parts[i:])
     return p
 
