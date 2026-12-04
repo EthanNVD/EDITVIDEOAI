@@ -1,0 +1,278 @@
+{
+  "product": "05_Quan_au_nam_cao_cap_MAC_ARTHUR",
+  "style": "voice-quy-ong",
+  "voice": {
+    "engine": "clonevoice",
+    "voice": "Giọng Shop",
+    "speed": 1.34,
+    "steps": 16
+  },
+  "nguyen_lieu": [
+    {
+      "tu": 1.0,
+      "den": 5.5,
+      "thay": "cận cạp trước: nhãn trắng MAC ARTHUR, thẻ treo nâu logo MA, túi viền có cúc"
+    },
+    {
+      "tu": 6.0,
+      "den": 10.5,
+      "thay": "tay vuốt vải cạnh chữ ký Macarthur trên thân quần, thẻ treo"
+    },
+    {
+      "tu": 13.1,
+      "den": 22.5,
+      "thay": "cạp lật ra: dải lót sọc viền trắng, nhãn vàng logo, nhãn trắng nhỏ, khuy cạp"
+    },
+    {
+      "tu": 23.0,
+      "den": 27.5,
+      "thay": "mặt trước quần màu tối, thẻ treo MAC ARTHUR, túi cúc"
+    },
+    {
+      "tu": 28.0,
+      "den": 30.0,
+      "thay": "ngón tay chỉ túi có cúc"
+    },
+    {
+      "tu": 37.0,
+      "den": 40.5,
+      "thay": "ống quần dài trải phẳng, đường ly ép thẳng"
+    },
+    {
+      "tu": 41.0,
+      "den": 45.0,
+      "thay": "cận cạp: túi viền có cúc cài, nhãn trắng MAC ARTHUR, thẻ treo rõ chữ"
+    },
+    {
+      "tu": 45.7,
+      "den": 53.5,
+      "thay": "cả quần gấp đôi trải phẳng: cạp có đỉa, thẻ treo, ống phẳng, ly thẳng — máy đứng yên"
+    },
+    {
+      "tu": 54.0,
+      "den": 59.5,
+      "thay": "bàn tay áp và vuốt mặt vải gần cạp, cạp có cúc"
+    },
+    {
+      "tu": 63.0,
+      "den": 66.5,
+      "thay": "cạp mở: lót sọc bên trong, nhãn vàng MAC ARTHUR"
+    },
+    {
+      "tu": 70.0,
+      "den": 75.5,
+      "thay": "tay cầm thẻ treo MAC ARTHUR, chữ ký trên thân quần"
+    },
+    {
+      "tu": 76.0,
+      "den": 79.5,
+      "thay": "tay kéo cạp ở chỗ đỉa quần"
+    },
+    {
+      "tu": 80.0,
+      "den": 85.0,
+      "thay": "chữ ký Macarthur rõ trên thân quần cạnh túi chéo, thẻ treo bên trái"
+    },
+    {
+      "tu": 86.0,
+      "den": 92.5,
+      "thay": "tay mở phần lót bên trong: viền trắng, lót sọc chìm"
+    },
+    {
+      "tu": 93.0,
+      "den": 95.5,
+      "thay": "tay lật cạp, thấy khuy cạp"
+    },
+    {
+      "tu": 96.0,
+      "den": 100.5,
+      "thay": "bên trong cạp: nhãn vàng logo, nhãn trắng logo MA, dải lót sọc viền trắng"
+    }
+  ],
+  "lines": [
+    {
+      "id": "hook",
+      "speak": "Nhìn chữ ký MAC ARTHUR ngay trên thân quần này xem, sang hẳn. Nhưng chỗ làm mình ưng nhất lại nằm bên trong, cuối video mình lật cho anh em xem."
+    },
+    {
+      "id": "ly-do-1",
+      "speak": "Lý do đầu tiên là chất vải. Vải gỗ sồi tự nhiên, đúng tinh thần tiên phong chất liệu tự nhiên của hãng. Tay vuốt vào thấy mềm mịn, mặc lên mát lạnh. Vải còn chống nhăn và có co giãn, ngồi làm việc cả buổi đứng dậy vẫn phẳng, đi lại thoải mái."
+    },
+    {
+      "id": "ly-do-2",
+      "speak": "Lý do thứ hai là form quần âu đúng chuẩn. Ly ép thẳng một đường xuống ống, túi chéo hai bên, có thêm túi viền cúc cài nhỏ gọn. Cạp có đỉa để đeo thắt lưng, cài cúc chắc tay. Phối sơ mi đen với giày tây là đi làm hay đi sự kiện đều đứng đắn."
+    },
+    {
+      "id": "ly-do-3",
+      "speak": "Lý do thứ ba, như đã hứa, lật cạp ra đây. Dải lót sọc chìm viền trắng chạy quanh cạp, có nhãn logo của hãng, may rất gọn. Thẻ treo và nhãn trắng đều in rõ MAC ARTHUR, dòng Premium Collection, chăm chút từ ngoài vào trong."
+    },
+    {
+      "id": "cta",
+      "speak": "Anh để lại chiều cao cân nặng, mình tư vấn size cho vừa, rồi bấm giỏ hàng góc trái là xong nhé.",
+      "overlay": {
+        "type": "cta",
+        "arrow": [
+          190,
+          1420
+        ],
+        "delay": 0.2
+      }
+    }
+  ],
+  "visual": [
+    {
+      "src": 82.2,
+      "zoom": 1.15,
+      "focus": [
+        0.55,
+        0.45
+      ]
+    },
+    {
+      "src": 13.6,
+      "at": "nằm bên trong",
+      "zoom": 1.1,
+      "focus": [
+        0.5,
+        0.45
+      ]
+    },
+    {
+      "src": 54.2,
+      "at": "chất vải",
+      "zoom": 1.1,
+      "focus": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "src": 6.1,
+      "at": "Tay vuốt vào",
+      "zoom": 1.1,
+      "focus": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "src": 46.2,
+      "at": "chống nhăn",
+      "zoom": 1.05,
+      "focus": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "src": 37.2,
+      "at": "form quần âu",
+      "zoom": 1.1,
+      "focus": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "src": 41.4,
+      "at": "túi chéo hai bên",
+      "zoom": 1.15,
+      "focus": [
+        0.45,
+        0.45
+      ]
+    },
+    {
+      "src": 76.2,
+      "at": "Cạp có đỉa",
+      "zoom": 1.1,
+      "focus": [
+        0.5,
+        0.35
+      ]
+    },
+    {
+      "src": 23.2,
+      "at": "Phối sơ mi đen",
+      "zoom": 1.05,
+      "focus": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "src": 86.5,
+      "at": "lật cạp ra đây",
+      "zoom": 1.1,
+      "focus": [
+        0.5,
+        0.45
+      ]
+    },
+    {
+      "src": 96.3,
+      "at": "có nhãn logo",
+      "zoom": 1.15,
+      "focus": [
+        0.5,
+        0.4
+      ]
+    },
+    {
+      "src": 1.2,
+      "at": "Thẻ treo và nhãn trắng",
+      "zoom": 1.15,
+      "focus": [
+        0.5,
+        0.35
+      ]
+    },
+    {
+      "src": 70.2,
+      "at": "chăm chút từ ngoài",
+      "zoom": 1.1,
+      "focus": [
+        0.5,
+        0.45
+      ]
+    },
+    {
+      "src": 49.6,
+      "at_line": "cta",
+      "zoom": 1.1,
+      "focus": [
+        0.5,
+        0.45
+      ]
+    }
+  ],
+  "hf": [
+    {
+      "template": "the-san-pham-3d",
+      "start": 0.0,
+      "vars": {
+        "image": "@product",
+        "headline": "MAC ARTHUR",
+        "sub": "Premium Collection"
+      }
+    },
+    {
+      "template": "the-uu-dai",
+      "start": 14.0,
+      "vars": {
+        "big": "CHỐNG NHĂN",
+        "label": "vải gỗ sồi · mát · co giãn",
+        "y": 560
+      }
+    }
+  ],
+  "tiktok_caption": "✨ 3 lý do nên có quần âu MAC ARTHUR ✨ ✔ Vải gỗ sồi mềm mát, chống nhăn ✔ Ly ép thẳng, túi viền cúc cài ✔ Lót cạp may gọn từ trong ra ngoài 👖",
+  "hashtags": [
+    "#quanaunam",
+    "#quantay",
+    "#macarthur",
+    "#quanaucongso",
+    "#thoitrangcongso",
+    "#phongcachquyong"
+  ]
+}

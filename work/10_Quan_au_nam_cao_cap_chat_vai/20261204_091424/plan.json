@@ -1,0 +1,45 @@
+{
+  "project": "D:\\EDITVIDEOAI\\work\\10_Quan_au_nam_cao_cap_chat_vai\\20261204_091424",
+  "product": "10_Quan_au_nam_cao_cap_chat_vai",
+  "facts": [
+    "colors",
+    "detail",
+    "material",
+    "no_speech"
+  ],
+  "approach": "111",
+  "approach_name": "Lồng voice: nỗi lo → chi tiết giải quyết",
+  "approach_file": "edit-library/kenh-mau/approaches/111-voice-noi-lo-chi-tiet.md",
+  "approach_idea": "Hook gọi tên nỗi lo, cận đúng chi tiết giải quyết nó kèm gạch chân, rồi dịp mặc + CTA.",
+  "style": "voice-quy-ong",
+  "hook": "hinh-truoc-tieng-sau",
+  "hook_name": "Hình nói trước, lời vào sau",
+  "hook_example": "(2 giây đầu chỉ hình + nhạc + 1 cú zoom, rồi mới vào lời)",
+  "frame": "nghich-ly-loi-khuyen",
+  "frame_name": "Nghịch lý (đẹp nhưng bí) → lời khuyên cách chọn → sản phẩm đáp ứng → tình huống → form → đa dụng → xử lý vải → chi tiết → 'nếu anh cần…' → CTA",
+  "frame_lines": [
+    "hook-nghich-ly",
+    "loi-khuyen",
+    "dap-ung",
+    "tinh-huong",
+    "form",
+    "da-dung",
+    "xu-ly-vai",
+    "chi-tiet",
+    "cta"
+  ],
+  "retention": "tang-toc",
+  "retention_name": "Tăng tốc dần về cuối, cao trào ở CTA",
+  "transitions": "cut+leak",
+  "hf": "3d-truoc-cta",
+  "hf_name": "Thẻ sản phẩm 3D ngay trước CTA",
+  "cta": "Bấm giỏ hàng góc trái chốt đơn ngay nhé.",
+  "voice_speed": 1.34,
+  "target_seconds": [
+    42,
+    48
+  ],
+  "script_style": "khong-loi-chu-chay",
+  "script_style_file": "playbook/kich-ban/phong-cach/khong-loi-chu-chay.md",
+  "seed": null
+}

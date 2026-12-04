@@ -1,0 +1,287 @@
+{
+  "product": "06_Quan_au_nam_Luxury_The_Carpenter_Gap",
+  "style": "voice-quy-ong",
+  "voice": {
+    "engine": "clonevoice",
+    "voice": "Giọng Shop",
+    "speed": 1.34,
+    "steps": 16
+  },
+  "nguyen_lieu": [
+    {
+      "tu": 0.0,
+      "den": 2.5,
+      "thay": "quần navy gập đôi trải phẳng, ly dọc ống, túi sau có logo thêu, thẻ treo"
+    },
+    {
+      "tu": 3.0,
+      "den": 8.0,
+      "thay": "tay chạm ống quần navy, đường ly thẳng dọc ống"
+    },
+    {
+      "tu": 8.5,
+      "den": 9.5,
+      "thay": "tay chỉ túi sau"
+    },
+    {
+      "tu": 10.0,
+      "den": 15.0,
+      "thay": "cận túi sau có cúc, logo ngựa có cánh thêu chỉ xanh phía trên, thẻ treo"
+    },
+    {
+      "tu": 15.5,
+      "den": 19.5,
+      "thay": "tay mở cạp, lật cạp trong: dải đai in chữ THE CARPENTER, viền cam"
+    },
+    {
+      "tu": 20.0,
+      "den": 22.5,
+      "thay": "cạp trong: mác trắng, viền cam, dải đai in chữ"
+    },
+    {
+      "tu": 23.0,
+      "den": 26.5,
+      "thay": "tay chỉ mác trắng trong cạp, dải đai in chữ THE CARPENTER"
+    },
+    {
+      "tu": 27.0,
+      "den": 29.5,
+      "thay": "quần gập chéo mặt sau, ống suông"
+    },
+    {
+      "tu": 30.0,
+      "den": 35.0,
+      "thay": "túi sau có cúc + thẻ treo hãng, ly ống"
+    },
+    {
+      "tu": 35.5,
+      "den": 39.5,
+      "thay": "cạp trước mở: viền cam, dải đai in chữ"
+    },
+    {
+      "tu": 42.0,
+      "den": 49.5,
+      "thay": "cận cạp trong: mác trắng, viền cam, móc cài kim loại, tay chạm"
+    },
+    {
+      "tu": 51.5,
+      "den": 54.0,
+      "thay": "tay vuốt viền cam + dải đai in chữ THE CARPENTER cận sát"
+    },
+    {
+      "tu": 55.0,
+      "den": 58.5,
+      "thay": "ống quần thẳng, ly dọc, tay cầm gấu"
+    },
+    {
+      "tu": 58.5,
+      "den": 63.0,
+      "thay": "ống quần dài trải thẳng, ly chạy thẳng xuống gấu"
+    },
+    {
+      "tu": 64.0,
+      "den": 69.0,
+      "thay": "quần gập, cạp trước mở thấy viền cam, ly ống"
+    },
+    {
+      "tu": 69.5,
+      "den": 72.5,
+      "thay": "mặt sau quần gập, túi sau"
+    },
+    {
+      "tu": 73.0,
+      "den": 77.0,
+      "thay": "túi sau có cúc, logo ngựa thêu, thẻ treo"
+    },
+    {
+      "tu": 77.5,
+      "den": 81.0,
+      "thay": "ống quần, tay cầm gấu"
+    }
+  ],
+  "lines": [
+    {
+      "id": "hook-la",
+      "speak": "Anh em ngoài ba mươi, quần âu nhất định phải có một đường ly."
+    },
+    {
+      "id": "giai-thich",
+      "speak": "Vì đường ly là thứ làm chiếc quần trông chỉn chu. Mẫu này của The Carpenter Luxury là kiểu gấp một ly cổ điển, ly xếp sẵn phía trước, anh em nhìn nó chạy thẳng xuống ống đây."
+    },
+    {
+      "id": "demo-buoc-1",
+      "speak": "Mình lật ra mặt sau trước: túi có cúc, ngay phía trên là logo ngựa có cánh thêu chỉ, kèm thẻ treo của hãng."
+    },
+    {
+      "id": "demo-buoc-2",
+      "speak": "Giờ mở cạp ra xem: dải đai bên trong in chữ The Carpenter, viền cam rất nổi, có mác và móc cài gọn gàng. Nhìn bên trong là biết hàng hoàn thiện tốt."
+    },
+    {
+      "id": "loi-ich",
+      "speak": "Vậy vải có cứng không? Không đâu anh em, vải chéo tám mốt dày dặn mà vẫn co giãn, ngồi cả ngày vẫn thoải mái. Form Regular Fit, suông ống đứng, anh em nào thích quần ôm sát thì em này không phải kiểu đó nha."
+    },
+    {
+      "id": "gia-do-ben",
+      "speak": "Một chiếc mặc đi làm, đi gặp khách hay đi đám cưới đều lịch lãm, hoàn thiện kỹ từ trong ra ngoài, mình thấy rất xứng đáng. Ngoài navy còn có đen, trắng, nâu, xám, xám rêu và olive, anh em dễ chọn màu hợp tủ đồ."
+    },
+    {
+      "id": "cta",
+      "speak": "Link mình để ở giỏ hàng góc trái, anh em vào chọn màu chọn size nhé.",
+      "overlay": {
+        "type": "cta",
+        "arrow": [
+          190,
+          1420
+        ],
+        "delay": 0.2
+      }
+    }
+  ],
+  "visual": [
+    {
+      "src": 0.3,
+      "zoom": 1.1,
+      "focus": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "src": 4.0,
+      "at": "đường ly là thứ",
+      "zoom": 1.2,
+      "focus": [
+        0.5,
+        0.55
+      ]
+    },
+    {
+      "src": 64.0,
+      "at": "Mẫu này",
+      "zoom": 1.05,
+      "focus": [
+        0.5,
+        0.45
+      ]
+    },
+    {
+      "src": 55.2,
+      "at": "ly xếp sẵn",
+      "zoom": 1.1,
+      "focus": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "src": 30.0,
+      "at": "lật ra mặt sau",
+      "zoom": 1.1,
+      "focus": [
+        0.5,
+        0.4
+      ]
+    },
+    {
+      "src": 10.2,
+      "at": "logo ngựa có cánh",
+      "zoom": 1.3,
+      "focus": [
+        0.4,
+        0.4
+      ]
+    },
+    {
+      "src": 15.6,
+      "at": "mở cạp ra",
+      "zoom": 1.1,
+      "focus": [
+        0.5,
+        0.4
+      ]
+    },
+    {
+      "src": 51.6,
+      "at": "viền cam",
+      "zoom": 1.25,
+      "focus": [
+        0.5,
+        0.45
+      ]
+    },
+    {
+      "src": 43.5,
+      "at": "móc cài",
+      "zoom": 1.2,
+      "focus": [
+        0.6,
+        0.45
+      ]
+    },
+    {
+      "src": 6.0,
+      "at": "vải có cứng không",
+      "zoom": 1.25,
+      "focus": [
+        0.5,
+        0.6
+      ]
+    },
+    {
+      "src": 58.6,
+      "at": "Form Regular Fit",
+      "zoom": 1.0,
+      "focus": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "src": 27.0,
+      "at": "đi làm, đi gặp khách",
+      "zoom": 1.05,
+      "focus": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "src": 69.6,
+      "at": "Ngoài navy",
+      "zoom": 1.05,
+      "focus": [
+        0.5,
+        0.45
+      ]
+    },
+    {
+      "src": 73.5,
+      "at_line": "cta",
+      "zoom": 1.15,
+      "focus": [
+        0.5,
+        0.45
+      ]
+    }
+  ],
+  "hf": [
+    {
+      "template": "the-san-pham-3d",
+      "start": 38.0,
+      "vars": {
+        "image": "@product",
+        "headline": "GẤP 1 LY · CHÉO 81",
+        "sub": "Regular Fit · ống suông"
+      }
+    }
+  ],
+  "tiktok_caption": "Ngoài 30, quần âu nhất định phải có đường ly 👖 The Carpenter Luxury gấp 1 ly, vải chéo 81 co giãn, Regular Fit ống suông.",
+  "hashtags": [
+    "#quanau",
+    "#quanaunam",
+    "#quanaugap1ly",
+    "#thecarpenter",
+    "#thoitrangcongso",
+    "#thoitrangnam"
+  ]
+}

@@ -49,3 +49,10 @@ mau/**/transcript.txt
 **/day-chuyen.json
 **/ghep-*.jpg
 **/ghep-chu-thich.txt
+
+# --- Thư mục video thô của các lô (nặng, mỗi máy một khác): không đưa lên. Chỉ giữ lô mẫu "VIDEO THO" để chạy thử ---
+LIVESTREAM/
+*.mp4
+*.mov
+*.rar
+!VIDEO THO/*.mp4

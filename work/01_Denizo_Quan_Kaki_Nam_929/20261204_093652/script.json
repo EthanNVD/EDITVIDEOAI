@@ -1,0 +1,61 @@
+{
+  "product": "01_Denizo_Quan_Kaki_Nam_929",
+  "style": "voice-quy-ong",
+  "voice": { "engine": "clonevoice", "voice": "Giọng Shop", "speed": 1.34, "steps": 16 },
+  "nguyen_lieu": [
+    { "tu": 0.0,  "den": 2.8,  "thay": "quần navy gập trên bàn, cạp trước có cúc, đường ly" },
+    { "tu": 5.5,  "den": 7.0,  "thay": "cạp trước có cúc, thân trước" },
+    { "tu": 6.5,  "den": 9.8,  "thay": "tay chỉ cạp trước, kéo phần lưng thun bên hông" },
+    { "tu": 10.0, "den": 12.5, "thay": "cạp trước cúc đen, tay vuốt túi chéo phía trước" },
+    { "tu": 13.0, "den": 15.5, "thay": "mặt sau: lưng thun chun, túi sau" },
+    { "tu": 16.0, "den": 18.0, "thay": "tay kéo giãn lưng thun phía sau" },
+    { "tu": 18.5, "den": 21.0, "thay": "tay chỉ túi sau có cúc" },
+    { "tu": 21.5, "den": 23.0, "thay": "tay bấm cúc túi sau" },
+    { "tu": 23.5, "den": 25.0, "thay": "lưng thun và túi sau nhìn trọn" },
+    { "tu": 25.5, "den": 31.0, "thay": "cả chiếc quần trải thẳng, form ống đứng" },
+    { "tu": 31.5, "den": 33.0, "thay": "cạp trước có cúc, thân trước gọn" },
+    { "tu": 33.5, "den": 36.0, "thay": "tay vuốt mặt vải kaki bên hông, túi chéo" },
+    { "tu": 36.5, "den": 38.3, "thay": "tay chỉ cúc và cạp trước" },
+    { "tu": 38.5, "den": 40.0, "thay": "lật cạp thấy mặt trong lưng thun" },
+    { "tu": 40.0, "den": 42.5, "thay": "tay kéo lưng thun bên hông" }
+  ],
+  "lines": [
+    { "id": "hook",
+      "speak": "Anh có muốn một chiếc quần kaki gọn như quần âu mà cạp lại co giãn?" },
+    { "id": "gioi-thieu",
+      "speak": "Đây là quần kaki nam Denizo, mã chín hai chín, mình đang cầm bản xanh navy. Màu navy đứng đắn, mặc đi làm trông chững chạc." },
+    { "id": "loi-ich-1",
+      "speak": "Điểm thứ nhất, phía sau là lưng thun co giãn, kéo thử là thấy giãn ra, ngồi cả ngày vẫn thoải mái. Còn lật vào phía trong là thấy rõ cả dải lưng thun." },
+    { "id": "loi-ich-2",
+      "speak": "Điểm thứ hai, phía trước vẫn là cạp có khoá kéo và cúc như quần âu, nhìn từ trước vẫn gọn gàng, lịch sự." },
+    { "id": "bang-chung",
+      "speak": "Điểm thứ ba, vải kaki cao cấp, bề mặt dệt thoáng khí, bền đẹp và giữ phom, mặc từ sáng đến chiều vẫn thoáng, không bí. Trải ra là thấy form ống đứng, đi làm hay đi chơi đều hợp. Hai túi chéo phía trước cho tay vào rất tiện, còn túi sau có cúc cài, đủ rộng để điện thoại. Có bốn màu: be, xám nhạt, đen và xanh navy." },
+    { "id": "cta",
+      "speak": "Anh ưng bản navy này thì nhấn giỏ hàng góc trái, chọn size là xong nha.",
+      "overlay": { "type": "cta", "arrow": [190, 1420], "delay": 0.2 } }
+  ],
+  "visual": [
+    { "src": 0.2,  "zoom": 1.1,  "focus": [0.5, 0.4] },
+    { "src": 25.6, "at": "Denizo",              "zoom": 1.0,  "focus": [0.5, 0.5] },
+    { "src": 10.0, "at": "bản xanh navy",       "zoom": 1.15, "focus": [0.5, 0.4] },
+    { "src": 13.0, "at": "Điểm thứ nhất",       "zoom": 1.15, "focus": [0.5, 0.35] },
+    { "src": 16.0, "at": "kéo thử",             "zoom": 1.1,  "focus": [0.5, 0.35] },
+    { "src": 38.6, "at": "lật vào phía trong",      "zoom": 1.15, "focus": [0.5, 0.4] },
+    { "src": 36.5, "at": "cạp có khoá kéo",     "zoom": 1.2,  "focus": [0.5, 0.35] },
+    { "src": 31.5, "at": "nhìn từ trước",       "zoom": 1.05, "focus": [0.5, 0.4] },
+    { "src": 33.6, "at": "vải kaki cao cấp",    "zoom": 1.25, "focus": [0.5, 0.5] },
+    { "src": 27.0, "at": "form ống đứng",       "zoom": 1.0,  "focus": [0.5, 0.5], "trans": "dissolve" },
+    { "src": 11.2, "at": "Hai túi chéo",        "zoom": 1.2,  "focus": [0.4, 0.45] },
+    { "src": 18.6, "at": "túi sau có cúc",      "zoom": 1.2,  "focus": [0.5, 0.45] },
+    { "src": 1.0,  "at": "Có bốn màu",          "zoom": 1.0,  "focus": [0.5, 0.5] },
+    { "src": 6.6,  "at_line": "cta",            "zoom": 1.1,  "focus": [0.5, 0.4] }
+  ],
+  "hf": [
+    { "template": "the-san-pham-3d", "start": 0.0,
+      "vars": { "image": "@product", "headline": "DENIZO 929", "sub": "Lưng thun · cạp khoá trước" } },
+    { "template": "the-uu-dai", "at_line": "loi-ich-1", "start": 0.5,
+      "vars": { "big": "LƯNG THUN", "label": "co giãn phía sau", "y": 560 } }
+  ],
+  "tiktok_caption": "✨ Quần kaki Denizo 929 ✨ ✔ Lưng thun co giãn phía sau ✔ Cạp khoá trước gọn như quần âu ✔ Form ống đứng · 4 màu 👖",
+  "hashtags": ["#quankakinam", "#denizo", "#quannam", "#outfitcongso", "#thoitrangnam", "#quanlungthun"]
+}

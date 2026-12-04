@@ -1,0 +1,258 @@
+{
+  "product": "05_Quan_au_nam_cao_cap_MAC_ARTHUR",
+  "style": "voice-quy-ong",
+  "voice": {
+    "engine": "clonevoice",
+    "voice": "Giọng Shop",
+    "speed": 1.34,
+    "steps": 16
+  },
+  "nguyen_lieu": [
+    {
+      "tu": 0.0,
+      "den": 4.5,
+      "thay": "cận ống quần màu tối trải phẳng, đường ly ép thẳng, máy lùi dần thấy cả quần gấp"
+    },
+    {
+      "tu": 5.0,
+      "den": 9.5,
+      "thay": "cận cạp trước: nhãn trắng MAC ARTHUR, túi viền có cúc, thẻ treo nâu logo MA"
+    },
+    {
+      "tu": 10.0,
+      "den": 14.5,
+      "thay": "tay vuốt mặt vải, chữ ký Macarthur trên thân quần, thẻ treo"
+    },
+    {
+      "tu": 15.0,
+      "den": 22.5,
+      "thay": "tay kéo cạp trên móc treo, thẻ treo MAC ARTHUR"
+    },
+    {
+      "tu": 25.0,
+      "den": 31.5,
+      "thay": "hai tay căng cạp quần, nhãn trắng, thẻ treo, cúc túi"
+    },
+    {
+      "tu": 32.0,
+      "den": 35.0,
+      "thay": "cận cạp + thẻ treo MAC ARTHUR rõ chữ"
+    },
+    {
+      "tu": 35.5,
+      "den": 39.5,
+      "thay": "tay lật cạp, mở khuy, lộ lót bên trong"
+    },
+    {
+      "tu": 44.0,
+      "den": 52.0,
+      "thay": "bên trong cạp: dải lót sọc viền trắng, nhãn vàng logo, nhãn trắng nhỏ — máy đứng yên"
+    },
+    {
+      "tu": 56.0,
+      "den": 59.5,
+      "thay": "mặt trước quần: nhãn trắng, thẻ treo, cúc túi"
+    },
+    {
+      "tu": 60.5,
+      "den": 66.0,
+      "thay": "quần nằm phẳng, ngón tay chỉ túi viền có cúc, ly quần"
+    },
+    {
+      "tu": 75.0,
+      "den": 81.0,
+      "thay": "cận dải lót cạp bên trong, sọc chìm viền trắng"
+    },
+    {
+      "tu": 96.5,
+      "den": 101.5,
+      "thay": "mặt trước cả quần trải phẳng: cạp có đỉa quần, thẻ treo MAC ARTHUR, túi cúc, ly thẳng — cảnh gọn, rõ"
+    },
+    {
+      "tu": 102.0,
+      "den": 105.0,
+      "thay": "cả quần dài gấp nằm, ống quần phẳng"
+    },
+    {
+      "tu": 107.5,
+      "den": 111.5,
+      "thay": "bàn tay áp và vuốt lên mặt vải, cửa quần mở thấy cúc cạp"
+    }
+  ],
+  "lines": [
+    {
+      "id": "hook-nguoi-than",
+      "speak": "Vợ mình bảo: quần này nhìn đã thấy phẳng phiu, sang hẳn."
+    },
+    {
+      "id": "ly-do-rieng",
+      "speak": "Còn mình chọn nó vì đúng ba lý do, anh em nghe đủ cả ba nhé."
+    },
+    {
+      "id": "chi-tiet-giai-quyet",
+      "speak": "Một, vải gỗ sồi tự nhiên, sờ vào mềm mịn, mặc lên mát lạnh. Trời nóng đi làm cả ngày vẫn dễ chịu, lại chống nhăn nên ngồi lâu đứng dậy vẫn phẳng."
+    },
+    {
+      "id": "da-dung",
+      "speak": "Hai, vải có co giãn, ngồi xe hay cúi người đều thoải mái. Phối sơ mi đen với giày tây là đi làm hay gặp đối tác đều lịch sự."
+    },
+    {
+      "id": "chat-form",
+      "speak": "Ba, form quần âu chuẩn chỉnh: ly ép thẳng từ cạp xuống ống, cạp có đỉa quần, túi viền có cúc cài gọn gàng."
+    },
+    {
+      "id": "hoan-thien",
+      "speak": "Lật cạp ra, dải lót sọc viền trắng may rất kỹ. Trên thân quần còn có chữ ký MAC ARTHUR, thẻ treo logo của hãng, đúng dòng Premium Collection, cầm lên là thấy chỉn chu."
+    },
+    {
+      "id": "cta",
+      "speak": "Anh em ưng thì bấm giỏ hàng góc trái, chọn size cho vừa nhé.",
+      "overlay": {
+        "type": "cta",
+        "arrow": [
+          190,
+          1420
+        ],
+        "delay": 0.2
+      }
+    }
+  ],
+  "visual": [
+    {
+      "src": 96.6,
+      "zoom": 1.05,
+      "focus": [
+        0.5,
+        0.45
+      ]
+    },
+    {
+      "src": 32.2,
+      "at": "ba lý do",
+      "zoom": 1.1,
+      "focus": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "src": 107.6,
+      "at": "vải gỗ sồi",
+      "zoom": 1.15,
+      "focus": [
+        0.5,
+        0.6
+      ]
+    },
+    {
+      "src": 10.2,
+      "at": "mát lạnh",
+      "zoom": 1.1,
+      "focus": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "src": 25.6,
+      "at": "co giãn",
+      "zoom": 1.1,
+      "focus": [
+        0.5,
+        0.45
+      ]
+    },
+    {
+      "src": 102.1,
+      "at": "Phối sơ mi đen",
+      "zoom": 1.05,
+      "focus": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "src": 0.2,
+      "at": "ly ép thẳng",
+      "zoom": 1.2,
+      "focus": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "src": 61.0,
+      "at": "túi viền",
+      "zoom": 1.15,
+      "focus": [
+        0.5,
+        0.45
+      ]
+    },
+    {
+      "src": 44.2,
+      "at": "Lật cạp",
+      "zoom": 1.1,
+      "focus": [
+        0.5,
+        0.45
+      ]
+    },
+    {
+      "src": 15.4,
+      "at": "chữ ký MAC ARTHUR",
+      "zoom": 1.15,
+      "focus": [
+        0.5,
+        0.45
+      ]
+    },
+    {
+      "src": 5.2,
+      "at": "đúng dòng Premium Collection",
+      "zoom": 1.15,
+      "focus": [
+        0.45,
+        0.4
+      ]
+    },
+    {
+      "src": 98.6,
+      "at_line": "cta",
+      "zoom": 1.1,
+      "focus": [
+        0.5,
+        0.45
+      ]
+    }
+  ],
+  "hf": [
+    {
+      "template": "the-san-pham-3d",
+      "start": 0.0,
+      "vars": {
+        "image": "@product",
+        "headline": "MAC ARTHUR",
+        "sub": "Vải gỗ sồi tự nhiên"
+      }
+    },
+    {
+      "template": "the-uu-dai",
+      "start": 11.0,
+      "vars": {
+        "big": "GỖ SỒI",
+        "label": "mềm mịn · mát · chống nhăn",
+        "y": 560
+      }
+    }
+  ],
+  "tiktok_caption": "✨ Quần âu MAC ARTHUR vải gỗ sồi tự nhiên ✨ ✔ Mềm mịn, mát ✔ Chống nhăn, co giãn ✔ Ly ép thẳng, túi viền có cúc 👖",
+  "hashtags": [
+    "#quanaunam",
+    "#quantaynam",
+    "#macarthur",
+    "#quanaucongso",
+    "#thoitrangnam",
+    "#outfitcongso"
+  ]
+}

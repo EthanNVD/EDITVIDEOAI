@@ -1,0 +1,51 @@
+{
+  "product": "04_Quan_au_nam_cap_3_lop_cao",
+  "style": "voice-quy-ong",
+  "voice": { "engine": "clonevoice", "voice": "Giọng Shop", "speed": 1.34, "steps": 16 },
+  "nguyen_lieu": [
+    { "tu": 3.0,  "den": 7.0,  "thay": "cận túi sau có cúc, thẻ treo BADASS ghi SLIM, quần đen than trên móc" },
+    { "tu": 7.5,  "den": 9.5,  "thay": "tay vuốt mặt vải dưới túi sau" },
+    { "tu": 13.0, "den": 17.5, "thay": "toàn bộ quần trải phẳng trên móc, thẻ treo, ly thẳng" },
+    { "tu": 18.0, "den": 21.0, "thay": "ống quần gập, đường ly, túi sau + thẻ" },
+    { "tu": 21.5, "den": 27.0, "thay": "mở cạp: đai trong viền sọc nhiều lớp, cúc cạp, tay cầm thẻ" },
+    { "tu": 28.0, "den": 30.0, "thay": "tay lật đầu cạp" },
+    { "tu": 30.5, "den": 35.5, "thay": "mặt trong cạp, nhãn size, lót sọc, tay vuốt" },
+    { "tu": 39.0, "den": 46.5, "thay": "quần trải phẳng, túi sau, đường ly ép thẳng dọc ống" },
+    { "tu": 47.0, "den": 49.5, "thay": "mặt trước quần cầm lên, đỉa cạp, tay lật cạp" },
+    { "tu": 50.0, "den": 54.5, "thay": "mở khoá trước, cạp trong viền sọc, tay chỉ" },
+    { "tu": 55.0, "den": 61.0, "thay": "cạp trong nhiều lớp viền sọc + thẻ BADASS, tay vuốt" },
+    { "tu": 62.0, "den": 64.5, "thay": "cận túi sau có cúc, tay giữ" },
+    { "tu": 65.0, "den": 68.5, "thay": "cạp + túi sau, thẻ BADASS ghi SLIM" },
+    { "tu": 69.0, "den": 79.5, "thay": "toàn bộ quần trải phẳng trên móc, thẻ treo" },
+    { "tu": 82.0, "den": 86.5, "thay": "toàn bộ quần trải phẳng, dáng ống gọn" }
+  ],
+  "lines": [
+    { "id": "hook",
+      "speak": "Anh em đang tìm quần âu đi làm đứng form, ít nhăn thì xem em này. Chỗ đáng xem nhất, mình để dành đến cuối.",
+      "overlay": { "type": "title", "text": "Quần âu cạp 3 lớp", "delay": 0.2 } },
+    { "id": "diem-ban-chinh",
+      "speak": "Đây là quần âu nam cao cấp của BADASS, thẻ treo ghi rõ form SLIM, nhìn là biết hàng có thương hiệu. Túi sau có cúc cài gọn gàng. Dáng slimcrop ôm vừa người, dài vừa chạm giày, ly ép thẳng một đường từ cạp xuống tận gấu." },
+    { "id": "bang-chung",
+      "speak": "Vải dày dặn, sờ tay thấy đứng form, lại chống nhăn, chống xù lông và chống phai màu, ngồi làm cả ngày vẫn chỉn chu. Bản đen than này mặc cùng sơ mi trắng, giày lười đen là chuẩn công sở. Còn điều mình hứa từ đầu: lật cạp ra là thấy cạp ba lớp, đai trong viền sọc may rất gọn." },
+    { "id": "cta",
+      "speak": "Ưng bản đen than này thì anh em bấm giỏ hàng góc trái nhé.",
+      "overlay": { "type": "cta", "arrow": [190, 1420], "delay": 0.2 } }
+  ],
+  "visual": [
+    { "src": 13.2, "zoom": 1.1,  "focus": [0.5, 0.5] },
+    { "src": 47.2, "at": "Chỗ đáng xem nhất",  "zoom": 1.1,  "focus": [0.5, 0.4] },
+    { "src": 69.5, "at": "Đây là quần âu",     "zoom": 1.05, "focus": [0.5, 0.5] },
+    { "src": 5.0,  "at": "thẻ treo ghi rõ",    "zoom": 1.2,  "focus": [0.45, 0.3] },
+    { "src": 62.2, "at": "Túi sau có cúc",     "zoom": 1.15, "focus": [0.5, 0.45] },
+    { "src": 82.2, "at": "Dáng slimcrop",      "zoom": 1.05, "focus": [0.5, 0.5] },
+    { "src": 40.0, "at": "ly ép thẳng",        "zoom": 1.2,  "focus": [0.5, 0.5] },
+    { "src": 7.6,  "at": "Vải dày dặn",        "zoom": 1.2,  "focus": [0.5, 0.55] },
+    { "src": 43.0, "at": "chống xù lông",      "zoom": 1.15, "focus": [0.5, 0.5] },
+    { "src": 65.2, "at": "Bản đen than",       "zoom": 1.1,  "focus": [0.5, 0.45] },
+    { "src": 22.0, "at": "lật cạp ra",         "zoom": 1.2,  "focus": [0.5, 0.35], "trans": "dissolve" },
+    { "src": 55.2, "at": "đai trong viền sọc", "zoom": 1.15, "focus": [0.5, 0.45] },
+    { "src": 74.0, "at_line": "cta",           "zoom": 1.05, "focus": [0.5, 0.5] }
+  ],
+  "tiktok_caption": "✨ Quần âu nam BADASS cạp 3 lớp ✨ ✔ Form slimcrop ôm gọn ✔ Vải dày dặn, chống nhăn, chống xù lông ✔ Ly ép thẳng, chuẩn công sở 👖",
+  "hashtags": ["#quanau", "#quanaunam", "#quantaynam", "#badass", "#outfitcongso", "#thoitrangnam"]
+}

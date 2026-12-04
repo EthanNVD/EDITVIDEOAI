@@ -1,0 +1,43 @@
+{
+  "project": "D:\\EDITVIDEOAI\\work\\10_Quan_au_nam_cao_cap_chat_vai\\20261204_091812",
+  "product": "10_Quan_au_nam_cao_cap_chat_vai",
+  "facts": [
+    "colors",
+    "detail",
+    "material",
+    "no_speech"
+  ],
+  "approach": "110",
+  "approach_name": "Lồng voice: câu chuyện quý ông",
+  "approach_file": "edit-library/kenh-mau/approaches/110-voice-cau-chuyen-quy-ong.md",
+  "approach_idea": "Hook tình huống đi làm 2 dòng, dải chữ chạy thương hiệu, cảnh chậm, chốt bằng màu/size.",
+  "style": "voice-quy-ong",
+  "hook": "vi-sao-nguoi-ta",
+  "hook_name": "Vì sao người ta… còn mình…",
+  "hook_example": "Vì sao người khác mặc sơ mi gọn gàng, còn mình mặc lại lùng nhùng?",
+  "frame": "khong-loi-chu-thich",
+  "frame_name": "Không lời: thẻ tên hãng → 5–6 khối tính năng (mỗi khối 1 chú thích: tiêu đề + 2 ý) → khối cuối tên sản phẩm + lời mời",
+  "frame_lines": [
+    "the-ten-hang",
+    "khoi-1",
+    "khoi-2",
+    "khoi-3",
+    "khoi-4",
+    "khoi-5",
+    "ket-ten-moi"
+  ],
+  "retention": "tang-toc",
+  "retention_name": "Tăng tốc dần về cuối, cao trào ở CTA",
+  "transitions": "cut+dissolve",
+  "hf": "3d-mo-dau",
+  "hf_name": "Thẻ sản phẩm 3D bay vào ở hook (the-san-pham-3d, 0–3s)",
+  "cta": "Bấm giỏ hàng góc trái chốt đơn ngay nhé.",
+  "voice_speed": 1.34,
+  "target_seconds": [
+    42,
+    49
+  ],
+  "script_style": "khong-loi-chu-chay",
+  "script_style_file": "playbook/kich-ban/phong-cach/khong-loi-chu-chay.md",
+  "seed": null
+}

@@ -1,0 +1,39 @@
+{
+  "project": "D:\\EDITVIDEOAI\\work\\09_Quan_Jean_Nam_Ong_Suong_Rong_20WE\\20261204_092525",
+  "product": "09_Quan_Jean_Nam_Ong_Suong_Rong_20WE",
+  "facts": [
+    "detail",
+    "material",
+    "no_speech"
+  ],
+  "approach": "113",
+  "approach_name": "Bằng chứng dùng lâu + cảnh mặc thật",
+  "approach_file": "edit-library/kenh-mau/approaches/113-bang-chung-dung-lau.md",
+  "approach_idea": "Hook khẳng định đáng tiền trên cảnh toàn thân mặc đồ; thân kể 'dùng 1 năm vẫn đẹp' và cắt sang cận chỗ dễ hỏng; xen cảnh phối đồ (vest/sơ mi).",
+  "style": "voice-nang-dong",
+  "hook": "vi-sao-nguoi-ta",
+  "hook_name": "Vì sao người ta… còn mình…",
+  "hook_example": "Vì sao người khác mặc sơ mi gọn gàng, còn mình mặc lại lùng nhùng?",
+  "frame": "nhanh-gon",
+  "frame_name": "Ngắn gọn 30–33s: 5–6 câu",
+  "frame_lines": [
+    "hook",
+    "diem-ban-chinh",
+    "bang-chung",
+    "cta"
+  ],
+  "retention": "doi-khung-moi-cau",
+  "retention_name": "Đổi cỡ khung ở mỗi câu (toàn ↔ cận) để mắt luôn có cái mới",
+  "transitions": "cut",
+  "hf": "3d-truoc-cta",
+  "hf_name": "Thẻ sản phẩm 3D ngay trước CTA",
+  "cta": "Anh để lại chiều cao cân nặng bên dưới, em tư vấn size chuẩn; muốn xem màu thì bấm giỏ hàng góc trái nhé.",
+  "voice_speed": 1.34,
+  "target_seconds": [
+    38,
+    45
+  ],
+  "script_style": "khong-loi-chu-chay",
+  "script_style_file": "playbook/kich-ban/phong-cach/khong-loi-chu-chay.md",
+  "seed": null
+}

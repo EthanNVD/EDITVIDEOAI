@@ -1,0 +1,243 @@
+{
+  "product": "09_Quan_Jean_Nam_Ong_Suong_Rong_20WE",
+  "style": "voice-nang-dong",
+  "voice": {
+    "engine": "clonevoice",
+    "voice": "Giọng Shop",
+    "speed": 1.34,
+    "steps": 16
+  },
+  "nguyen_lieu": [
+    {
+      "tu": 0.0,
+      "den": 3.8,
+      "thay": "trải phẳng, ống quần gập chéo, mặt sau, wash vàng loang trên nền đen"
+    },
+    {
+      "tu": 4.0,
+      "den": 10.8,
+      "thay": "mặt sau: túi sau có chỉ may nổi, wash vàng loang ở mông, tay đỡ mép quần"
+    },
+    {
+      "tu": 11.0,
+      "den": 14.8,
+      "thay": "mặt trước toàn quần, hai ống suông rộng thẳng, wash vàng dọc đùi"
+    },
+    {
+      "tu": 15.0,
+      "den": 17.0,
+      "thay": "cận gấu ống rộng, tay chỉ gấu"
+    },
+    {
+      "tu": 17.5,
+      "den": 20.5,
+      "thay": "thân trước nghiêng, vân wash ngang ở hông, tay vuốt mặt vải"
+    },
+    {
+      "tu": 21.0,
+      "den": 23.5,
+      "thay": "cận cạp: tay chạm cúc kim loại, khoá kéo phía trước"
+    },
+    {
+      "tu": 24.0,
+      "den": 25.8,
+      "thay": "cạp + túi trước + vân wash ở hông, không tay"
+    },
+    {
+      "tu": 26.0,
+      "den": 29.0,
+      "thay": "toàn quần nhìn thẳng từ cạp xuống, ống suông rộng, wash vàng hai đùi"
+    }
+  ],
+  "lines": [
+    {
+      "id": "hook",
+      "speak": "Vì sao người ta mặc jean suông trông rất chất, còn mình mặc lại lùng thùng? Thường là do chọn sai form, ống bó quá hoặc rộng mà không đứng dáng."
+    },
+    {
+      "id": "diem-ban-chinh",
+      "speak": "Bí quyết nằm ở form và màu vải. Đây là quần jean nam ống suông rộng của hai mươi WE Style&Clothing. Form suông đứng, cạp thường, ống rộng rơi thẳng xuống gấu, đứng lên vẫn gọn. Đi lại hay ngồi lâu đều thoải mái, không bị bó gối. Điểm ăn tiền là màu mới: nền đen, wash vàng loang ở đùi và sau mông, nhìn rất có chiều sâu."
+    },
+    {
+      "id": "bang-chung",
+      "speak": "Nhìn cận mới thấy kỹ: mặt vải có vân hoạ tiết chìm, phía sau là túi kiểu jean với đường chỉ may nổi màu vàng, ăn tông với phần wash. Phía trước cạp cài cúc kim loại, khoá kéo gọn gàng, đủ năm túi đúng kiểu jean. Gấu quần viền gọn, ống buông thẳng tự nhiên. Phối áo phông trắng với giày thể thao trắng là đi chơi hay đi cà phê đều hợp."
+    },
+    {
+      "id": "cta",
+      "speak": "Anh em để lại chiều cao cân nặng bên dưới, em tư vấn size cho vừa; ưng chiếc jean wash vàng này thì bấm giỏ hàng góc trái nha.",
+      "overlay": {
+        "type": "cta",
+        "arrow": [
+          190,
+          1420
+        ],
+        "delay": 0.2
+      }
+    }
+  ],
+  "visual": [
+    {
+      "src": 26.2,
+      "zoom": 1.1,
+      "focus": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "src": 17.6,
+      "at": "Thường là do",
+      "zoom": 1.2,
+      "focus": [
+        0.5,
+        0.45
+      ]
+    },
+    {
+      "src": 0.3,
+      "at": "Bí quyết",
+      "zoom": 1.15,
+      "focus": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "src": 24.0,
+      "at": "hai mươi WE",
+      "zoom": 1.15,
+      "focus": [
+        0.5,
+        0.35
+      ]
+    },
+    {
+      "src": 15.0,
+      "at": "rơi thẳng xuống gấu",
+      "zoom": 1.2,
+      "focus": [
+        0.5,
+        0.65
+      ]
+    },
+    {
+      "src": 11.2,
+      "at": "Đi lại hay ngồi lâu",
+      "zoom": 1.0,
+      "focus": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "src": 4.2,
+      "at": "Điểm ăn tiền",
+      "zoom": 1.05,
+      "focus": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "src": 1.5,
+      "at": "wash vàng loang",
+      "zoom": 1.25,
+      "focus": [
+        0.5,
+        0.45
+      ]
+    },
+    {
+      "src": 18.8,
+      "at": "Nhìn cận",
+      "zoom": 1.3,
+      "focus": [
+        0.5,
+        0.45
+      ]
+    },
+    {
+      "src": 6.5,
+      "at": "túi kiểu jean",
+      "zoom": 1.25,
+      "focus": [
+        0.6,
+        0.45
+      ]
+    },
+    {
+      "src": 21.2,
+      "at": "cúc kim loại",
+      "zoom": 1.25,
+      "focus": [
+        0.5,
+        0.3
+      ]
+    },
+    {
+      "src": 15.9,
+      "at": "Gấu quần",
+      "zoom": 1.15,
+      "focus": [
+        0.5,
+        0.65
+      ]
+    },
+    {
+      "src": 12.6,
+      "at": "Phối áo phông trắng",
+      "zoom": 1.0,
+      "focus": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "src": 9.0,
+      "at": "đi cà phê",
+      "zoom": 1.1,
+      "focus": [
+        0.5,
+        0.45
+      ]
+    },
+    {
+      "src": 11.5,
+      "at_line": "cta",
+      "zoom": 1.05,
+      "focus": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "src": 26.0,
+      "at": "ưng chiếc jean",
+      "zoom": 1.1,
+      "focus": [
+        0.5,
+        0.45
+      ]
+    }
+  ],
+  "hf": [
+    {
+      "template": "the-san-pham-3d",
+      "start": 27.9,
+      "vars": {
+        "image": "@product",
+        "headline": "JEAN SUÔNG RỘNG",
+        "sub": "Đen wash vàng · 20WE"
+      }
+    }
+  ],
+  "tiktok_caption": "Jean suông rộng đen wash vàng màu mới 👖 Form suông đứng, ống rộng thoải mái, phối áo phông trắng + giày trắng là chuẩn ✨",
+  "hashtags": [
+    "#quanjeannam",
+    "#jeansuong",
+    "#quanbonam",
+    "#jeanongrong",
+    "#thoitrangnam",
+    "#20westyle"
+  ]
+}

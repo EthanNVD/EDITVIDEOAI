@@ -1,0 +1,41 @@
+{
+  "project": "D:\\EDITVIDEOAI\\work\\07_Quan_Kaki_Nam_BOUTON_Shadow_Flux_Form\\20261204_095217",
+  "product": "07_Quan_Kaki_Nam_BOUTON_Shadow_Flux_Form",
+  "facts": [
+    "colors",
+    "detail",
+    "material",
+    "no_speech"
+  ],
+  "approach": "113",
+  "approach_name": "Bằng chứng dùng lâu + cảnh mặc thật",
+  "approach_file": "edit-library/kenh-mau/approaches/113-bang-chung-dung-lau.md",
+  "approach_idea": "Hook khẳng định đáng tiền trên cảnh toàn thân mặc đồ; thân kể 'dùng 1 năm vẫn đẹp' và cắt sang cận chỗ dễ hỏng; xen cảnh phối đồ (vest/sơ mi).",
+  "style": "voice-nang-dong",
+  "hook": "dieu-can-nhat",
+  "hook_name": "Điều khách cần nhất ở món này",
+  "hook_example": "Quần đi làm, cần nhất là đứng form mà mặc tám tiếng vẫn dễ chịu.",
+  "frame": "phoi-do",
+  "frame_name": "Gợi ý phối đồ",
+  "frame_lines": [
+    "hook",
+    "phoi-1",
+    "phoi-2",
+    "chat-lieu",
+    "cta"
+  ],
+  "retention": "ngat-nhip-giua",
+  "retention_name": "Ngắt nhịp giữa video (jump-cut/zoom mạnh ở ~50%)",
+  "transitions": "cut",
+  "hf": "3d-truoc-cta",
+  "hf_name": "Thẻ sản phẩm 3D ngay trước CTA",
+  "cta": "Giỏ hàng góc trái đó, bấm vào xem size cho chuẩn.",
+  "voice_speed": 1.34,
+  "target_seconds": [
+    38,
+    45
+  ],
+  "script_style": "khong-loi-chu-chay",
+  "script_style_file": "playbook/kich-ban/phong-cach/khong-loi-chu-chay.md",
+  "seed": null
+}

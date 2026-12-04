@@ -78,6 +78,20 @@ Tốc độ đo trên máy shop (i5-10400F, RX 580 4 GB): lồng giọng ~2 phú
 | `work/` | dự án từng video (chỉ json được lưu trong git) |
 | `dau-ra/`, `runtime/`, `.venv/` | sinh ra khi chạy — không có trong git |
 
+## Có gì trong repo, cái gì tự tải
+
+Repo chứa **toàn bộ quy trình**: skill Claude (`.claude/skills`), công cụ, thư viện cách dựng/kịch bản/phong cách,
+mẫu giọng, mọi sản phẩm đã làm (`SanPham/`), json kịch bản + đề bài + lịch sử chống lặp của mọi video đã làm
+(`work/`), lô mẫu `VIDEO THO/` để chạy thử. Clone về + chạy `cai-dat.ps1` là dùng được ngay.
+
+| Không có trong repo | Vì sao | Lấy lại |
+|---|---|---|
+| `runtime/` (model + engine giọng, ffmpeg, ~2 GB) | quá nặng | `cai-dat.ps1` → `tools/setup_runtime.py` (bản ghim, kiểm sha256) |
+| `.venv/`, `hf/node_modules/` | thư viện | `cai-dat.ps1` |
+| Phông Segoe UI / Arial | bản quyền Microsoft | `make.py setup` chép từ `C:\Windows\Fonts` |
+| `mau/video/`, lời chép video kênh khác | bản quyền của kênh khác | chỉ giữ bản phân tích (`mau/kenh/`, `edit-library/kenh-mau/`) |
+| Video thô các lô (vd `LIVESTREAM/`), `dau-ra/` (video thành phẩm), ảnh lưới `work/**/*.jpg` | nặng, máy tự tạo lại | thả thư mục video vào máy mới rồi `/lam-video` |
+
 ## Lưu ý giấy phép
 
 Model giọng OmniVoice theo giấy phép **CC-BY-NC** (phi thương mại) — xem điều khoản của model trước khi dùng cho

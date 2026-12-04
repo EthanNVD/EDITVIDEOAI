@@ -1,0 +1,252 @@
+{
+  "product": "06_Quan_au_nam_Luxury_The_Carpenter_Gap",
+  "style": "voice-quy-ong",
+  "voice": {
+    "engine": "clonevoice",
+    "voice": "Giọng Shop",
+    "speed": 1.34,
+    "steps": 16
+  },
+  "nguyen_lieu": [
+    {
+      "tu": 0.0,
+      "den": 4.8,
+      "thay": "cạp lật trong: dải đai in chữ THE CARPENTER, viền cam, mác giấy trắng; ly trước thấy bên dưới"
+    },
+    {
+      "tu": 5.0,
+      "den": 8.5,
+      "thay": "cận cạp trong: viền cam, mác trắng, móc cài kim loại"
+    },
+    {
+      "tu": 9.0,
+      "den": 14.5,
+      "thay": "tay cầm ống quần gập, đường ly thẳng chạy dọc ống"
+    },
+    {
+      "tu": 15.5,
+      "den": 18.0,
+      "thay": "tay mở cạp trước: cúc cạp, móc cài, khoá kéo"
+    },
+    {
+      "tu": 18.5,
+      "den": 20.5,
+      "thay": "tay chỉ mác trắng + dải đai in chữ THE CARPENTER, viền cam"
+    },
+    {
+      "tu": 21.0,
+      "den": 23.0,
+      "thay": "tay vuốt mặt vải trước, thấy ly gấp"
+    },
+    {
+      "tu": 24.5,
+      "den": 29.5,
+      "thay": "mặt sau quần trải dài, túi sau có cúc, thẻ treo xuất hiện"
+    },
+    {
+      "tu": 30.0,
+      "den": 31.5,
+      "thay": "cận túi sau có cúc, logo ngựa có cánh phía trên túi, thẻ treo logo ngựa"
+    },
+    {
+      "tu": 32.0,
+      "den": 35.5,
+      "thay": "cận túi sau, tay chỉ vào túi"
+    },
+    {
+      "tu": 36.0,
+      "den": 41.5,
+      "thay": "toàn bộ quần mặt sau trải dài, ống suông đứng, ly thẳng"
+    },
+    {
+      "tu": 42.0,
+      "den": 47.5,
+      "thay": "nửa trên mặt sau: cạp, hai túi sau có cúc, tay chạm"
+    },
+    {
+      "tu": 48.0,
+      "den": 50.5,
+      "thay": "ống quần gập chéo, mặt vải chéo, ly"
+    },
+    {
+      "tu": 51.0,
+      "den": 56.5,
+      "thay": "túi sau có cúc + thẻ treo logo ngựa có cánh, tay chỉ"
+    },
+    {
+      "tu": 57.0,
+      "den": 59.5,
+      "thay": "tay cầm cạp sau, thấy đỉa quần"
+    },
+    {
+      "tu": 60.0,
+      "den": 62.5,
+      "thay": "tay mở cạp trước: cúc cạp, mặt trong"
+    },
+    {
+      "tu": 63.0,
+      "den": 67.5,
+      "thay": "lật cạp trong: dải đai in chữ THE CARPENTER, viền cam, tay kéo cạp"
+    },
+    {
+      "tu": 70.0,
+      "den": 73.5,
+      "thay": "mác trắng trong cạp, dải đai in chữ hãng"
+    },
+    {
+      "tu": 74.0,
+      "den": 77.0,
+      "thay": "cạp trong cận: dải đai in chữ THE CARPENTER, viền cam"
+    }
+  ],
+  "lines": [
+    {
+      "id": "hook",
+      "speak": "Nhìn đường ly thẳng tắp dọc ống quần này xem, sang hẳn anh em."
+    },
+    {
+      "id": "ly-do-1",
+      "speak": "Đây là quần âu The Carpenter Luxury, kiểu gấp một ly cổ điển. Lý do thứ nhất mình thích chính là cái ly này: xếp sẵn phía trước, chạy thẳng xuống ống, mặc lên đứng dáng, trông lịch lãm hẳn."
+    },
+    {
+      "id": "ly-do-2",
+      "speak": "Thứ hai là chất vải. Vải chéo tám mốt dày dặn mà có co giãn, nên ngồi lâu hay cúi người vẫn thoải mái. Form Regular Fit, suông ống đứng, trẻ trung mà vẫn lịch sự, mặc đi làm, đi gặp khách hay đi đám cưới đều hợp. Lưu ý nhỏ là form suông chứ không bó, anh em thích ôm sát thì cân nhắc nha."
+    },
+    {
+      "id": "ly-do-3",
+      "speak": "Thứ ba là phần hoàn thiện. Lật cạp ra là thấy dải đai in chữ The Carpenter, viền cam rất nổi, cạp có cúc và móc cài gọn gàng. Phía sau là túi có cúc, ngay trên có logo ngựa có cánh, đi kèm thẻ treo của hãng đàng hoàng. Có bảy màu: đen, trắng, navy, nâu, xám, xám rêu và olive, anh em dễ chọn màu đi làm."
+    },
+    {
+      "id": "cta",
+      "speak": "Anh em ưng màu nào thì bấm giỏ hàng góc trái chọn size nhé.",
+      "overlay": {
+        "type": "cta",
+        "arrow": [
+          190,
+          1420
+        ],
+        "delay": 0.2
+      }
+    }
+  ],
+  "visual": [
+    {
+      "src": 9.2,
+      "zoom": 1.1,
+      "focus": [
+        0.5,
+        0.6
+      ]
+    },
+    {
+      "src": 36.2,
+      "at": "Đây là quần âu",
+      "zoom": 1.0,
+      "focus": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "src": 11.5,
+      "at": "cái ly này",
+      "zoom": 1.25,
+      "focus": [
+        0.5,
+        0.55
+      ]
+    },
+    {
+      "src": 21.0,
+      "at": "chất vải",
+      "zoom": 1.2,
+      "focus": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "src": 48.0,
+      "at": "có co giãn",
+      "zoom": 1.1,
+      "focus": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "src": 38.0,
+      "at": "Form Regular Fit",
+      "zoom": 1.0,
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "trans": "dissolve"
+    },
+    {
+      "src": 42.5,
+      "at": "Lưu ý nhỏ",
+      "zoom": 1.15,
+      "focus": [
+        0.5,
+        0.45
+      ]
+    },
+    {
+      "src": 63.2,
+      "at": "Lật cạp ra",
+      "zoom": 1.2,
+      "focus": [
+        0.5,
+        0.4
+      ]
+    },
+    {
+      "src": 15.6,
+      "at": "cạp có cúc",
+      "zoom": 1.2,
+      "focus": [
+        0.4,
+        0.35
+      ]
+    },
+    {
+      "src": 29.0,
+      "at": "Phía sau là túi",
+      "zoom": 1.25,
+      "focus": [
+        0.4,
+        0.4
+      ]
+    },
+    {
+      "src": 25.0,
+      "at": "Có bảy màu",
+      "zoom": 1.05,
+      "focus": [
+        0.5,
+        0.45
+      ],
+      "trans": "dissolve"
+    },
+    {
+      "src": 74.0,
+      "at_line": "cta",
+      "zoom": 1.1,
+      "focus": [
+        0.5,
+        0.4
+      ]
+    }
+  ],
+  "tiktok_caption": "Quần âu gấp 1 ly The Carpenter Luxury 👖 Vải chéo 81 dày dặn co giãn, Regular Fit suông ống đứng, 7 màu.",
+  "hashtags": [
+    "#quanau",
+    "#quanaunam",
+    "#quanaugap1ly",
+    "#thecarpenter",
+    "#thoitrangnam",
+    "#outfitcongso"
+  ]
+}
